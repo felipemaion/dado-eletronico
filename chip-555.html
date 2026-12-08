@@ -523,9 +523,19 @@ const fF=f=>f<10?br(f,2):Math.round(f).toLocaleString('pt-BR');
 {const site=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
  let open=null;
  function close(){if(!open)return;open.panel.remove();open.btn.setAttribute('aria-expanded','false');open.btn.lastChild.textContent=open.label;open=null}
+ // onde abrir o painel: logo abaixo da LINHA da grade (de várias colunas) mais próxima que contém o botão;
+ // sem grade de colunas, logo abaixo do cartão (filho de grade) mais próximo; senão, depois do parágrafo do botão.
+ function cols(e){const cs=getComputedStyle(e);return cs.display.includes('grid')?cs.gridTemplateColumns.split(' ').filter(Boolean).length:0}
+ function spot(a){let card=null;
+  for(let e=a;e.parentElement&&e.parentElement!==document.body;e=e.parentElement){const P=e.parentElement;
+   if(cols(P)>1){const top=e.getBoundingClientRect().top;let last=e;
+    for(const k of P.children)if(k.getBoundingClientRect().top<=top+2&&k.getBoundingClientRect().height>0)last=k;return last}
+   if(!card&&cols(P)===1&&e!==a&&!getComputedStyle(P).gridTemplateRows.startsWith('subgrid'))card=e}
+  if(card)return card;
+  const par=a.parentElement;if(par.getBoundingClientRect().height<420)return par;
+  let x=a;while(x.nextElementSibling&&getComputedStyle(x.nextElementSibling).display.startsWith('inline'))x=x.nextElementSibling;return x}
  function toggle(a,btn,label){if(open&&open.btn===btn){close();return}close();
-  let box=a.parentElement;   // ancestral mais de fora que está numa grade: o painel entra depois dele, na linha toda
-  for(let e=a;e&&e.parentElement&&e.parentElement!==document.body;e=e.parentElement)if(getComputedStyle(e.parentElement).display==='grid')box=e;
+  const box=spot(a);
   const panel=document.createElement('div');panel.className='k-emb';
   panel.innerHTML='<p>Clique no desenho antes de usar as teclas do teclado.</p>';
   const f=document.createElement('iframe');f.src=a.href;f.title='Simulador: '+label;f.allow='autoplay';panel.appendChild(f);
