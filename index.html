@@ -40,7 +40,7 @@ a{color:inherit}
 .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;color:#1d1d27;border:3px solid var(--ink);flex:none}
 .cap{margin:14px 0 0;font-size:15px;opacity:.85}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.part{background:var(--soft);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;border:3px solid transparent;transition:transform .15s,border-color .15s}.part:hover{transform:translateY(-3px);border-color:var(--line)}.ph{display:flex;align-items:center;gap:14px}.ph h3{font-size:24px}.acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+.part{background:var(--soft);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;border:3px solid transparent;transition:transform .15s,border-color .15s}.part:hover{transform:translateY(-3px);border-color:var(--line)}.ph{display:flex;align-items:center;gap:14px}.ph h3{font-size:24px}.part .k-page{margin-top:auto}.k-page+.acts{margin-top:0}.acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
 .part svg{width:72px;height:72px;flex:none;background:var(--card);border-radius:18px;padding:6px}
 .part p{font-size:15px;margin:0 0 6px}
 .tag{font-size:13px;font-weight:800;opacity:.8}
@@ -199,8 +199,8 @@ const PARTS=[
  ['c555','Chip 555','Um relógio: transforma corrente em tique-taque (pulsos).','U1'],
  ['c4017','Chip 4017','Um contador: a cada pulso, acende a próxima saída.','U2']];
 const PSIM={"pilha": "p-pilha", "resistor": "p-resistor", "capacitor": "p-capacitor", "diodo": "p-diodo", "led": "p-led", "transistor": "p-transistor", "botao": "p-botao", "c555": "p-555", "c4017": "p-4017"};
-const PAGE={resistor:['resistor.html','Página do resistor','#ffbf00'],transistor:['transistor.html','Página do transistor','#8f7bff']};
-$('parts').innerHTML=PARTS.map(([k,n,d,w])=>`<div class="part"><div class="ph"><svg viewBox="0 0 72 72" aria-hidden="true">${ICON[k]}</svg><div><h3>${n}</h3><span class="tag">No dado: ${w}</span></div></div><p>${d}</p><div class="acts">${SIM[PSIM[k]]?`<a class="sbtn" style="--c:var(--b3)" href="${SIM[PSIM[k]]}" target="_blank" rel="noopener">Simular</a>`:''}</div>${PAGE[k]?`<a class="k-page" style="--c:${PAGE[k][2]}" href="${PAGE[k][0]}">${PAGE[k][1]}</a>`:''}</div>`).join('');
+const PAGE={resistor:['resistor.html','Explorar: cores, série e paralelo','#ffbf00'],transistor:['transistor.html','Explorar: a página do transistor','#8f7bff']};
+$('parts').innerHTML=PARTS.map(([k,n,d,w])=>`<div class="part"><div class="ph"><svg viewBox="0 0 72 72" aria-hidden="true">${ICON[k]}</svg><div><h3>${n}</h3><span class="tag">No dado: ${w}</span></div></div><p>${d}</p>${PAGE[k]?`<a class="k-page" style="--c:${PAGE[k][2]}" href="${PAGE[k][0]}">${PAGE[k][1]}</a>`:''}<div class="acts">${SIM[PSIM[k]]?`<a class="sbtn" style="--c:var(--b3)" href="${SIM[PSIM[k]]}" target="_blank" rel="noopener">Simular</a>`:''}</div></div>`).join('');
 
 const T14='font-weight="800" fill="currentColor" font-size="14"';
 const DET={
