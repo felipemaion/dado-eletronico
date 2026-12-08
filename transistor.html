@@ -47,6 +47,7 @@ a{color:inherit}
 .blk{background:var(--soft);border-radius:20px;padding:16px;border-top:8px solid var(--c);display:grid;grid-template-rows:auto auto 1fr auto;gap:8px}
 .blk svg{width:100%;height:auto;background:var(--card);border-radius:14px}
 .blk p{font-size:16px;margin:0}
+.blocks{row-gap:0}.blk{grid-row:span 5;grid-template-rows:subgrid;row-gap:10px;margin-bottom:16px}.blk>h3{margin:0}.blk-act{align-self:start}.blk-act .sbtn{margin-top:4px}
 .ex{font-size:15px}
 .sbtn{display:inline-flex;align-items:center;margin-top:6px;padding:8px 14px;min-height:44px;border-radius:14px;border:3px solid var(--ink);background:var(--c);color:#1d1d27;font:800 17px "Baloo 2",sans-serif;text-decoration:none;box-shadow:0 4px 0 var(--ink)}
 .sbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
@@ -308,6 +309,15 @@ go();
 .pl-bit{flex:1 1 120px;border-radius:16px;padding:12px;border:3px solid var(--ink);font-weight:800;text-align:center}
 .pl-bit b{display:block;font:800 40px/1 "Baloo 2",sans-serif}
 .pl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+/* cartões padronizados: as 6 faixas (título, analogia, símbolo+tabela, esquema, botões A/B, simular) alinham entre vizinhos */
+.pl-grid{row-gap:0}
+.pl{grid-row:span 6;grid-template-rows:subgrid;row-gap:12px;margin-bottom:16px}
+.pl>h3{margin:0;align-self:end}
+.pl-top{align-self:start}
+.pl-sch{height:100%;min-height:220px;align-self:stretch}
+.pl-ctl{align-self:center}
+.pl>div:last-child{align-self:start}
+.pl-sym{width:110px;flex:none}
 .pl{background:var(--soft);border-radius:20px;padding:16px;border-top:8px solid var(--c);display:grid;gap:10px;align-content:start}
 .pl h3 small{font:800 15px Nunito,sans-serif;opacity:.7}
 .pl .an{margin:0;font-size:16px}
@@ -551,7 +561,7 @@ const BLK=[
   ex:'<b>Onde tem:</b> o Q1 do dado! O "balde" C2 controla a base e a torneira alimenta o relógio. Também em fontes e carregadores.',
   s:vcc(160,16)+W('160,16','160,64')+npn(138,90)+W('160,116','160,130')+rV(160,130,166)+gnd(160,166)+capV(60,104,144)+W('60,104','60,90','138,90')+dot(60,90)+gnd(60,144)+T(28,128,'balde','middle',12)+T(200,152,'relógio','middle',12),
   h:'Tecle B: o balde enche e o LED acende junto. A base gasta 100 vezes menos que o LED.'}];
-$('blocks').innerHTML=BLK.map(b=>`<div class="blk" style="--c:var(${b.c})"><h3>${b.t}</h3>${svg(b.s)}<p>${b.d}</p><div><p class="ex">${b.ex}</p>${b.k&&SIM[b.k]?`<a class="sbtn" href="${SIM[b.k]}" target="_blank" rel="noopener">Simular</a> <span class="hint">${b.h}</span>`:''}</div></div>`).join('');
+$('blocks').innerHTML=BLK.map(b=>`<div class="blk" style="--c:var(${b.c})"><h3>${b.t}</h3>${svg(b.s)}<p>${b.d}</p><p class="ex">${b.ex}</p><div class="blk-act">${b.k&&SIM[b.k]?`<a class="sbtn" href="${SIM[b.k]}" target="_blank" rel="noopener">Simular</a> <span class="hint">${b.h}</span>`:''}</div></div>`).join('');
 
 // ---------- 555 ----------
 const P5=[
