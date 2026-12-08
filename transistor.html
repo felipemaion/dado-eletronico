@@ -160,49 +160,6 @@ svg text{font-family:Nunito,sans-serif;font-weight:800}
   <div class="box"><h3>Como torneira (meio aberto)</h3><p>A base varia um pouco e o coletor varia muito, no mesmo ritmo. Um sinal pequeno vira um sinal grande. É o mundo <b>analógico</b>: microfone, caixa de som, rádio.</p></div>
 </div>
 
-<h2>Os blocos de montar</h2>
-<p>Ligando transistores de jeitos espertos, aparecem "blocos" que se repetem em quase tudo que é eletrônico. Todos têm botão de simular: abrem no Falstad, prontos para mexer.</p>
-<div class="blocks" id="blocks"></div>
-
-<h2>O 555 que montamos: 26 transistores, 6 blocos</h2>
-<p>O chip 555 do dado (o relógio) foi montado peça por peça, com 26 transistores. Olhando de perto, ele é feito dos mesmos blocos lá de cima.</p>
-<div class="chip">
-  <div class="scroll"><svg id="c555" viewBox="0 0 760 300" role="img" aria-label="Diagrama de blocos do 555 por dentro"></svg></div>
-  <div class="parts555" id="p555"></div>
-  <div class="div2">
-    <div><h3>O divisor de tensão: 3 resistores que marcam 1/3 e 2/3</h3>
-    <p>Dentro do 555 há <b>3 resistores iguais</b> em fila, do + da pilha até o terra. A corrente que passa é a mesma nos três, então cada um "gasta" <b>um terço</b> da tensão, como três degraus iguais de uma escada.</p>
-    <p>Por isso, entre o 1º e o 2º resistor a tensão fica em <b>2/3</b> da pilha; entre o 2º e o 3º, em <b>1/3</b>. Essas são as duas "marcas" que os comparadores usam: C1 enchendo até 2/3 dispara a descarga; caindo até 1/3, volta a encher.</p>
-    <p>Como as marcas são frações da pilha, se a pilha enfraquecer as marcas descem junto, e o tempo dos pulsos quase não muda. Arraste para ver.</p>
-    <div class="ctrl"><label for="vb">Pilha</label><input id="vb" type="range" min="3" max="12" step="0.5" value="6"><span class="mode" id="vbt"></span></div>
-    <p class="hint">No dado, depois do diodo de proteção sobram uns 5,3 V: as marcas ficam em cerca de 3,5 V e 1,8 V.</p></div>
-    <svg id="divsvg" viewBox="0 0 260 300" role="img" aria-label="Divisor de tensão com 3 resistores iguais"></svg>
-  </div>
-  <div class="row" id="l555"></div>
-</div>
-
-<h2>E o 4017?</h2>
-<div class="two">
-  <div class="box"><p>O contador do dado nós <b>não</b> montamos com transistores soltos: usamos o chip pronto. Mas por dentro ele também é feito de blocos.</p><p>São <b>5 memórias</b> ligadas em roda (a cada pulso, o "bastão" passa para a vizinha) e um <b>decodificador</b> feito de portas, que olha as memórias e acende só uma das 10 saídas.</p><p>Os transistores dele são de outro tipo, chamados <b>MOSFET</b>, primos do nosso: também são torneiras, mas a manopla é controlada por tensão, quase sem gastar corrente.</p></div>
-  <div class="box" style="display:flex;align-items:center"><svg id="c4017" viewBox="0 0 400 230" width="100%" role="img" aria-label="O 4017 por dentro: memórias em anel e decodificador"></svg></div>
-</div>
-
-<div class="two" style="margin-top:14px">
-  <div class="box"><h3>Como ele conta até 10 com 5 memórias</h3><p>A cada pulso do relógio, cada memória copia a vizinha da esquerda, e a primeira copia o <b>contrário</b> da última. Assim as memórias vão se enchendo de 1 e depois se esvaziando:</p>
-  <table class="jt"><tr><th>pulso</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th><th>acende</th></tr><tr><td>0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td>Q0</td></tr><tr><td>1</td><td class="b1">1</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td>Q1</td></tr><tr><td>2</td><td class="b1">1</td><td class="b1">1</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td>Q2</td></tr><tr><td>3</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b0">0</td><td class="b0">0</td><td>Q3</td></tr><tr><td>4</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b0">0</td><td>Q4</td></tr><tr><td>5</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td>Q5</td></tr><tr><td>6</td><td class="b0">0</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td>Q6</td></tr><tr><td>7</td><td class="b0">0</td><td class="b0">0</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td>Q7</td></tr><tr><td>8</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b1">1</td><td class="b1">1</td><td>Q8</td></tr><tr><td>9</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b1">1</td><td>Q9</td></tr></table>
-  <p class="hint">Cuidado: isso <b>não</b> é número binário. Cada coluna é uma memória, na mesma ordem do circuito (M1 à esquerda). O 1 entra pela M1 e anda para a direita, como gente entrando numa fila.</p>
-  <p>São 10 desenhos diferentes. Cada porta E do decodificador reconhece um deles olhando só <b>duas</b> memórias (por exemplo, Q1 = "M1 é 1 E M2 é 0") e acende a sua saída.</p>
-  <div class="row" id="l4017a"></div></div>
-  <div class="box"><h3>E cada bloco, em transistores</h3><p><b>Porta E</b> = 6 MOSFETs: 4 fazem um "NÃO-E" (2 em paralelo em cima, 2 em fila embaixo) e 2 fazem um inversor.</p>
-  <p><b>Memória</b> = 2 inversores em roda (4 MOSFETs), que se seguram um ao outro, mais 2 transistores para forçar o SET e o RESET. É assim também a memória rápida dos computadores.</p>
-  <p>O <b>flip-flop</b> do 4017 usa duas dessas memórias, uma atrás da outra, com "portinhas" de transistor que o relógio abre e fecha alternadas: assim ele só copia no instante do pulso.</p>
-  <div class="row" id="l4017b"></div></div>
-</div>
-
-<h2>Do transistor ao celular</h2>
-<div class="stair" id="stair"></div>
-<p class="note" style="margin-top:12px">Números aproximados. Um processador de celular atual tem dezenas de bilhões de transistores.</p>
-
 <!--AVANCADO-->
 <style>
 .av{margin-top:clamp(40px,6vw,64px);border:3px solid var(--ink);border-radius:24px;background:var(--card);box-shadow:0 8px 0 var(--ink)}
@@ -228,7 +185,7 @@ svg text{font-family:Nunito,sans-serif;font-weight:800}
 @media(max-width:760px){.av-photo{grid-template-columns:minmax(0,1fr)}.av-photo figure{max-width:320px;margin:0 auto}}
 </style>
 <details class="av" id="avancado">
-<summary><span><b>Avançado</b><span>A história, a foto do primeiro transistor e o que acontece lá dentro</span></span><i aria-hidden="true">+</i></summary>
+<summary><span><b>História e Funcionamento</b><span>A história, a foto do primeiro transistor e o que acontece lá dentro</span></span><i aria-hidden="true">+</i></summary>
 <div class="av-in">
 
 <h3>O primeiro transistor</h3>
@@ -338,6 +295,50 @@ go();
 })();
 </script>
 <!--/AVANCADO-->
+
+<h2>Os blocos de montar</h2>
+<p>Ligando transistores de jeitos espertos, aparecem "blocos" que se repetem em quase tudo que é eletrônico. Todos têm botão de simular: abrem no Falstad, prontos para mexer.</p>
+<div class="blocks" id="blocks"></div>
+
+<h2>O 555 que montamos: 26 transistores, 6 blocos</h2>
+<p>O chip 555 do dado (o relógio) foi montado peça por peça, com 26 transistores. Olhando de perto, ele é feito dos mesmos blocos lá de cima.</p>
+<div class="chip">
+  <div class="scroll"><svg id="c555" viewBox="0 0 760 300" role="img" aria-label="Diagrama de blocos do 555 por dentro"></svg></div>
+  <div class="parts555" id="p555"></div>
+  <div class="div2">
+    <div><h3>O divisor de tensão: 3 resistores que marcam 1/3 e 2/3</h3>
+    <p>Dentro do 555 há <b>3 resistores iguais</b> em fila, do + da pilha até o terra. A corrente que passa é a mesma nos três, então cada um "gasta" <b>um terço</b> da tensão, como três degraus iguais de uma escada.</p>
+    <p>Por isso, entre o 1º e o 2º resistor a tensão fica em <b>2/3</b> da pilha; entre o 2º e o 3º, em <b>1/3</b>. Essas são as duas "marcas" que os comparadores usam: C1 enchendo até 2/3 dispara a descarga; caindo até 1/3, volta a encher.</p>
+    <p>Como as marcas são frações da pilha, se a pilha enfraquecer as marcas descem junto, e o tempo dos pulsos quase não muda. Arraste para ver.</p>
+    <div class="ctrl"><label for="vb">Pilha</label><input id="vb" type="range" min="3" max="12" step="0.5" value="6"><span class="mode" id="vbt"></span></div>
+    <p class="hint">No dado, depois do diodo de proteção sobram uns 5,3 V: as marcas ficam em cerca de 3,5 V e 1,8 V.</p></div>
+    <svg id="divsvg" viewBox="0 0 260 300" role="img" aria-label="Divisor de tensão com 3 resistores iguais"></svg>
+  </div>
+  <div class="row" id="l555"></div>
+</div>
+
+<h2>E o 4017?</h2>
+<div class="two">
+  <div class="box"><p>O contador do dado nós <b>não</b> montamos com transistores soltos: usamos o chip pronto. Mas por dentro ele também é feito de blocos.</p><p>São <b>5 memórias</b> ligadas em roda (a cada pulso, o "bastão" passa para a vizinha) e um <b>decodificador</b> feito de portas, que olha as memórias e acende só uma das 10 saídas.</p><p>Os transistores dele são de outro tipo, chamados <b>MOSFET</b>, primos do nosso: também são torneiras, mas a manopla é controlada por tensão, quase sem gastar corrente.</p></div>
+  <div class="box" style="display:flex;align-items:center"><svg id="c4017" viewBox="0 0 400 230" width="100%" role="img" aria-label="O 4017 por dentro: memórias em anel e decodificador"></svg></div>
+</div>
+
+<div class="two" style="margin-top:14px">
+  <div class="box"><h3>Como ele conta até 10 com 5 memórias</h3><p>A cada pulso do relógio, cada memória copia a vizinha da esquerda, e a primeira copia o <b>contrário</b> da última. Assim as memórias vão se enchendo de 1 e depois se esvaziando:</p>
+  <table class="jt"><tr><th>pulso</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th><th>acende</th></tr><tr><td>0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td>Q0</td></tr><tr><td>1</td><td class="b1">1</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td>Q1</td></tr><tr><td>2</td><td class="b1">1</td><td class="b1">1</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td>Q2</td></tr><tr><td>3</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b0">0</td><td class="b0">0</td><td>Q3</td></tr><tr><td>4</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b0">0</td><td>Q4</td></tr><tr><td>5</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td>Q5</td></tr><tr><td>6</td><td class="b0">0</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td>Q6</td></tr><tr><td>7</td><td class="b0">0</td><td class="b0">0</td><td class="b1">1</td><td class="b1">1</td><td class="b1">1</td><td>Q7</td></tr><tr><td>8</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b1">1</td><td class="b1">1</td><td>Q8</td></tr><tr><td>9</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b1">1</td><td>Q9</td></tr></table>
+  <p class="hint">Cuidado: isso <b>não</b> é número binário. Cada coluna é uma memória, na mesma ordem do circuito (M1 à esquerda). O 1 entra pela M1 e anda para a direita, como gente entrando numa fila.</p>
+  <p>São 10 desenhos diferentes. Cada porta E do decodificador reconhece um deles olhando só <b>duas</b> memórias (por exemplo, Q1 = "M1 é 1 E M2 é 0") e acende a sua saída.</p>
+  <div class="row" id="l4017a"></div></div>
+  <div class="box"><h3>E cada bloco, em transistores</h3><p><b>Porta E</b> = 6 MOSFETs: 4 fazem um "NÃO-E" (2 em paralelo em cima, 2 em fila embaixo) e 2 fazem um inversor.</p>
+  <p><b>Memória</b> = 2 inversores em roda (4 MOSFETs), que se seguram um ao outro, mais 2 transistores para forçar o SET e o RESET. É assim também a memória rápida dos computadores.</p>
+  <p>O <b>flip-flop</b> do 4017 usa duas dessas memórias, uma atrás da outra, com "portinhas" de transistor que o relógio abre e fecha alternadas: assim ele só copia no instante do pulso.</p>
+  <div class="row" id="l4017b"></div></div>
+</div>
+
+<h2>Do transistor ao celular</h2>
+<div class="stair" id="stair"></div>
+<p class="note" style="margin-top:12px">Números aproximados. Um processador de celular atual tem dezenas de bilhões de transistores.</p>
+
 </div></main>
 
 <script>
