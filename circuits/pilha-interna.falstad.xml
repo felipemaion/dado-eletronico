@@ -1,0 +1,47 @@
+<cir f="1" ts="0.0005" ic="10.2" cb="50" pb="50" vr="2" mts="5e-11">
+<v x="96 320 96 256" f="0" wf="0" fr="50" maxv="1.5"/>
+<r x="96 256 96 192" f="0" r="0.2"/>
+<w x="96 192 96 128" f="0"/>
+<w x="96 128 192 128" f="0"/>
+<p x="192 128 192 320" f="1" me="0" sc="0" re="0"/>
+<w x="192 128 256 128" f="0"/>
+<w x="256 128 320 128" f="0"/>
+<s x="320 128 384 128" f="0" p="1" lab="L" key="l"/>
+<Ammeter x="384 128 448 128" f="1" me="0" sc="0"/>
+<w x="448 128 512 128" f="0"/>
+<w x="512 128 512 192" f="0"/>
+<r x="512 192 512 256" f="0" r="10"/>
+<w x="512 256 512 320" f="0"/>
+<w x="512 320 192 320" f="0"/>
+<w x="192 320 96 320" f="0"/>
+<g x="96 320 96 336" f="0"/>
+<w x="256 128 256 64" f="0"/>
+<w x="256 64 640 64" f="0"/>
+<s x="640 64 704 64" f="0" p="1" lab="C" key="c"/>
+<w x="704 64 768 64" f="0"/>
+<w x="768 64 768 192" f="0"/>
+<Ammeter x="768 192 768 256" f="1" me="0" sc="0"/>
+<w x="768 256 768 320" f="0"/>
+<w x="768 320 512 320" f="0"/>
+<x x="0 360 200 360" f="4" si="16" te="a PILHA por dentro:"/>
+<x x="0 382 200 382" f="4" si="16" te="química + resistor"/>
+<x x="536 230 736 230" f="4" si="16" te="APARELHO"/>
+<x x="792 230 992 230" f="4" si="16" te="CURTO"/>
+<x x="-460 -220 -260 -220" f="4" si="18" te="O RESISTOR DE DENTRO"/>
+<x x="-460 -196 -260 -196" f="4" si="18" te="① Toda pilha tem um resistor escondido"/>
+<x x="-460 -172 -260 -172" f="4" si="18" te="   dentro (a química não é perfeita)."/>
+<x x="-460 -148 -260 -148" f="4" si="18" te="② Sem nada ligado, o voltímetro"/>
+<x x="-460 -124 -260 -124" f="4" si="18" te="   mostra 1,5 V."/>
+<x x="-460 -100 -260 -100" f="4" si="18" te="③ Tecla L liga o aparelho: a tensão"/>
+<x x="-460 -76 -260 -76" f="4" si="18" te="   cai um pouco (um tanto fica dentro)."/>
+<x x="-460 -52 -260 -52" f="4" si="18" te="④ Pilha velha = resistor de dentro"/>
+<x x="-460 -28 -260 -28" f="4" si="18" te="   grande: com o aparelho, a tensão"/>
+<x x="-460 -4 -260 -4" f="4" si="18" te="   despenca. O aparelho para."/>
+<x x="-460 20 -260 20" f="4" si="18" te="⑤ Tecla C = CURTO (fio direto): a"/>
+<x x="-460 44 -260 44" f="4" si="18" te="   corrente vai a 7,5 A e tudo vira"/>
+<x x="-460 68 -260 68" f="4" si="18" te="   CALOR dentro da pilha. Perigo!"/>
+<x x="-460 430 -260 430" f="4" si="18" te="COMO TESTAR: tecle L. Mova 'Pilha"/>
+<x x="-460 454 -260 454" f="4" si="18" te="velha' (à direita). Tecle C e olhe o"/>
+<x x="-460 478 -260 478" f="4" si="18" te="amperímetro do curto."/>
+<adj e="1" ei="0" en="Resistance (ohms)" mn="0.1" mx="20" st="Pilha velha (resistor de dentro)"/>
+</cir>

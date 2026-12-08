@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Pilha de Perto</title>
+<meta name="claude:search" content="Página didática sobre a pilha para crianças e leigos: a bomba que empurra a energia, como funciona por dentro (zinco, dióxido de manganês e pasta, com animação interativa), história (Galvani, Volta, Daniell, Leclanché, pilha seca, alcalina, lítio e o Nobel de 2019), pilha x bateria x recarregável com tabela, tamanhos AA, AAA, C, D, 9 V e CR2032, série e paralelo, limites (resistor de dentro, curto, mAh com calculadora, não misturar, lítio estufado), materiais e descarte, com simulações no Falstad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  crianças e leigos, alegre, frases curtas, analogias (bomba d'água, balde, empurrão)
+   IDEA   a pilha não guarda eletricidade pronta: é uma reação química que EMPURRA elétrons, e um dia o material acaba
+   PICTURE pilha por dentro animada (zinco que some, elétrons no fio, lâmpada), pilhas desenhadas em escala
+   COLOUR laranja (#ff8a1f) da pilha; azul = elétrons; cinza = zinco; quase preto = dióxido de manganês
+   TYPE   Baloo 2 + Nunito (mesma família das outras páginas) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161c);--ink:light-dark(#1d1d27,#f3f1ec);--soft:light-dark(#f4f2ee,#22232c);--line:light-dark(#c9c6c0,#4a4b57);--card:light-dark(#ffffff,#1d1e26);--or:#ff8a1f;--ord:light-dark(#b85500,#ffa552);--paste:light-dark(#ffe7cf,#4a3220);--zinc:#a9b2bc;--mno:#3a3a46;--el:#1f6bff;--b3:#ffbf00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);color:#1d1d27;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+h3{font-size:22px;margin-bottom:4px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.ptop{background:var(--or);color:#1d1d27}
+.ptop p{font-size:19px;margin-top:10px;max-width:60ch}
+.hwrap{position:relative}
+.hbat{position:absolute;right:0;top:50%;width:clamp(170px,24vw,270px);transform:translateY(-50%) rotate(-10deg);animation:hb 5s ease-in-out infinite}
+@keyframes hb{50%{transform:translateY(-58%) rotate(-5deg)}}
+.hbat .lvl{animation:lv 6s ease-in-out infinite}@keyframes lv{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
+.ptop .wrap>h1,.ptop .wrap>p{max-width:calc(100% - 300px)}
+@media(max-width:760px){.hbat{display:none}.ptop .wrap>h1,.ptop .wrap>p{max-width:none}}
+.card{background:var(--soft);border-radius:18px;padding:16px}
+.card p{font-size:15px;margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.intro svg{width:100%;height:auto;display:block}
+.sec{margin-top:clamp(32px,5vw,52px)}
+.note{font-size:15px;opacity:.85}
+.sbtn{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 16px;min-height:44px;border-radius:14px;border:3px solid var(--ink);background:var(--c,var(--or));color:#1d1d27;font:800 18px "Baloo 2",sans-serif;text-decoration:none;box-shadow:0 4px 0 var(--ink)}
+.flow{animation:fl 1.1s linear infinite}@keyframes fl{to{stroke-dashoffset:-24}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 2.4s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+/* pilha por dentro */
+.px{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:clamp(14px,2.4vw,22px);box-shadow:0 8px 0 color-mix(in srgb,var(--or) 70%,#000)}
+.px svg{width:100%;height:auto;display:block}
+.px svg text{font-family:"Baloo 2",Nunito,sans-serif;fill:var(--ink)}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.pbtns button,.chips button{font:800 16px Nunito,sans-serif;padding:8px 14px;min-height:44px;border-radius:999px;border:2.5px solid var(--ink);background:var(--soft);color:var(--ink);cursor:pointer}
+.pbtns button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--or);color:#1d1d27}
+.pbtns button:focus-visible,.chips button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--el);outline-offset:2px}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.read{background:var(--soft);border-radius:14px;padding:8px 12px}
+.read small{display:block;font-weight:800;font-size:13px;opacity:.8}
+.read b{font:800 30px/1.1 "Baloo 2",sans-serif}
+.meter{height:18px;border-radius:999px;border:2px solid var(--ink);background:var(--soft);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e3312a,var(--or) 30%,#2fd08a);transition:width .2s}
+.pmsg{font:800 20px "Baloo 2",sans-serif;margin:12px 0 4px;min-height:2.2em}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.steps .card{border-top:6px solid var(--or)}
+.steps b,.lim b{font-family:"Baloo 2",sans-serif;font-size:18px;display:block;line-height:1.1;margin-bottom:4px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:800;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:18px;height:18px;flex:none}
+/* história */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tl li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:start}
+.tl .yr{font:800 24px "Baloo 2",sans-serif;background:var(--or);color:#1d1d27;border:3px solid var(--ink);border-radius:14px;text-align:center;padding:4px 0}
+.tl p{font-size:15px;margin:0}
+.hist{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.hist svg{width:100%;height:auto;display:block}
+/* tabela */
+.tbl{overflow-x:auto;border-radius:18px;border:2.5px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1.5px solid var(--line);vertical-align:top}
+th{background:var(--or);color:#1d1d27;font:800 16px "Baloo 2",sans-serif}
+tbody tr:nth-child(even){background:var(--soft)}
+td b{font-family:"Baloo 2",sans-serif;font-size:17px}
+.yes{color:light-dark(#0f7a4a,#4fe39f);font-weight:800}.no{color:light-dark(#b3261e,#ff8a80);font-weight:800}
+/* tamanhos */
+.sizes svg{width:100%;height:auto;display:block}
+.sizes svg text{font-family:"Baloo 2",Nunito,sans-serif;fill:var(--ink)}
+/* série e paralelo */
+.sp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center}
+.sp svg{width:100%;height:auto;display:block}
+.sp svg text{font-family:"Baloo 2",Nunito,sans-serif;fill:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.big{font:800 clamp(30px,4vw,44px)/1 "Baloo 2",sans-serif}
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
+.calc label{font-weight:800;display:block}
+.calc select,.calc input[type=number]{width:100%;font:700 17px Nunito,sans-serif;padding:8px 10px;min-height:44px;border-radius:12px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink)}
+.res{margin-top:14px;background:color-mix(in srgb,var(--or) 18%,var(--soft));border:3px dashed var(--or);border-radius:18px;padding:14px 16px}
+.res .big{display:block;margin:2px 0 4px}
+.lim .card{border-left:6px solid var(--or)}
+.warn{border:3px solid #e3312a !important;background:color-mix(in srgb,#e3312a 10%,var(--soft)) !important}
+.dado{border:3px dashed var(--ord);background:color-mix(in srgb,var(--or) 12%,var(--soft))}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cards3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.intro,.cards,.hist,.sp,.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps,.cards3,.reads{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:70px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.hbat,.hbat .lvl,.flow,.spin{animation:none}}
+</style>
+<!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
+.k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
+.k-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px)}
+.k-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px/1 "Baloo 2",Nunito,sans-serif;flex:none}
+.k-logo svg{width:38px;height:38px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.k-logo:hover svg{transform:rotate(-24deg) scale(1.08)}
+.k-links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none;padding:2px}
+.k-links::-webkit-scrollbar{display:none}
+.k-links a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font:800 16px/1 "Baloo 2",Nunito,sans-serif;border:2px solid transparent}
+.k-links a i{width:12px;height:12px;border-radius:50%;background:var(--kc);flex:none}
+.k-links a:hover{border-color:var(--ink)}
+.k-links a[aria-current]{background:var(--ink);color:var(--bg)}
+.k-links a:focus-visible,.k-logo:focus-visible{outline:3px solid var(--b4,#1f6bff);outline-offset:2px}
+@media(max-width:640px){.k-logo span{display:none}.k-links a{padding:6px 11px;font-size:15px}}
+
+/* botões: "bala" colorida com círculo de play, sombra que afunda ao apertar */
+.sbtn{display:inline-flex;align-items:center;gap:10px;min-height:54px;margin:12px 10px 0 0;padding:7px 22px 7px 7px;border:0;border-radius:999px;background:var(--c,var(--b3,#ffbf00));color:#1d1d27;font:800 18px/1.1 "Baloo 2",Nunito,sans-serif;text-decoration:none;text-align:left;cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 8px 18px -8px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+.sbtn::before{content:"";width:40px;height:40px;flex:none;border-radius:50%;background:#1d1d27 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1.5l5.5 3.5-5.5 3.5z' fill='%23fff'/%3E%3C/svg%3E") 55% 50%/16px no-repeat}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 7px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 12px 22px -8px rgba(0,0,0,.5)}
+.sbtn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000)}
+.sbtn:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost{min-height:46px;padding:6px 18px;background:transparent;color:var(--ink);font-size:16px;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.sbtn.k-ghost::before{display:none}
+.sbtn.k-ghost::after{content:"↗";font-size:18px}
+.sbtn.k-go::after{content:"→"}
+.sbtn.k-icon{width:48px;min-height:48px;padding:0;justify-content:center}.sbtn.k-icon::after{font-size:20px}
+.k-page{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:14px;min-height:52px;padding:8px 18px;border-radius:16px;background:color-mix(in srgb,var(--c,#ffbf00) 20%,transparent);border:2.5px dashed var(--c,#ffbf00);color:var(--ink);font:800 17px/1.15 "Baloo 2",Nunito,sans-serif;text-decoration:none;transition:background .15s}
+.k-page::after{content:"→";font-size:22px;transition:transform .15s}
+.k-page:hover{background:color-mix(in srgb,var(--c,#ffbf00) 38%,transparent)}.k-page:hover::after{transform:translateX(4px)}
+.k-page:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost:hover{background:var(--ink);color:var(--bg)}
+.sbtn[aria-expanded="true"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5h5v5h-5z' fill='%23fff'/%3E%3C/svg%3E")}
+
+/* simulador embutido (só no site; na claude.ai iframe de outro site é bloqueado) */
+.k-emb{grid-column:1/-1;width:100%;margin:16px 0 6px;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 0 0 3px var(--ink),0 18px 40px -18px rgba(0,0,0,.6)}
+.k-emb iframe{display:block;width:100%;height:min(78vh,640px);border:0;background:#000}
+.k-emb p{margin:0;padding:10px 16px;font-size:15px;background:var(--b3,#ffbf00);color:#1d1d27;font-weight:700}
+
+/* rodapé: continue explorando */
+.k-foot{background:var(--soft);padding:clamp(32px,5vw,64px) max(5vw,16px);margin-top:clamp(40px,6vw,72px)}
+.k-in2{max-width:1080px;margin:0 auto}
+.k-foot h2{font:800 clamp(28px,3.6vw,38px)/1.05 "Baloo 2",Nunito,sans-serif;margin:0 0 18px;color:var(--ink)}
+.k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.k-tile{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:var(--kc);color:#1d1d27;text-decoration:none;box-shadow:0 6px 0 color-mix(in srgb,var(--kc) 50%,#000);transition:transform .15s}
+.k-tile:hover{transform:translateY(-4px) rotate(-1deg)}
+.k-tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.k-tile svg{width:60px;height:60px;flex:none;background:#fff;border-radius:16px;padding:6px;color:#1d1d27}
+.k-tile b{display:block;font:800 22px/1.1 "Baloo 2",Nunito,sans-serif}
+.k-tile small{font-size:14px;line-height:1.3;display:block;margin-top:2px}
+.k-back{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:54px;padding:8px 24px;border-radius:999px;background:var(--ink);color:var(--bg);font:800 19px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none}
+.k-back:hover{transform:translateX(-4px)}
+.k-back:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sbtn,.k-tile,.k-logo svg,.k-back{transition:none}.sbtn:hover,.k-tile:hover,.k-back:hover,.k-logo:hover svg{transform:none}}
+</style><!--/KIT:css--></head>
+<body><!--KIT:nav--><nav class="k-nav" aria-label="Páginas do dado"><div class="k-in"><a class="k-logo" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="33" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="15" cy="33" r="4.2" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#fff"/></svg><span>Dado eletrônico</span></a><div class="k-links"><a href="index.html" style="--kc:#ff6b5e"><i></i>Início</a><a href="pilha.html" style="--kc:#ff8a1f" aria-current="page"><i></i>Pilha</a><a href="resistor.html" style="--kc:#ffbf00"><i></i>Resistor</a><a href="capacitor.html" style="--kc:#4fa3ff"><i></i>Capacitor</a><a href="diodo.html" style="--kc:#ff8fc8"><i></i>Diodo</a><a href="transistor.html" style="--kc:#8f7bff"><i></i>Transistor</a><a href="chip-555.html" style="--kc:#ffd84d"><i></i>555</a><a href="chip-4017.html" style="--kc:#6fd3ff"><i></i>4017</a><a href="portinhas.html" style="--kc:#2fd08a"><i></i>Portinhas</a></div></div></nav><!--/KIT:nav-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="s-cell"><rect x="-13" y="-34" width="26" height="62" rx="5" fill="#ff8a1f" stroke="currentColor" stroke-width="2.5"/><rect x="-13" y="-34" width="26" height="18" rx="5" fill="#1d1d27" stroke="currentColor" stroke-width="2.5"/><rect x="-5" y="-40" width="10" height="6" rx="2" fill="#c9c6c0" stroke="currentColor" stroke-width="2"/><text x="0" y="12" text-anchor="middle" font-size="13" font-weight="800" fill="#1d1d27">1,5</text></g>
+</defs></svg>
+
+<header class="band top ptop"><div class="wrap hwrap">
+<svg class="hbat" viewBox="0 0 260 120" aria-hidden="true">
+<rect x="20" y="20" width="200" height="80" rx="16" fill="#1d1d27"/><rect x="220" y="44" width="22" height="32" rx="5" fill="#e8e4dc" stroke="#1d1d27" stroke-width="4"/>
+<rect x="32" y="32" width="176" height="56" rx="9" fill="#2b2b36"/>
+<g class="lvl" style="transform-origin:34px 60px"><rect x="34" y="34" width="172" height="52" rx="7" fill="#2fd08a"/></g>
+<text x="70" y="74" font-size="30" font-weight="800" fill="#fff" font-family="Baloo 2,sans-serif">−</text><text x="174" y="76" font-size="30" font-weight="800" fill="#fff" font-family="Baloo 2,sans-serif">+</text>
+</svg>
+<h1>A pilha de perto</h1>
+<p>É ela que dá vida ao dado: quatro pilhas AA empurram a energia para todo o circuito. Aqui você vê o que tem dentro, de onde ela veio, por que ela acaba e como usar sem perigo.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section class="intro">
+<div class="card">
+<h2>A bomba que empurra</h2>
+<p>Pense num circuito como um <b>cano de água fechado</b>, em roda. A pilha é a <b>bomba</b>: ela empurra a água (os elétrons) para dar a volta. No caminho, a água gira uma rodinha: é a lâmpada, o motor, o dado.</p>
+<p>A pilha <b>não guarda eletricidade pronta</b>, como um balde guarda água. Ela guarda <b>material</b> que, ao reagir, dá o empurrão. A força do empurrão é a <b>tensão</b>, medida em volts (V): numa pilha comum, <b>1,5 V</b>.</p>
+<p>Os elétrons saem pelo lado <b>−</b>, passam pelo aparelho e voltam pelo <b>+</b>. Sem o caminho fechado, a bomba fica parada e nada se gasta.</p>
+<a class="sbtn" data-sim="pl-serie" target="_blank" rel="noopener">Simular: 1 pilha, 4 em série, 4 em paralelo</a>
+</div>
+<div class="card">
+<svg viewBox="0 0 320 230" role="img" aria-label="Analogia: uma bomba empurra a água num cano fechado e a água gira uma rodinha, como a pilha empurra os elétrons pela lâmpada">
+<path d="M60 70V30H260V70M260 160V200H60V160" stroke="currentColor" stroke-width="14" fill="none" stroke-linejoin="round" opacity=".18"/>
+<path class="flow" d="M60 160V200H260V160M260 70V30H60V70" stroke="#1f6bff" stroke-width="5" stroke-dasharray="8 16" fill="none" stroke-linecap="round"/>
+<rect x="28" y="70" width="64" height="90" rx="12" fill="#ff8a1f" stroke="currentColor" stroke-width="3"/>
+<text x="60" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#1d1d27">bomba</text><text x="60" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#1d1d27">(pilha)</text>
+<text x="60" y="64" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">−</text><text x="60" y="178" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">+</text>
+<circle cx="260" cy="115" r="40" fill="var(--card)" stroke="currentColor" stroke-width="3"/>
+<g class="spin"><path d="M260 80V150M225 115H295M235 90L285 140M285 90L235 140" stroke="#ff8a1f" stroke-width="6" stroke-linecap="round"/></g>
+<circle cx="260" cy="115" r="7" fill="currentColor"/>
+<text x="260" y="176" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">rodinha</text><text x="260" y="192" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">(lâmpada)</text>
+<text x="160" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">elétrons andando →</text>
+</svg>
+</div>
+</section>
+
+<h2 class="sec">1. Por dentro da pilha</h2>
+<p>Toda pilha tem <b>dois materiais diferentes</b> separados por uma <b>pasta</b> (o eletrólito). Na pilha comum: <b>zinco</b> no lado − e <b>dióxido de manganês</b> no lado +. Ligue a lâmpada e veja o que acontece.</p>
+
+<div class="px" id="px">
+<svg id="psvg" viewBox="0 0 640 330" role="img" aria-label="Animação da pilha por dentro: zinco à esquerda, dióxido de manganês à direita, pasta no meio; fio em cima com uma lâmpada">
+<path id="pwire" d="M180 96V40H460V96" stroke="var(--ink)" stroke-width="7" fill="none" stroke-linejoin="round"/>
+<path id="pshort" d="M290 40H350" stroke="#e3312a" stroke-width="7" fill="none" opacity="0"/>
+<g id="pbulb">
+<circle id="pglow" cx="320" cy="40" r="34" fill="#ffd84d" opacity="0"/>
+<circle cx="320" cy="40" r="20" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<path id="pfil" d="M308 44q4 -14 8 0t8 0" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<rect x="290" y="34" width="10" height="12" fill="var(--ink)"/><rect x="340" y="34" width="10" height="12" fill="var(--ink)"/>
+</g>
+<g id="pel"></g>
+<rect id="pcell" x="120" y="96" width="400" height="210" rx="20" fill="var(--paste)" stroke="var(--ink)" stroke-width="4"/>
+<rect x="140" y="110" width="80" height="182" rx="6" fill="#e8e4dc" opacity=".55"/>
+<rect id="pzn" x="140" y="110" width="80" height="182" rx="6" fill="var(--zinc)" stroke="var(--ink)" stroke-width="2.5"/>
+<rect x="420" y="110" width="80" height="182" rx="6" fill="var(--mno)" stroke="var(--ink)" stroke-width="2.5"/>
+<g id="pions"></g>
+<text x="180" y="210" text-anchor="middle" font-size="40" font-weight="800">−</text>
+<text x="460" y="212" text-anchor="middle" font-size="40" font-weight="800" style="fill:#fff">+</text>
+<text x="180" y="326" text-anchor="middle" font-size="16" font-weight="800">zinco</text>
+<text x="320" y="326" text-anchor="middle" font-size="16" font-weight="800">pasta</text>
+<text x="460" y="326" text-anchor="middle" font-size="16" font-weight="800">dióxido de manganês</text>
+<text id="phot" x="320" y="140" text-anchor="middle" font-size="22" font-weight="800" opacity="0" style="fill:#e3312a">ESQUENTANDO!</text>
+</svg>
+<div class="pbtns">
+<button id="bLamp" aria-pressed="false">Ligar a lâmpada</button>
+<button id="bShort" aria-pressed="false">Fio direto (curto)</button>
+<button id="bFast" aria-pressed="false">Tempo rápido ×10</button>
+<button id="bNew">Pilha nova</button>
+</div>
+<div class="reads">
+<div class="read"><small>Tensão (empurrão)</small><b id="rV">1,55 V</b></div>
+<div class="read"><small>Corrente</small><b id="rI">0 mA</b></div>
+<div class="read"><small>Material que resta</small><b id="rQ">100%</b><div class="meter" aria-hidden="true"><i id="rM"></i></div></div>
+</div>
+<p class="pmsg" id="pmsg" aria-live="polite"></p>
+<div class="legend"><span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="#1f6bff"/></svg> elétron (corre pelo fio)</span><span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="#ff8a1f" stroke="currentColor" stroke-width="1.5"/></svg> íon (anda por dentro da pasta)</span><span><svg viewBox="0 0 18 18"><rect x="1" y="1" width="16" height="16" fill="#a9b2bc"/></svg> zinco (vai sumindo)</span></div>
+</div>
+
+<div class="steps">
+<div class="card"><b>① Dois materiais</b><p>O zinco "quer" se livrar de elétrons. O dióxido de manganês "quer" receber. Essa diferença de vontade é a tensão: 1,5 V.</p></div>
+<div class="card"><b>② A pasta separa</b><p>A pasta no meio não deixa elétron passar por dentro. Eles só chegam ao + se fizerem a volta <b>por fora</b>, pelo fio.</p></div>
+<div class="card"><b>③ O caminho fecha</b><p>Ligou o aparelho: os elétrons correm do − ao +, e partículas com carga (os <b>íons</b>) andam pela pasta para fechar a roda.</p></div>
+<div class="card"><b>④ O material acaba</b><p>A cada elétron que sai, um pouquinho de zinco vira óxido de zinco. Quando o zinco acaba, a pilha "morre": não há mais quem empurre.</p></div>
+</div>
+
+<h2 class="sec">2. Um pouco de história</h2>
+<div class="hist">
+<ol class="tl">
+<li><span class="yr">1780</span><p><b>Galvani e a perna de rã.</b> O italiano Luigi Galvani viu a perna de uma rã morta se mexer quando tocada por dois metais diferentes. Ele achou que a eletricidade vinha do animal.</p></li>
+<li><span class="yr">1800</span><p><b>A pilha de Volta.</b> Alessandro Volta mostrou que o segredo eram os <b>dois metais</b> com algo molhado no meio. Ele <b>empilhou</b> discos de zinco e cobre separados por pano com água salgada: a primeira pilha. Por isso o nome "pilha", e por isso a tensão se mede em <b>volts</b>.</p></li>
+<li><span class="yr">1836</span><p><b>Pilha de Daniell.</b> John Daniell fez uma pilha de zinco e cobre em dois líquidos que dava tensão firme por mais tempo. Serviu ao telégrafo.</p></li>
+<li><span class="yr">1859</span><p><b>Chumbo-ácido.</b> Gaston Planté inventou a primeira pilha <b>recarregável</b>. A bateria de carro de hoje ainda é desse tipo.</p></li>
+<li><span class="yr">1866</span><p><b>Leclanché.</b> Georges Leclanché usou zinco e dióxido de manganês: a química da pilha comum até hoje. Mas ainda era molhada, num pote de vidro.</p></li>
+<li><span class="yr">1886</span><p><b>A pilha seca.</b> Carl Gassner trocou o líquido por uma <b>pasta</b>. Agora dava para carregar no bolso, de qualquer jeito: nasceu a lanterna.</p></li>
+<li><span class="yr">1959</span><p><b>A alcalina.</b> Lewis Urry criou a pilha alcalina, que dura bem mais que a comum. É a mais vendida hoje.</p></li>
+<li><span class="yr">1991</span><p><b>Íon-lítio.</b> Leve e recarregável, chegou às lojas em 1991 e permitiu o celular, o notebook e o carro elétrico. Em <b>2019</b>, John Goodenough, Stanley Whittingham e Akira Yoshino ganharam o <b>Prêmio Nobel</b> de Química por ela.</p></li>
+</ol>
+<div class="card">
+<svg viewBox="0 0 220 300" role="img" aria-label="A pilha de Volta: discos de zinco, pano molhado e cobre empilhados, ligados por um fio">
+<g id="vstack"></g>
+<path d="M60 40H20V270H60" stroke="currentColor" stroke-width="4" fill="none"/>
+<circle cx="20" cy="155" r="13" fill="#ffd84d" stroke="currentColor" stroke-width="3"/>
+<text x="110" y="292" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">a pilha de Volta (1800)</text>
+<g font-size="12" font-weight="800" fill="currentColor"><text x="168" y="62">cobre</text><text x="168" y="76">pano</text><text x="168" y="90">zinco</text></g>
+</svg>
+<p class="note">Cada trio (cobre, pano molhado, zinco) dá menos de 1 V. Empilhando vários, as tensões somam. É a mesma ideia das 4 pilhas do dado.</p>
+</div>
+</div>
+
+<h2 class="sec">3. Pilha, bateria e recarregável</h2>
+<div class="cards3">
+<div class="card"><h3>Pilha</h3><p>Uma <b>célula</b> só: dois materiais e a pasta. Dá a tensão da sua química: 1,5 V na comum e na alcalina.</p></div>
+<div class="card"><h3>Bateria</h3><p>Várias células <b>juntas</b> num pacote. A "bateria" de 9 V tem <b>6 pilhinhas de 1,5 V</b> em série dentro. A de carro tem 6 células de 2 V: 12 V. (No dia a dia, muita gente chama tudo de bateria.)</p></div>
+<div class="card"><h3>Recarregável</h3><p>A química <b>anda para trás</b> quando um carregador empurra corrente ao contrário: o material volta a ser como era. Aguenta centenas de recargas.</p></div>
+</div>
+<div class="cards sec" style="margin-top:14px">
+<div class="card">
+<svg viewBox="0 0 320 170" role="img" aria-label="Bateria de 9 V aberta: seis pilhas pequenas de 1,5 V ligadas em série">
+<rect x="10" y="30" width="300" height="120" rx="12" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="7 6"/>
+<g id="nine"></g>
+<path d="M44 122V146H22V8H92M228 8H274V54" stroke="currentColor" stroke-width="3" fill="none"/>
+<text x="160" y="14" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">6 × 1,5 V = 9 V</text>
+</svg>
+<p class="note">Por dentro da bateria de 9 V: seis pilhinhas, uma ligada na outra (em série).</p>
+</div>
+<div class="card dado">
+<h3>E no dado?</h3>
+<p>O dado usa <b>4 pilhas AA em série</b>: 4 × 1,5 = <b>6 V</b>. Elas ficam num suporte que já faz a ligação do + de uma no − da outra.</p>
+<p>Logo depois das pilhas vem o diodo <b>D11</b>: se alguém puser uma pilha ao contrário, ele fecha a porta e nada estraga.</p>
+<a class="sbtn" style="--c:#ff8fc8" href="diodo.html" target="_blank" rel="noopener">Ver o diodo de perto</a>
+</div>
+</div>
+
+<h3 class="sec" style="margin-bottom:10px">Comparando os tipos</h3>
+<div class="tbl"><table>
+<thead><tr><th>Tipo</th><th>Tensão de cada célula</th><th>Recarrega?</th><th>Onde aparece</th><th>Bom saber</th></tr></thead>
+<tbody>
+<tr><td><b>Comum</b> (zinco-carvão)</td><td>1,5 V</td><td class="no">Não</td><td>Controle remoto, relógio</td><td>Barata, dura pouco com aparelho que gasta muito.</td></tr>
+<tr><td><b>Alcalina</b></td><td>1,5 V</td><td class="no">Não</td><td>Brinquedos, lanterna, o dado</td><td>Dura umas 3 a 5 vezes mais que a comum.</td></tr>
+<tr><td><b>Lítio de botão</b> (CR2032)</td><td>3 V</td><td class="no">Não</td><td>Placa-mãe, balança, chave de carro</td><td>Pequena e dura anos. <b>Perigosa se engolida</b>: longe das crianças pequenas.</td></tr>
+<tr><td><b>NiMH</b></td><td>1,2 V</td><td class="yes">Sim</td><td>Câmera, controle de videogame</td><td>Mesmo tamanho AA, um pouco menos de tensão. Centenas de recargas.</td></tr>
+<tr><td><b>Íon-lítio</b></td><td>3,7 V</td><td class="yes">Sim</td><td>Celular, notebook, patinete</td><td>Muita energia em pouco peso. Precisa de circuito de proteção.</td></tr>
+<tr><td><b>Chumbo-ácido</b></td><td>2 V (6 juntas = 12 V)</td><td class="yes">Sim</td><td>Carro, nobreak</td><td>Pesada, tem ácido e chumbo: só descarte em ponto de coleta.</td></tr>
+</tbody></table></div>
+
+<h2 class="sec">4. Os tamanhos</h2>
+<p>AAA, AA, C e D dão <b>a mesma tensão: 1,5 V</b>. A diferença é o tamanho do "tanque": pilha maior tem mais material dentro, então <b>dura mais</b>. Desenho em escala, com a carga típica de uma alcalina (em mAh, veja na seção 6).</p>
+<div class="card sizes">
+<svg id="sizes" viewBox="0 0 640 260" role="img" aria-label="Pilhas desenhadas em escala: AAA, AA, C, D, bateria de 9 V e botão CR2032"></svg>
+</div>
+
+<h2 class="sec">5. Série e paralelo</h2>
+<div class="sp">
+<div class="card">
+<svg id="spsvg" viewBox="0 0 360 230" role="img" aria-label="Pilhas ligadas em série ou em paralelo"></svg>
+</div>
+<div>
+<p><b>Em série</b> (o + de uma no − da outra): as tensões <b>somam</b>. A carga continua a de uma pilha.</p>
+<p><b>Em paralelo</b> (+ com +, − com −): a tensão fica <b>a mesma</b>, mas cabe mais carga: <b>dura mais</b>.</p>
+<div class="chips" role="group" aria-label="Quantas pilhas"><button data-n="1">1 pilha</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4" aria-pressed="true">4</button></div>
+<div class="chips" role="group" aria-label="Como ligar"><button data-m="s" aria-pressed="true">Em série</button><button data-m="p">Em paralelo</button></div>
+<p style="margin-top:10px">Tensão: <span class="big" id="spV">6 V</span></p>
+<p>Carga (pilhas AA alcalinas): <b id="spQ">2 500 mAh</b></p>
+<p class="note" id="spN"></p>
+<a class="sbtn" data-sim="pl-serie" target="_blank" rel="noopener">Simular série e paralelo</a>
+</div>
+</div>
+
+<h2 class="sec">6. Os limites da pilha</h2>
+<div class="cards lim">
+<div class="card"><b>A tensão cai com o uso</b><p>Nova, a alcalina dá uns 1,6 V. Com o uso vai descendo, 1,3… 1,1… Perto de 0,9 V ela está "morta" para a maioria dos aparelhos. A luz fica fraca antes de apagar.</p>
+<a class="sbtn" data-sim="pl-descarga" target="_blank" rel="noopener">Simular a pilha acabando</a></div>
+<div class="card"><b>O resistor escondido</b><p>Toda pilha tem um pouco de resistência <b>dentro</b>. Quando o aparelho puxa corrente, parte da tensão fica lá dentro. Na pilha velha esse resistor cresce: sem nada ligado ela mostra 1,4 V, mas com o aparelho cai para menos de 1 V.</p>
+<a class="sbtn" data-sim="pl-interna" target="_blank" rel="noopener">Simular o resistor de dentro</a></div>
+<div class="card warn"><b>Curto-circuito: perigo</b><p>Ligar o + direto no − com um fio (ou uma chave, ou moedas no bolso) não tem nada para frear: a corrente fica enorme, toda a energia vira <b>calor dentro da pilha</b>. Ela esquenta, pode vazar e, no lítio, pegar fogo.</p></div>
+<div class="card"><b>Não misture nova com velha</b><p>Em série, a pilha nova empurra a velha ao contrário: a velha esquenta e vaza. Em paralelo, a nova gasta energia enchendo a velha. Troque <b>todas juntas</b>, iguais, da mesma marca.</p>
+<a class="sbtn" data-sim="pl-misturar" target="_blank" rel="noopener">Simular nova + velha</a></div>
+<div class="card warn"><b>Não recarregue pilha comum</b><p>Só a que diz "recarregável" (NiMH, íon-lítio). Pilha comum ou alcalina no carregador esquenta, solta gás e pode estourar ou vazar.</p></div>
+<div class="card warn"><b>Lítio estufado</b><p>Bateria de celular inchada, quente ou com cheiro estranho: pare de usar e de carregar. Não fure, não amasse, não jogue no fogo. Leve a um ponto de coleta.</p></div>
+</div>
+
+<h3 class="sec" style="margin-bottom:6px">Quanto tempo dura?</h3>
+<p>A carga da pilha vem em <b>mAh</b> (miliampère-hora): é quanta corrente ela dá por quanto tempo. Uma AA de <b>2 500 mAh</b> daria 2 500 mA por 1 hora, ou 25 mA por 100 horas. A conta é: <b>mAh ÷ mA = horas</b>.</p>
+<div class="card">
+<div class="calc">
+<div><label for="cBat">Pilha</label><select id="cBat">
+<option value="1000">AAA alcalina (~1 000 mAh)</option><option value="2500" selected>AA alcalina (~2 500 mAh)</option><option value="2000">AA recarregável NiMH (~2 000 mAh)</option><option value="8000">C alcalina (~8 000 mAh)</option><option value="15000">D alcalina (~15 000 mAh)</option><option value="550">9 V alcalina (~550 mAh)</option><option value="220">Botão CR2032 (~220 mAh)</option><option value="4000">Bateria de celular (~4 000 mAh)</option>
+</select></div>
+<div><label for="cmA">Aparelho puxa (mA)</label><input id="cmA" type="number" min="0.01" step="any" value="20"></div>
+</div>
+<div class="chips" role="group" aria-label="Exemplos de aparelho" style="margin-top:10px">
+<button data-ma="20" aria-pressed="true">LED (20 mA)</button><button data-ma="150">Lanterna (150 mA)</button><button data-ma="300">Carrinho com motor (300 mA)</button><button data-ma="10">Mouse sem fio (10 mA)</button><button data-ma="0.05">Relógio de parede (0,05 mA)</button>
+</div>
+<div class="res" aria-live="polite"><span id="cEq"></span><span class="big" id="cOut"></span><span class="note">Na vida real dura um pouco menos: o aparelho para antes da pilha zerar, e corrente grande aproveita pior a pilha.</span></div>
+</div>
+
+<h2 class="sec">7. Do que é feita e onde jogar fora</h2>
+<div class="cards">
+<div class="card"><h3>Materiais</h3>
+<p><b>Comum e alcalina:</b> zinco, dióxido de manganês, carvão (grafite), uma pasta (cloreto de amônio ou hidróxido de potássio) e o copo de aço.</p>
+<p><b>Recarregáveis:</b> níquel e metais especiais (NiMH), lítio, cobalto e grafite (íon-lítio), chumbo e ácido (carro).</p>
+<p>Pilhas antigas tinham <b>mercúrio</b> e <b>cádmio</b>, muito venenosos. Hoje quase não têm, mas os metais continuam fazendo mal à água e à terra.</p></div>
+<div class="card dado"><h3>Descarte certo</h3>
+<p><b>Nunca no lixo comum.</b> No aterro, a pilha enferruja, vaza e os metais vão para a terra e a água.</p>
+<p>Guarde as usadas num pote e leve a um <b>ponto de coleta</b>: supermercados, farmácias, lojas de eletrônicos e de celular costumam ter. No Brasil, quem fabrica e vende é obrigado a receber de volta.</p>
+<p>Ponha <b>fita adesiva</b> nos polos das baterias de 9 V e de lítio antes de guardar: assim uma não faz curto com a outra.</p>
+<p>Bateria vazando (pó branco)? Não encoste a mão: use luva ou papel e limpe o contato com um cotonete com vinagre.</p></div>
+</div>
+
+</div></main>
+
+<script>
+const SIM=/*SIM*/{"pl-serie": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0005%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3Cv%20x%3D%220%20320%200%20192%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cw%20x%3D%220%20192%200%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%220%20128%2064%20128%22%20f%3D%220%22%2F%3E%0A%3CAmmeter%20x%3D%2264%20128%20128%20128%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cw%20x%3D%22128%20128%20160%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20128%20160%20192%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22160%20192%20160%20256%22%20f%3D%220%22%20r%3D%2210%22%2F%3E%0A%3Cw%20x%3D%22160%20256%20160%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20320%200%20320%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22160%20320%20160%20336%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20192%20224%20192%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22224%20192%20224%20256%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%22224%20256%20160%20256%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%220%2060%20200%2060%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%221%20PILHA%22%2F%3E%0A%3Cv%20x%3D%22352%20448%20352%20384%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cv%20x%3D%22352%20384%20352%20320%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cv%20x%3D%22352%20320%20352%20256%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cv%20x%3D%22352%20256%20352%20192%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cw%20x%3D%22352%20192%20352%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22352%20128%20416%20128%22%20f%3D%220%22%2F%3E%0A%3CAmmeter%20x%3D%22416%20128%20480%20128%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cw%20x%3D%22480%20128%20512%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22512%20128%20512%20192%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22512%20192%20512%20256%22%20f%3D%220%22%20r%3D%2210%22%2F%3E%0A%3Cw%20x%3D%22512%20256%20512%20448%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22512%20448%20352%20448%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22512%20448%20512%20464%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22512%20192%20576%20192%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22576%20192%20576%20256%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%22576%20256%20512%20256%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22320%2060%20520%2060%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%224%20EM%20S%C3%89RIE%22%2F%3E%0A%3Cv%20x%3D%22704%20320%20704%20256%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cr%20x%3D%22704%20256%20704%20192%22%20f%3D%220%22%20r%3D%220.2%22%2F%3E%0A%3CAmmeter%20x%3D%22704%20192%20704%20128%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cv%20x%3D%22768%20320%20768%20256%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cr%20x%3D%22768%20256%20768%20192%22%20f%3D%220%22%20r%3D%220.2%22%2F%3E%0A%3CAmmeter%20x%3D%22768%20192%20768%20128%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cv%20x%3D%22832%20320%20832%20256%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cr%20x%3D%22832%20256%20832%20192%22%20f%3D%220%22%20r%3D%220.2%22%2F%3E%0A%3CAmmeter%20x%3D%22832%20192%20832%20128%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cv%20x%3D%22896%20320%20896%20256%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cr%20x%3D%22896%20256%20896%20192%22%20f%3D%220%22%20r%3D%220.2%22%2F%3E%0A%3CAmmeter%20x%3D%22896%20192%20896%20128%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cw%20x%3D%22704%20128%20768%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22768%20128%20832%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22832%20128%20896%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22896%20128%20992%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22992%20128%20992%20192%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22992%20192%20992%20256%22%20f%3D%220%22%20r%3D%2210%22%2F%3E%0A%3Cw%20x%3D%22992%20256%20992%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22992%20320%20896%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22896%20320%20832%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22832%20320%20768%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22768%20320%20704%20320%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22992%20320%20992%20336%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22992%20192%201056%20192%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%221056%20192%201056%20256%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%221056%20256%20992%20256%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22704%2060%20904%2060%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%224%20EM%20PARALELO%22%2F%3E%0A%3Cx%20x%3D%22-460%20-200%20-260%20-200%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22S%C3%89RIE%20E%20PARALELO%22%2F%3E%0A%3Cx%20x%3D%22-460%20-176%20-260%20-176%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%201%20pilha%3A%201%2C5%20V%20no%20aparelho%20%2810%20%CE%A9%29.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-152%20-260%20-152%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%204%20em%20S%C3%89RIE%20%28o%20%2B%20de%20uma%20no%20%E2%88%92%20da%22%2F%3E%0A%3Cx%20x%3D%22-460%20-128%20-260%20-128%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20outra%29%3A%20as%20tens%C3%B5es%20somam%3A%206%20V.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-104%20-260%20-104%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20%C3%89%20assim%20no%20dado%20%284%20pilhas%20AA%29.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-80%20-260%20-80%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%204%20em%20PARALELO%20%28%2B%20com%20%2B%2C%20%E2%88%92%20com%20%E2%88%92%29%3A%22%2F%3E%0A%3Cx%20x%3D%22-460%20-56%20-260%20-56%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20continua%201%2C5%20V%2C%20mas%20cada%20pilha%20s%C3%B3%22%2F%3E%0A%3Cx%20x%3D%22-460%20-32%20-260%20-32%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20d%C3%A1%201%2F4%20da%20corrente%3A%20dura%204%C3%97%20mais.%22%2F%3E%0A%3Cx%20x%3D%22-460%20420%20-260%20420%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20compare%20os%20volt%C3%ADmetros%22%2F%3E%0A%3Cx%20x%3D%22-460%20444%20-260%20444%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22e%20os%20amper%C3%ADmetros%20%28um%20em%20cada%20pilha%22%2F%3E%0A%3Cx%20x%3D%22-460%20468%20-260%20468%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22do%20paralelo%29.%22%2F%3E%0A%3C%2Fcir%3E%0A", "pl-interna": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0005%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%222%22%20mts%3D%225e-11%22%3E%0A%3Cv%20x%3D%2296%20320%2096%20256%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cr%20x%3D%2296%20256%2096%20192%22%20f%3D%220%22%20r%3D%220.2%22%2F%3E%0A%3Cw%20x%3D%2296%20192%2096%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20128%20192%20128%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22192%20128%20192%20320%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%22192%20128%20256%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22256%20128%20320%20128%22%20f%3D%220%22%2F%3E%0A%3Cs%20x%3D%22320%20128%20384%20128%22%20f%3D%220%22%20p%3D%221%22%20lab%3D%22L%22%20key%3D%22l%22%2F%3E%0A%3CAmmeter%20x%3D%22384%20128%20448%20128%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cw%20x%3D%22448%20128%20512%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22512%20128%20512%20192%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22512%20192%20512%20256%22%20f%3D%220%22%20r%3D%2210%22%2F%3E%0A%3Cw%20x%3D%22512%20256%20512%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22512%20320%20192%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22192%20320%2096%20320%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%2296%20320%2096%20336%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22256%20128%20256%2064%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22256%2064%20640%2064%22%20f%3D%220%22%2F%3E%0A%3Cs%20x%3D%22640%2064%20704%2064%22%20f%3D%220%22%20p%3D%221%22%20lab%3D%22C%22%20key%3D%22c%22%2F%3E%0A%3Cw%20x%3D%22704%2064%20768%2064%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22768%2064%20768%20192%22%20f%3D%220%22%2F%3E%0A%3CAmmeter%20x%3D%22768%20192%20768%20256%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cw%20x%3D%22768%20256%20768%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22768%20320%20512%20320%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%220%20360%20200%20360%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22a%20PILHA%20por%20dentro%3A%22%2F%3E%0A%3Cx%20x%3D%220%20382%20200%20382%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22qu%C3%ADmica%20%2B%20resistor%22%2F%3E%0A%3Cx%20x%3D%22536%20230%20736%20230%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22APARELHO%22%2F%3E%0A%3Cx%20x%3D%22792%20230%20992%20230%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22CURTO%22%2F%3E%0A%3Cx%20x%3D%22-460%20-220%20-260%20-220%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22O%20RESISTOR%20DE%20DENTRO%22%2F%3E%0A%3Cx%20x%3D%22-460%20-196%20-260%20-196%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Toda%20pilha%20tem%20um%20resistor%20escondido%22%2F%3E%0A%3Cx%20x%3D%22-460%20-172%20-260%20-172%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20dentro%20%28a%20qu%C3%ADmica%20n%C3%A3o%20%C3%A9%20perfeita%29.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-148%20-260%20-148%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Sem%20nada%20ligado%2C%20o%20volt%C3%ADmetro%22%2F%3E%0A%3Cx%20x%3D%22-460%20-124%20-260%20-124%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20mostra%201%2C5%20V.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-100%20-260%20-100%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Tecla%20L%20liga%20o%20aparelho%3A%20a%20tens%C3%A3o%22%2F%3E%0A%3Cx%20x%3D%22-460%20-76%20-260%20-76%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20cai%20um%20pouco%20%28um%20tanto%20fica%20dentro%29.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-52%20-260%20-52%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20Pilha%20velha%20%3D%20resistor%20de%20dentro%22%2F%3E%0A%3Cx%20x%3D%22-460%20-28%20-260%20-28%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20grande%3A%20com%20o%20aparelho%2C%20a%20tens%C3%A3o%22%2F%3E%0A%3Cx%20x%3D%22-460%20-4%20-260%20-4%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20despenca.%20O%20aparelho%20para.%22%2F%3E%0A%3Cx%20x%3D%22-460%2020%20-260%2020%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A4%20Tecla%20C%20%3D%20CURTO%20%28fio%20direto%29%3A%20a%22%2F%3E%0A%3Cx%20x%3D%22-460%2044%20-260%2044%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20corrente%20vai%20a%207%2C5%20A%20e%20tudo%20vira%22%2F%3E%0A%3Cx%20x%3D%22-460%2068%20-260%2068%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20CALOR%20dentro%20da%20pilha.%20Perigo%21%22%2F%3E%0A%3Cx%20x%3D%22-460%20430%20-260%20430%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20TESTAR%3A%20tecle%20L.%20Mova%20%27Pilha%22%2F%3E%0A%3Cx%20x%3D%22-460%20454%20-260%20454%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22velha%27%20%28%C3%A0%20direita%29.%20Tecle%20C%20e%20olhe%20o%22%2F%3E%0A%3Cx%20x%3D%22-460%20478%20-260%20478%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22amper%C3%ADmetro%20do%20curto.%22%2F%3E%0A%3Cadj%20e%3D%221%22%20ei%3D%220%22%20en%3D%22Resistance%20%28ohms%29%22%20mn%3D%220.1%22%20mx%3D%2220%22%20st%3D%22Pilha%20velha%20%28resistor%20de%20dentro%29%22%2F%3E%0A%3C%2Fcir%3E%0A", "pl-descarga": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3Cc%20x%3D%2296%20192%2096%20256%22%20f%3D%220%22%20c%3D%220.05%22%20iv%3D%226%22%20sr%3D%220%22%20vd%3D%226%22%2F%3E%0A%3Cw%20x%3D%2296%20192%2096%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20128%20192%20128%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22192%20128%20256%20128%22%20f%3D%220%22%20r%3D%22100%22%2F%3E%0A%3Cw%20x%3D%22256%20128%20288%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%20128%20288%20192%22%20f%3D%220%22%2F%3E%0A%3CLED%20x%3D%22288%20192%20288%20256%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cw%20x%3D%22288%20256%20288%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%20320%2096%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20320%2096%20256%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%2296%20320%2096%20336%22%20f%3D%220%22%2F%3E%0A%3Cc%20x%3D%22480%20192%20480%20256%22%20f%3D%220%22%20c%3D%220.05%22%20iv%3D%226%22%20sr%3D%220%22%20vd%3D%226%22%2F%3E%0A%3Cc%20x%3D%22544%20192%20544%20256%22%20f%3D%220%22%20c%3D%220.05%22%20iv%3D%226%22%20sr%3D%220%22%20vd%3D%226%22%2F%3E%0A%3Cw%20x%3D%22480%20192%20480%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22480%20128%20544%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20128%20608%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20192%20544%20128%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22608%20128%20672%20128%22%20f%3D%220%22%20r%3D%22100%22%2F%3E%0A%3Cw%20x%3D%22672%20128%20704%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22704%20128%20704%20192%22%20f%3D%220%22%2F%3E%0A%3CLED%20x%3D%22704%20192%20704%20256%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cw%20x%3D%22704%20256%20704%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22704%20320%20544%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20320%20480%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22480%20320%20480%20256%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20256%20544%20320%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22480%20320%20480%20336%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%2240%2060%20240%2060%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%221%20PILHA%22%2F%3E%0A%3Cx%20x%3D%22440%2060%20640%2060%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%222%20PILHAS%20EM%20PARALELO%22%2F%3E%0A%3Cx%20x%3D%22-460%20-200%20-260%20-200%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22A%20PILHA%20ACABA%22%2F%3E%0A%3Cx%20x%3D%22-460%20-176%20-260%20-176%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Aqui%20um%20capacitor%20grande%20%28um%20balde%29%22%2F%3E%0A%3Cx%20x%3D%22-460%20-152%20-260%20-152%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20faz%20o%20papel%20da%20pilha%3A%20come%C3%A7a%20cheio.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-128%20-260%20-128%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20O%20LED%20gasta%20a%20carga%20e%20a%20tens%C3%A3o%20vai%22%2F%3E%0A%3Cx%20x%3D%22-460%20-104%20-260%20-104%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20caindo%3A%20o%20brilho%20diminui%20at%C3%A9%20apagar.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-80%20-260%20-80%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Com%202%20em%20PARALELO%20cabe%20o%20dobro%20de%22%2F%3E%0A%3Cx%20x%3D%22-460%20-56%20-260%20-56%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20carga%3A%20dura%20o%20dobro.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-32%20-260%20-32%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20A%20pilha%20de%20verdade%20cai%20mais%20devagar%22%2F%3E%0A%3Cx%20x%3D%22-460%20-8%20-260%20-8%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20e%20mais%20reto%2C%20mas%20tamb%C3%A9m%20acaba.%22%2F%3E%0A%3Cx%20x%3D%22-460%20400%20-260%20400%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20os%20gr%C3%A1ficos%20embaixo%20e%20o%22%2F%3E%0A%3Cx%20x%3D%22-460%20424%20-260%20424%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22brilho%20dos%20LEDs.%20Para%20encher%20de%20novo%3A%22%2F%3E%0A%3Cx%20x%3D%22-460%20448%20-260%20448%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22bot%C3%A3o%20Reiniciar%20%28%C3%A9%20trocar%20a%20pilha%29.%22%2F%3E%0A%3Co%20en%3D%220%22%20sp%3D%2264%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%221%20PILHA%3A%20tens%C3%A3o%20caindo%22%3E%3Cp%20v%3D%220%22%20sc%3D%222%22%2F%3E%3C%2Fo%3E%0A%3Co%20en%3D%2211%22%20sp%3D%2264%22%20f%3D%22x2%22%20p%3D%221%22%20x%3D%222%20EM%20PARALELO%3A%20dura%20o%20dobro%22%3E%3Cp%20v%3D%220%22%20sc%3D%222%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A", "pl-misturar": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0005%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%222%22%20mts%3D%225e-11%22%3E%0A%3Cv%20x%3D%2296%20448%2096%20384%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cr%20x%3D%2296%20384%2096%20320%22%20f%3D%220%22%20r%3D%220.2%22%2F%3E%0A%3Cv%20x%3D%2296%20320%2096%20256%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.1%22%2F%3E%0A%3Cr%20x%3D%2296%20256%2096%20192%22%20f%3D%220%22%20r%3D%224%22%2F%3E%0A%3Cw%20x%3D%2296%20320%2032%20320%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%2232%20320%2032%20448%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%2232%20448%2096%20448%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20192%2032%20192%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%2232%20192%2032%20320%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20192%2096%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20128%20192%20128%22%20f%3D%220%22%2F%3E%0A%3CAmmeter%20x%3D%22192%20128%20256%20128%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cw%20x%3D%22256%20128%20288%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%20128%20288%20224%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22288%20224%20288%20288%22%20f%3D%220%22%20r%3D%224%22%2F%3E%0A%3Cw%20x%3D%22288%20288%20288%20448%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%20448%2096%20448%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22288%20448%20288%20464%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22120%20400%20320%20400%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22NOVA%22%2F%3E%0A%3Cx%20x%3D%22120%20240%20320%20240%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22VELHA%22%2F%3E%0A%3Cx%20x%3D%22-20%2060%20180%2060%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22EM%20S%C3%89RIE%22%2F%3E%0A%3Cv%20x%3D%22544%20384%20544%20320%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.5%22%2F%3E%0A%3Cr%20x%3D%22544%20320%20544%20256%22%20f%3D%220%22%20r%3D%220.2%22%2F%3E%0A%3CAmmeter%20x%3D%22544%20256%20544%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cv%20x%3D%22704%20384%20704%20320%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%221.1%22%2F%3E%0A%3Cr%20x%3D%22704%20320%20704%20256%22%20f%3D%220%22%20r%3D%224%22%2F%3E%0A%3CAmmeter%20x%3D%22704%20256%20704%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20192%20544%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20128%20704%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22704%20128%20704%20192%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20384%20544%20448%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20448%20704%20448%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22704%20448%20704%20384%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22544%20448%20544%20464%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22704%20128%20800%20128%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22800%20128%20800%20448%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%22800%20448%20704%20448%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22568%20340%20768%20340%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22NOVA%22%2F%3E%0A%3Cx%20x%3D%22728%20340%20928%20340%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22VELHA%22%2F%3E%0A%3Cx%20x%3D%22520%2060%20720%2060%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22EM%20PARALELO%22%2F%3E%0A%3Cx%20x%3D%22-460%20-240%20-260%20-240%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22N%C3%83O%20MISTURE%20PILHA%20NOVA%20E%20VELHA%22%2F%3E%0A%3Cx%20x%3D%22-460%20-216%20-260%20-216%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20A%20velha%20tem%20menos%20tens%C3%A3o%20%281%2C1%20V%29%20e%22%2F%3E%0A%3Cx%20x%3D%22-460%20-192%20-260%20-192%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20um%20resistor%20de%20dentro%20grande.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-168%20-260%20-168%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Em%20S%C3%89RIE%2C%20a%20velha%20atrapalha%3A%20a%22%2F%3E%0A%3Cx%20x%3D%22-460%20-144%20-260%20-144%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20tens%C3%A3o%20nela%20fica%20NEGATIVA.%20A%20nova%22%2F%3E%0A%3Cx%20x%3D%22-460%20-120%20-260%20-120%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20empurra%20a%20velha%20ao%20contr%C3%A1rio%3A%20ela%22%2F%3E%0A%3Cx%20x%3D%22-460%20-96%20-260%20-96%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20esquenta%20e%20pode%20vazar.%22%2F%3E%0A%3Cx%20x%3D%22-460%20-72%20-260%20-72%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Em%20PARALELO%2C%20mesmo%20sem%20aparelho%2C%22%2F%3E%0A%3Cx%20x%3D%22-460%20-48%20-260%20-48%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20a%20nova%20fica%20enchendo%20a%20velha%20%28veja%22%2F%3E%0A%3Cx%20x%3D%22-460%20-24%20-260%20-24%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20os%20amper%C3%ADmetros%29.%20Gasta%20%C3%A0%20toa.%22%2F%3E%0A%3Cx%20x%3D%22-460%200%20-260%200%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20Troque%20todas%20juntas%2C%20iguais.%22%2F%3E%0A%3Cx%20x%3D%22-460%20440%20-260%20440%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20o%20volt%C3%ADmetro%20de%20cada%22%2F%3E%0A%3Cx%20x%3D%22-460%20464%20-260%20464%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22pilha%20e%20o%20sentido%20das%20correntes.%22%2F%3E%0A%3C%2Fcir%3E%0A"}/*SIM*/;
+document.querySelectorAll('[data-sim]').forEach(a=>{if(SIM[a.dataset.sim])a.href=SIM[a.dataset.sim];else a.remove()});
+(function(){
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f1=(x,d)=>x.toFixed(d).replace('.',',');
+
+/* ---- pilha por dentro ---- */
+let q=1,mode=0,fast=false,last=performance.now(),off=0;   // mode 0 desligada, 1 lâmpada, 2 curto
+const wire=$('pwire'),L=wire.getTotalLength(),N=16,els=[];
+for(let i=0;i<N;i++)els.push(mk('circle',{r:6,fill:'#1f6bff',opacity:0},$('pel')));
+const ions=[];for(let i=0;i<10;i++){const c=mk('circle',{r:6,fill:'#ff8a1f',stroke:'var(--ink)','stroke-width':1.5},$('pions'));ions.push({c,x:240+Math.random()*160,y:125+Math.random()*160})}
+function voc(){if(q<=0)return 0;return q>0.15?1.25+0.3*(q-0.15)/0.85:0.55+0.7*q/0.15}
+function rin(){return 0.15+3*Math.pow(1-q,3)}
+function state(){const V=voc(),R=mode===1?5:mode===2?0.02:Infinity;const I=R===Infinity?0:V/(R+rin());return{V:R===Infinity?V:I*R,I}}
+function ui(){const s=state();
+ $('rV').textContent=f1(s.V,2)+' V';$('rI').textContent=s.I>=1?f1(s.I,1)+' A':Math.round(s.I*1000)+' mA';
+ $('rQ').textContent=Math.round(q*100)+'%';$('rM').style.width=(q*100)+'%';
+ $('pzn').setAttribute('width',Math.max(0,80*q));
+ const b=mode===1?Math.min(1,Math.pow(s.I/0.3,2)):0;$('pglow').setAttribute('opacity',b*0.85);$('pfil').setAttribute('stroke',b>0.05?'#ff8a1f':'var(--ink)');
+ $('pbulb').style.opacity=mode===2?0.25:1;$('pshort').setAttribute('opacity',mode===2?1:0);
+ const hot=mode===2&&q>0;$('phot').setAttribute('opacity',hot?1:0);$('pcell').setAttribute('stroke',hot?'#e3312a':'var(--ink)');$('pcell').setAttribute('stroke-width',hot?8:4);
+ $('bLamp').setAttribute('aria-pressed',mode===1);$('bShort').setAttribute('aria-pressed',mode===2);$('bFast').setAttribute('aria-pressed',fast);
+ $('bLamp').textContent=mode===1?'Desligar a lâmpada':'Ligar a lâmpada';
+ let m;if(q<=0)m='Acabou! O zinco virou óxido: a pilha morreu. Pilha comum não se recarrega: vai para a coleta.';
+ else if(mode===0)m='Desligada: sem caminho fechado, nada acontece lá dentro. A pilha fica guardada.';
+ else if(mode===2)m='CURTO! Nada freia a corrente. A pilha esquenta e o zinco some depressa.';
+ else if(q<0.2)m='O zinco está acabando: a tensão cai e a luz fica fraca.';
+ else m='O zinco solta elétrons. Eles correm pelo fio, acendem a lâmpada e chegam ao +.';
+ if($('pmsg').textContent!==m)$('pmsg').textContent=m;return s}
+function step(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const s=state();
+ if(s.I>0&&q>0){q=Math.max(0,q-s.I*dt*(fast?10:1)/12)}
+ const sp=Math.min(1,s.I/0.3)*120+(s.I>1?240:0);off=(off+sp*dt)%L;
+ els.forEach((e,i)=>{if(s.I<=0.001){e.setAttribute('opacity',0);return}const p=wire.getPointAtLength((off+i*L/N)%L);e.setAttribute('cx',p.x);e.setAttribute('cy',p.y);e.setAttribute('opacity',1)});
+ ions.forEach(o=>{if(s.I>0.001&&!RM){o.x-=Math.min(1,s.I/0.3)*40*dt*(s.I>1?3:1);if(o.x<232){o.x=405;o.y=125+Math.random()*160}}o.c.setAttribute('cx',o.x);o.c.setAttribute('cy',o.y)});
+ ui();requestAnimationFrame(step)}
+$('bLamp').onclick=()=>{mode=mode===1?0:1};$('bShort').onclick=()=>{mode=mode===2?0:2};$('bFast').onclick=()=>{fast=!fast};$('bNew').onclick=()=>{q=1};
+ui();requestAnimationFrame(step);
+
+/* ---- pilha de Volta ---- */
+const vs=$('vstack');for(let i=0;i<9;i++){const y=50+i*24;
+ mk('rect',{x:60,y:y,width:100,height:8,rx:3,fill:'#c8743a',stroke:'currentColor','stroke-width':1.5},vs);
+ mk('rect',{x:62,y:y+8,width:96,height:6,fill:'#9ad0ff',opacity:.8},vs);
+ mk('rect',{x:60,y:y+14,width:100,height:8,rx:3,fill:'#a9b2bc',stroke:'currentColor','stroke-width':1.5},vs)}
+mk('path',{d:'M162 54H166V62M162 66H166V72M162 78H166V86',stroke:'currentColor','stroke-width':1.5,fill:'none'},vs);
+
+/* ---- 9 V por dentro ---- */
+const nine=$('nine');for(let i=0;i<6;i++)mk('use',{href:'#s-cell',transform:`translate(${44+i*46},94)`},nine);
+for(let i=0;i<5;i++){const x=44+i*46;mk('path',{d:`M${x} 54V44H${x+23}V144H${x+46}V122`,stroke:'currentColor','stroke-width':3,fill:'none'},nine)}
+
+/* ---- tamanhos em escala (2,4 px por mm) ---- */
+const S=$('sizes'),k=2.4,base=200;
+const lbl=(g,x,y,s,w,t)=>{const e=mk('text',{x,y,'text-anchor':'middle','font-size':s,'font-weight':w},g);e.textContent=t};
+const cyl=[['AAA',10.5,44.5,'~1 000 mAh'],['AA',14.5,50.5,'~2 500 mAh'],['C',26.2,50,'~8 000 mAh'],['D',34.2,61.5,'~15 000 mAh']];
+let x=24;cyl.forEach(([n,d,h,c])=>{const w=d*k,hh=h*k,g=mk('g',{},S);
+ mk('rect',{x:x,y:base-hh,width:w,height:hh,rx:5,fill:'#ff8a1f',stroke:'currentColor','stroke-width':2.5},g);
+ mk('rect',{x:x,y:base-hh,width:w,height:hh*0.28,rx:5,fill:'#1d1d27'},g);
+ mk('rect',{x:x+w/2-w*0.18,y:base-hh-6,width:w*0.36,height:6,rx:2,fill:'#c9c6c0',stroke:'currentColor','stroke-width':1.5},g);
+ const cx=x+w/2;lbl(g,cx,base+22,18,800,n);lbl(g,cx,base+40,12,800,'1,5 V');lbl(g,cx,base+56,12,700,c);x+=Math.max(w,70)+26});
+{const w=26.5*k,hh=48.5*k,g=mk('g',{},S);mk('rect',{x:x,y:base-hh,width:w,height:hh,rx:5,fill:'#3a3a46',stroke:'currentColor','stroke-width':2.5},g);
+ mk('rect',{x:x+8,y:base-hh-8,width:14,height:8,rx:2,fill:'#c9c6c0',stroke:'currentColor','stroke-width':1.5},g);mk('circle',{cx:x+w-15,cy:base-hh-4,r:6,fill:'#c9c6c0',stroke:'currentColor','stroke-width':1.5},g);
+ const cx=x+w/2;lbl(g,cx,base+22,18,800,'9 V');lbl(g,cx,base+40,12,800,'6 células');lbl(g,cx,base+56,12,700,'~550 mAh');x+=w+40}
+{const w=20*k,g=mk('g',{},S);mk('ellipse',{cx:x+w/2,cy:base-12,rx:w/2,ry:12,fill:'#c9c6c0',stroke:'currentColor','stroke-width':2.5},g);mk('ellipse',{cx:x+w/2,cy:base-17,rx:w/2-4,ry:8,fill:'#e8e4dc',stroke:'currentColor','stroke-width':1.5},g);
+ const cx=x+w/2;lbl(g,cx,base+22,18,800,'CR2032');lbl(g,cx,base+40,12,800,'3 V (lítio)');lbl(g,cx,base+56,12,700,'~220 mAh')}
+
+/* ---- série e paralelo ---- */
+let n=4,md='s';const SP=$('spsvg');
+function lamp(g,cx,cy){mk('circle',{cx,cy,r:15,fill:'#ffd84d',stroke:'currentColor','stroke-width':3},g);mk('path',{d:`M${cx-10} ${cy-10}L${cx+10} ${cy+10}M${cx+10} ${cy-10}L${cx-10} ${cy+10}`,stroke:'currentColor','stroke-width':2.5},g)}
+function drawSP(){SP.textContent='';const g=mk('g',{},SP);
+ if(md==='s'){const y=100,x0=180-(n*70)/2,c0=x0+35,cl=c0+(n-1)*70;
+  for(let i=0;i<n;i++)mk('use',{href:'#s-cell',transform:`translate(${c0+i*70},${y}) rotate(90)`},g);
+  for(let i=0;i<n-1;i++)mk('path',{d:`M${c0+i*70+40} ${y}H${c0+(i+1)*70-28}`,stroke:'currentColor','stroke-width':3},g);
+  mk('path',{d:`M${c0-28} ${y}H${x0-10}V200H165M195 200H${cl+50}V${y}H${cl+40}`,stroke:'currentColor','stroke-width':3,fill:'none'},g);
+  lamp(g,180,200)}
+ else{const xs=Array.from({length:n},(_,i)=>180-(n-1)*35+i*70),a=xs[0]-50,b=xs[n-1]+50;
+  xs.forEach(x=>{mk('use',{href:'#s-cell',transform:`translate(${x},110)`},g);mk('path',{d:`M${x} 70V40M${x} 138V160`,stroke:'currentColor','stroke-width':3},g)});
+  mk('path',{d:`M${xs[0]} 40H${b}V200H195M165 200H${a}V160H${xs[n-1]}`,stroke:'currentColor','stroke-width':3,fill:'none'},g);
+  lamp(g,180,200)}
+ const V=md==='s'?n*1.5:1.5,Q=md==='s'?2500:2500*n;
+ $('spV').textContent=f1(V,1).replace(',0','')+' V';$('spQ').textContent=Q.toLocaleString('pt-BR').replace('.',' ')+' mAh';
+ $('spN').textContent=n===1?'Uma pilha sozinha: 1,5 V.':md==='s'?(n===4?'É assim no dado: 4 × 1,5 V = 6 V.':`${n} × 1,5 V somados.`):`A mesma tensão, com ${n}× mais carga: dura ${n}× mais com o mesmo aparelho.`;
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===md))}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;drawSP()});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{md=b.dataset.m;drawSP()});
+drawSP();
+
+/* ---- calculadora ---- */
+function calc(){const c=+$('cBat').value,m=+$('cmA').value;if(!(m>0)){$('cOut').textContent='—';$('cEq').textContent='';return}
+ const h=c/m;let t;if(h<1)t=Math.round(h*60)+' minutos';else if(h<48)t=f1(h,h<10?1:0).replace(',0','')+' horas';else if(h<24*60)t='≈ '+Math.round(h/24)+' dias';else if(h<24*730)t='≈ '+Math.round(h/24/30)+' meses';else t='≈ '+f1(h/24/365,1).replace(',0','')+' anos';
+ const th=v=>v.toLocaleString('pt-BR').replace(/\./g,' ');$('cEq').textContent=th(c)+' mAh ÷ '+String(m).replace('.',',')+' mA = '+(h<10?f1(h,1):th(Math.round(h)))+' horas';$('cOut').textContent=t;
+ document.querySelectorAll('[data-ma]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ma===m))}
+document.querySelectorAll('[data-ma]').forEach(b=>b.onclick=()=>{$('cmA').value=b.dataset.ma;calc()});
+$('cBat').onchange=calc;$('cmA').oninput=calc;calc();
+})();
+</script>
+<!--KIT:foot--><footer class="k-foot"><div class="k-in2"><h2>Continue explorando</h2><div class="k-tiles"><a class="k-tile" href="index.html" style="--kc:#ff6b5e"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="33" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="15" cy="33" r="4.2" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#fff"/></svg><span><b>Peças e blocos</b><small>As 9 peças e os 6 blocos do dado.</small></span></a><a class="k-tile" href="resistor.html" style="--kc:#ffbf00"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h9M37 24h9" stroke="#9a9aa8" stroke-width="4" stroke-linecap="round"/><rect x="10" y="16" width="28" height="16" rx="7" fill="#e9c98f" stroke="#1d1d27" stroke-width="3"/><path d="M17 16v16M23 16v16" stroke="#7b4a2a" stroke-width="3.5"/><path d="M29 16v16" stroke="#d7261e" stroke-width="3.5"/><path d="M34 16v16" stroke="#c9a227" stroke-width="3"/></svg><span><b>O resistor de perto</b><small>Cores, série, paralelo e divisor.</small></span></a><a class="k-tile" href="capacitor.html" style="--kc:#4fa3ff"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="30" rx="6" fill="#2f6fde" stroke="#1d1d27" stroke-width="3"/><path d="M18 8v22" stroke="#cfe0ff" stroke-width="3"/><path d="M20 34v11M28 34v8" stroke="#9a9aa8" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>O capacitor de perto</b><small>O balde que enche e esvazia.</small></span></a><a class="k-tile" href="diodo.html" style="--kc:#ff8fc8"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h44" stroke="#9a9aa8" stroke-width="4" stroke-linecap="round"/><rect x="11" y="15" width="26" height="18" rx="5" fill="#2b2b36"/><rect x="29" y="15" width="5" height="18" fill="#e8e4dc"/></svg><span><b>O diodo de perto</b><small>A porta de mão única.</small></span></a><a class="k-tile" href="transistor.html" style="--kc:#8f7bff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 22a12 12 0 0 1 24 0v8H12z" fill="#2b2b36"/><path d="M17 30v14M24 30v14M31 30v14" stroke="#9a9aa8" stroke-width="3.5" stroke-linecap="round"/><text x="24" y="27" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">NPN</text></svg><span><b>O transistor</b><small>A torneira que virou cérebro.</small></span></a><a class="k-tile" href="chip-555.html" style="--kc:#ffd84d"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8v-5M22 8v-5M30 8v-5M38 8v-5M14 40v5M22 40v5M30 40v5M38 40v5" stroke="#9a9aa8" stroke-width="3" transform="translate(-2 0)"/><rect x="6" y="8" width="36" height="32" rx="4" fill="#2b2b36"/><text x="24" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#ffbf00" font-family="sans-serif">555</text></svg><span><b>O chip 555</b><small>O relógio que faz tique-taque.</small></span></a><a class="k-tile" href="chip-4017.html" style="--kc:#6fd3ff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8v-5M18 8v-5M26 8v-5M34 8v-5M10 40v5M18 40v5M26 40v5M34 40v5" stroke="#9a9aa8" stroke-width="3" transform="translate(2 0)"/><rect x="4" y="8" width="40" height="32" rx="4" fill="#2b2b36"/><text x="24" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#4fa3ff" font-family="sans-serif">4017</text></svg><span><b>O chip 4017</b><small>O contador que passa a vez.</small></span></a><a class="k-tile" href="portinhas.html" style="--kc:#2fd08a"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24h42" stroke="#1d1d27" stroke-width="3.5"/><path d="M15 12v24l18-12z" fill="#10a866" stroke="#1d1d27" stroke-width="3"/><path d="M33 12v24" stroke="#1d1d27" stroke-width="4"/></svg><span><b>As portinhas</b><small>Como o dado escolhe as bolinhas.</small></span></a></div><a class="k-back" href="index.html">← Voltar para o início</a></div></footer><!--/KIT:foot--><!--KIT:js--><script>/* KIT: no site (GitHub Pages ou servidor local) cada link do Falstad ganha "Simular aqui", que abre o
+   simulador dentro da página; o link original vira "Tela cheia". Na claude.ai não faz nada (iframe bloqueado). */
+{const site=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+ let open=null;
+ function close(){if(!open)return;open.panel.remove();open.btn.setAttribute('aria-expanded','false');open.btn.lastChild.textContent=open.label;open=null}
+ function toggle(a,btn,label){if(open&&open.btn===btn){close();return}close();
+  let box=a.parentElement;   // ancestral mais de fora que está numa grade: o painel entra depois dele, na linha toda
+  for(let e=a;e&&e.parentElement&&e.parentElement!==document.body;e=e.parentElement)if(getComputedStyle(e.parentElement).display==='grid')box=e;
+  const panel=document.createElement('div');panel.className='k-emb';
+  panel.innerHTML='<p>Clique no desenho antes de usar as teclas do teclado.</p>';
+  const f=document.createElement('iframe');f.src=a.href;f.title='Simulador: '+label;f.allow='autoplay';panel.appendChild(f);
+  box.after(panel);btn.setAttribute('aria-expanded','true');btn.lastChild.textContent='Fechar simulador';open={btn,panel,label};
+  panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
+ function deco(){document.querySelectorAll('a[href*="falstad.com/circuit/circuitjs.html?"]:not([data-k])').forEach(a=>{
+  a.dataset.k=1;const label=a.textContent.trim()||'Simular';
+  const b=document.createElement('button');b.type='button';b.className='sbtn';b.setAttribute('aria-expanded','false');
+  if(a.style.cssText)b.style.cssText=a.style.cssText;b.append(document.createTextNode(label));
+  b.addEventListener('click',()=>toggle(a,b,label));
+  a.before(b);a.textContent='';a.className='sbtn k-ghost k-icon';a.title='Abrir em tela cheia (nova aba)';a.setAttribute('aria-label',label+': abrir em tela cheia')})}
+ if(site){deco();const mo=new MutationObserver(deco);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}}
+</script><!--/KIT:js--></body>
+</html>

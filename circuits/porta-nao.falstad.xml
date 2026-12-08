@@ -1,0 +1,33 @@
+<cir f="1" ts="5e-05" ic="10.2" cb="50" pb="50" vr="5" mts="5e-11">
+<R x="0 0 0 -32" f="0" wf="0" maxv="5"/>
+<s x="0 0 0 64" f="0" p="1" lab="A" key="a"/>
+<w x="0 64 0 96" f="0"/>
+<r x="0 96 0 160" f="0" r="10000"/>
+<g x="0 160 0 176" f="0"/>
+<w x="0 64 -64 64" f="0"/>
+<r x="-64 64 -64 128" f="0" r="330"/>
+<LED x="-64 128 -64 176" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="-64 176 -64 192" f="0"/>
+<x x="-120 24 80 24" f="4" si="26" te="A"/>
+<r x="224 64 288 64" f="0" r="10000"/>
+<w x="288 64 320 64" f="0"/>
+<t x="320 64 352 64" f="0" pn="1" be="100" mo="default" vBE="0" vBC="0"/>
+<g x="352 80 352 96" f="0"/>
+<w x="0 64 224 64" f="0"/>
+<R x="352 -64 352 -96" f="0" wf="0" maxv="5"/>
+<r x="352 -64 352 0" f="0" r="1000"/>
+<w x="352 0 352 48" f="0"/>
+<w x="352 0 448 0" f="0"/>
+<r x="448 0 448 64" f="0" r="330"/>
+<LED x="448 64 448 112" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="448 112 448 128" f="0"/>
+<x x="464 140 664 140" f="4" si="22" te="SAÍDA"/>
+<x x="-560 -330 -360 -330" f="4" si="17" te="PORTA NÃO (inversor)"/>
+<x x="-560 -308 -360 -308" f="4" si="17" te="① Entrada A ligada: o transistor abre"/>
+<x x="-560 -286 -360 -286" f="4" si="17" te="   e puxa a saída para o terra: 0."/>
+<x x="-560 -264 -360 -264" f="4" si="17" te="② A desligada: o transistor fecha e o"/>
+<x x="-560 -242 -360 -242" f="4" si="17" te="   resistor de 1k puxa a saída para o +: 1."/>
+<x x="-560 -220 -360 -220" f="4" si="17" te="③ A saída é sempre o CONTRÁRIO de A."/>
+<x x="-560 -198 -360 -198" f="4" si="17" te="COMO OLHAR: tecle A. O LED A e o LED"/>
+<x x="-560 -176 -360 -176" f="4" si="17" te="SAÍDA nunca acendem juntos."/>
+</cir>
