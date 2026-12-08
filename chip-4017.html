@@ -91,6 +91,16 @@ a{color:inherit}
 @media(max-width:760px){.hchip{display:none}.top .wrap>h1,.top .wrap>p{max-width:none}.duo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.cards,.cards.c3,.cards.c4{grid-template-columns:minmax(0,1fr)}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media (prefers-reduced-motion:reduce){.hchip .hl{animation:none;opacity:1}.glow,.mem rect.m{transition:none}}
+
+/* cartões alinhados: mesma faixa (subgrid) para título, desenho, texto e botões dos vizinhos */
+.al{row-gap:0!important}
+.al>.card,.al>.part{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span var(--n);row-gap:8px;margin:0 0 14px;align-content:start}
+.al>*>*{margin:0!important;align-self:start}
+.al>*>svg{align-self:stretch;height:100%;justify-self:center}
+.al>*>.tag,.al>*>.ok,.al>*>.k-page{justify-self:start}
+.cact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:start}
+.cact>*{margin:0!important}
+.cact>button.sbtn{max-width:calc(100% - 60px)}
 </style>
 <!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
 .k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
@@ -180,7 +190,7 @@ a{color:inherit}
 </section>
 
 <h2 class="sec">1. O que é</h2>
-<div class="cards c3">
+<div class="al cards c3" style="--n:3">
 <div class="card app" style="--c:#6fd3ff"><span class="tag">contador</span><h3>Conta pulsos</h3><p>Ele não sabe a hora nem faz contas. Só sabe uma coisa: <b>passar a vez</b> a cada pulso. Com isso já dá para fazer luzes que correm, semáforos, roletas e dados.</p></div>
 <div class="card app" style="--c:#7a5cff"><span class="tag" style="--c:#7a5cff">família 4000</span><h3>Um chip CMOS</h3><p>Faz parte da <b>família 4000</b>, de chips CMOS lançada pela RCA no fim dos anos 1960. CMOS gasta pouquíssima energia parado: ótimo para pilha.</p></div>
 <div class="card app" style="--c:#10a866"><span class="tag" style="--c:#10a866">16 pernas</span><h3>Pequeno e barato</h3><p>Cabe na ponta do dedo e custa pouco. Por dentro tem centenas de transistores, ligados em <b>memórias</b> e <b>portas</b> (veja a parte 3).</p></div>
@@ -204,7 +214,7 @@ a{color:inherit}
 <p class="rule" id="jrule" aria-live="polite"></p>
 <div class="row"><button class="btn" id="jp" style="--c:#6fd3ff">Pulso ▷</button><button class="btn" id="ja" aria-pressed="false" style="--c:#ffbf00">Automático</button><button class="btn" id="jz" style="--c:#ff8a8a">Zerar (R)</button></div>
 </div>
-<div class="cards" style="margin-top:14px">
+<div class="al cards" style="--n:2;margin-top:14px">
 <div class="card"><h3>Enche e esvazia: 10 passos</h3><p>Partindo de 00000, os 1 vão <b>entrando</b> pela esquerda: 10000, 11000… até 11111. Depois os 0 entram: 01111, 00111… até 00000 de novo. São 5 para encher e 5 para esvaziar: <b>10 passos</b> com só 5 memórias.</p></div>
 <div class="card"><h3>O decodificador</h3><p>Dez <b>portas E</b> olham as memórias, duas de cada vez, e só uma delas acende. Ex.: Q3 acende quando M3 = 1 <b>e</b> M4 = 0, ou seja, bem na <b>fronteira</b> entre os 1 e os 0. A fronteira anda um passo por pulso.</p></div>
 </div>
@@ -212,7 +222,7 @@ a{color:inherit}
 <p class="note">As portas e memórias são feitas de transistores. Veja como na página do <a href="transistor.html">transistor</a>.</p>
 
 <h2 class="sec">4. As entradas (e a saída vai-um)</h2>
-<div class="cards c4">
+<div class="al cards c4" style="--n:3">
 <div class="card app" style="--c:#ff8a00"><span class="tag" style="--c:#ff8a00">pino 14</span><h3>▷ Relógio</h3><p>A vez passa quando o sinal <b>sobe</b> de 0 para 1 (as setas rosa no gráfico). Descer não faz nada.</p></div>
 <div class="card app" style="--c:#ff8a00"><span class="tag" style="--c:#ff8a00">pino 15</span><h3>R: zerar</h3><p>Com 1, volta ao Q0 na hora e <b>fica lá</b>. Em uso normal, vai no − (GND).</p></div>
 <div class="card app" style="--c:#ff8a00"><span class="tag" style="--c:#ff8a00">pino 13</span><h3>Inibir</h3><p>Com 1, o chip <b>congela</b>: ignora os pulsos. Para contar, vai no − (GND).</p></div>
@@ -246,35 +256,31 @@ a{color:inherit}
 </div>
 
 <h2 class="sec">7. Para que serve</h2>
-<div class="cards c3">
+<div class="al cards c3" style="--n:5">
 <div class="card app" style="--c:#ff4f9a">
 <svg class="sch" viewBox="0 0 240 90" aria-hidden="true"><rect x="18" y="44" width="58" height="34" rx="5" class="body"/><text x="47" y="66" text-anchor="middle" class="ct">555</text><rect x="104" y="44" width="122" height="34" rx="5" class="body"/><text x="165" y="66" text-anchor="middle" class="ct">4017</text><path class="w" d="M76 61h28"/><path class="w" d="M118 44V28M138 44V28M158 44V28M178 44V28M198 44V28M218 44V28"/><g stroke="currentColor" stroke-width="2"><circle cx="118" cy="20" r="8" fill="var(--off)"/><circle cx="138" cy="20" r="8" fill="var(--off)"/><circle cx="158" cy="20" r="8" fill="var(--led)"/><circle cx="178" cy="20" r="8" fill="var(--off)"/><circle cx="198" cy="20" r="8" fill="var(--off)"/><circle cx="218" cy="20" r="8" fill="var(--off)"/></g></svg>
 <span class="tag" style="--c:#ff4f9a">luz de corrida</span><h3>A luz que corre</h3><p>O <a href="chip-555.html">555</a> pisca sozinho e cada piscada passa a vez. Os 10 LEDs acendem em fila, sem parar. Mexa no ritmo do 555 e a corrida muda de velocidade.</p>
-<a class="sbtn" data-sim="corrida" target="_blank" rel="noopener" style="--c:#ff4f9a">Simular a corrida</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="corrida" target="_blank" rel="noopener" style="--c:#ff4f9a">Simular a corrida</a></div></div>
 <div class="card app" style="--c:#10a866">
 <svg class="sch" viewBox="0 0 240 90" aria-hidden="true"><rect x="70" y="4" width="48" height="82" rx="10" class="body"/><circle cx="94" cy="20" r="9" fill="#ff3b30"/><circle cx="94" cy="45" r="9" fill="#ffbf00" opacity=".35"/><circle cx="94" cy="70" r="9" fill="#10a866" opacity=".35"/><text x="130" y="24" class="t">Q7–Q9: 3 passos</text><text x="130" y="49" class="t">Q5–Q6: 2 passos</text><text x="130" y="74" class="t">Q0–Q4: 5 passos</text></svg>
 <span class="tag" style="--c:#10a866">semáforo</span><h3>Semáforo</h3><p><b>Diodos</b> juntam várias saídas numa luz só: Q0 a Q4 acendem o verde (5 passos), Q5 e Q6 o amarelo (2), Q7 a Q9 o vermelho (3). O diodo deixa a saída ligada acender a luz sem atrapalhar as outras.</p>
-<a class="sbtn" data-sim="semaforo" target="_blank" rel="noopener" style="--c:#10a866">Simular o semáforo</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="semaforo" target="_blank" rel="noopener" style="--c:#10a866">Simular o semáforo</a></div></div>
 <div class="card app" style="--c:#7a5cff">
 <svg class="sch" viewBox="0 0 240 90" aria-hidden="true" id="mini-rol"></svg>
 <span class="tag" style="--c:#7a5cff">roleta</span><h3>Roleta que freia</h3><p>Um capacitor (o balde) enche quando você gira. Ele vai vazando e alimenta o 555 por um transistor: a luz corre rápido, <b>vai freando</b> e para numa saída. Igual ao freio do dado.</p>
-<a class="sbtn" data-sim="roleta" target="_blank" rel="noopener" style="--c:#7a5cff">Simular a roleta</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="roleta" target="_blank" rel="noopener" style="--c:#7a5cff">Simular a roleta</a></div></div>
 <div class="card app" style="--c:#ffbf00">
 <svg class="sch" viewBox="0 0 240 90" aria-hidden="true"><rect x="78" y="3" width="84" height="84" rx="16" fill="#e3312a" stroke="currentColor" stroke-width="2.5"/><g fill="#fff"><circle cx="98" cy="23" r="7"/><circle cx="142" cy="23" r="7"/><circle cx="98" cy="45" r="7"/><circle cx="142" cy="45" r="7"/><circle cx="98" cy="67" r="7"/><circle cx="142" cy="67" r="7"/></g></svg>
 <span class="tag" style="--c:#ffbf00">dado</span><h3>O dado eletrônico</h3><p>Q6 ligado no R: o 4017 conta só 6 passos, de Q0 a Q5. Cada saída acende as bolinhas de um número, pelas <a href="portinhas.html">portinhas</a> de diodos.</p>
-<a class="sbtn" data-sim="dado" target="_blank" rel="noopener" style="--c:#ffbf00">Simular o contador do dado</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="dado" target="_blank" rel="noopener" style="--c:#ffbf00">Simular o contador do dado</a></div></div>
 <div class="card app" style="--c:#6fd3ff">
 <svg class="sch" viewBox="0 0 240 90" aria-hidden="true"><rect x="10" y="28" width="86" height="40" rx="5" class="body"/><text x="53" y="53" text-anchor="middle" class="ct">unidades</text><rect x="144" y="28" width="86" height="40" rx="5" class="body"/><text x="187" y="53" text-anchor="middle" class="ct">dezenas</text><path class="w" d="M96 48h48"/><text x="120" y="20" text-anchor="middle" class="t">CO → ▷</text></svg>
 <span class="tag">vai-um</span><h3>Contar até 100</h3><p>O CO do primeiro 4017 dá 1 pulso a cada 10. Ligado no ▷ do segundo, este conta as <b>dezenas</b>. Dois chips contam 100 passos; três, 1.000.</p>
-</div>
+<div class="cact"></div></div>
 <div class="card app" style="--c:#ff8a00">
 <svg class="sch" viewBox="0 0 240 90" aria-hidden="true"><text x="120" y="42" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="24" fill="currentColor">Q0 → Q1 → Q2 → …</text><text x="120" y="74" text-anchor="middle" class="t">liga · espera · desliga · espera…</text></svg>
 <span class="tag" style="--c:#ff8a00">sequência</span><h3>Fazer coisas em ordem</h3><p>Cada saída pode ligar uma coisa diferente (por um transistor, se for forte): um motor, um apito, uma luz. Pisca-pisca de Natal, brinquedo que faz passos em ordem, robô simples.</p>
-</div>
+<div class="cact"></div></div>
 </div>
 
 <h2 class="sec">8. Um pouco de história</h2>

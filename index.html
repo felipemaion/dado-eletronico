@@ -77,6 +77,15 @@ a{color:inherit}
 @media(max-width:700px){.block{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow a::after{display:none}.parts{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.flow a:hover{transform:none}}
+
+/* cartões alinhados: mesma faixa (subgrid) para título, desenho, texto e botões dos vizinhos */
+.al{row-gap:0!important}
+.al>.card,.al>.part{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span var(--n);row-gap:8px;margin:0 0 14px;align-content:start}
+.al>*>*{margin:0!important;align-self:start}
+.al>*>svg{align-self:stretch;height:100%;justify-self:center}
+.al>*>.tag,.al>*>.ok,.al>*>.k-page{justify-self:start}
+.cact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:start}
+.cact>*{margin:0!important}
 </style>
 <!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
 .k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
@@ -153,7 +162,7 @@ a{color:inherit}
 
 <h2>A caixa de peças</h2>
 <p>O dado usa só 9 tipos de peça. Cada uma tem um trabalho simples, e cada uma tem sua simulação: a peça sozinha, com uma nota explicando.</p>
-<div class="parts" id="parts"></div>
+<div class="al parts" id="parts" style="--n:4"></div>
 
 <h2 style="margin-top:clamp(40px,6vw,64px)">Os seis blocos</h2>
 <p>Cada bloco tem sua simulação, só com as peças daquele trecho. Para ver tudo junto, use "Simular o dado inteiro" no topo.</p>
@@ -161,7 +170,7 @@ a{color:inherit}
 
 <h2 style="margin-top:clamp(40px,6vw,64px)">O que já montamos e testamos separado</h2>
 <p>Antes de entender o dado inteiro, várias partes foram montadas sozinhas, como peças de quebra-cabeça.</p>
-<div class="cards" id="cards"></div>
+<div class="al cards" id="cards" style="--n:3"></div>
 <p class="note" style="margin-top:14px">Os projetos do Tinkercad abrem na sua conta. O Falstad é um simulador gratuito: os arquivos .falstad.xml ficam no repositório, na pasta circuits/.</p>
 
 </div></main>
@@ -202,7 +211,7 @@ const PARTS=[
  ['c4017','Chip 4017','Um contador: a cada pulso, acende a próxima saída.','U2']];
 const PSIM={"pilha": "p-pilha", "resistor": "p-resistor", "capacitor": "p-capacitor", "diodo": "p-diodo", "led": "p-led", "transistor": "p-transistor", "botao": "p-botao", "c555": "p-555", "c4017": "p-4017"};
 const PAGE={resistor:['resistor.html','Explorar mais resistores','#ffbf00'],transistor:['transistor.html','Explorar mais transistores','#8f7bff'],capacitor:['capacitor.html','Explorar mais capacitores','#4fa3ff'],diodo:['diodo.html','Explorar mais diodos','#ff8fc8'],pilha:['pilha.html','Explorar mais pilhas','#ff8a1f'],c555:['chip-555.html','Explorar mais o 555','#ffd84d'],c4017:['chip-4017.html','Explorar mais o 4017','#6fd3ff']};
-$('parts').innerHTML=PARTS.map(([k,n,d,w])=>`<div class="part"><div class="ph"><svg viewBox="0 0 72 72" aria-hidden="true">${ICON[k]}</svg><div><h3>${n}</h3><span class="tag">No dado: ${w}</span></div></div><p>${d}</p>${PAGE[k]?`<a class="k-page" style="--c:${PAGE[k][2]}" href="${PAGE[k][0]}">${PAGE[k][1]}</a>`:''}<div class="acts">${SIM[PSIM[k]]?`<a class="sbtn" style="--c:var(--b3)" href="${SIM[PSIM[k]]}" target="_blank" rel="noopener">Simular</a>`:''}</div></div>`).join('');
+$('parts').innerHTML=PARTS.map(([k,n,d,w])=>`<div class="part"><div class="ph"><svg viewBox="0 0 72 72" aria-hidden="true">${ICON[k]}</svg><div><h3>${n}</h3><span class="tag">No dado: ${w}</span></div></div><p>${d}</p>${PAGE[k]?`<a class="k-page" style="--c:${PAGE[k][2]}" href="${PAGE[k][0]}">${PAGE[k][1]}</a>`:'<span></span>'}<div class="acts">${SIM[PSIM[k]]?`<a class="sbtn" style="--c:var(--b3)" href="${SIM[PSIM[k]]}" target="_blank" rel="noopener">Simular</a>`:''}</div></div>`).join('');
 
 const T14='font-weight="800" fill="currentColor" font-size="14"';
 const DET={

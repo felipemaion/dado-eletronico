@@ -61,7 +61,7 @@ a{color:inherit}
 .pmsg{font:800 20px "Baloo 2",sans-serif;margin:12px 0 4px;min-height:2.2em}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 .steps .card{border-top:6px solid var(--or)}
-.steps b,.lim b{font-family:"Baloo 2",sans-serif;font-size:18px;display:block;line-height:1.1;margin-bottom:4px}
+.steps b,.lim .card>b{font-family:"Baloo 2",sans-serif;font-size:18px;display:block;line-height:1.1;margin-bottom:4px}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:800;margin-top:8px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend svg{width:18px;height:18px;flex:none}
@@ -102,6 +102,16 @@ td b{font-family:"Baloo 2",sans-serif;font-size:17px}
 @media(max-width:760px){.intro,.cards,.hist,.sp,.calc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.steps,.cards3,.reads{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:70px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.hbat,.hbat .lvl,.flow,.spin{animation:none}}
+
+/* cartões alinhados: mesma faixa (subgrid) para título, desenho, texto e botões dos vizinhos */
+.al{row-gap:0!important}
+.al>.card,.al>.part{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span var(--n);row-gap:8px;margin:0 0 14px;align-content:start}
+.al>*>*{margin:0!important;align-self:start}
+.al>*>svg{align-self:stretch;height:100%;justify-self:center}
+.al>*>.tag,.al>*>.ok,.al>*>.k-page{justify-self:start}
+.cact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:start}
+.cact>*{margin:0!important}
+.cact>button.sbtn{max-width:calc(100% - 60px)}
 </style>
 <!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
 .k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
@@ -274,7 +284,7 @@ td b{font-family:"Baloo 2",sans-serif;font-size:17px}
 </div>
 
 <h2 class="sec">3. Pilha, bateria e recarregável</h2>
-<div class="cards3">
+<div class="al cards3" style="--n:2">
 <div class="card"><h3>Pilha</h3><p>Uma <b>célula</b> só: dois materiais e a pasta. Dá a tensão da sua química: 1,5 V na comum e na alcalina.</p></div>
 <div class="card"><h3>Bateria</h3><p>Várias células <b>juntas</b> num pacote. A "bateria" de 9 V tem <b>6 pilhinhas de 1,5 V</b> em série dentro. A de carro tem 6 células de 2 V: 12 V. (No dia a dia, muita gente chama tudo de bateria.)</p></div>
 <div class="card"><h3>Recarregável</h3><p>A química <b>anda para trás</b> quando um carregador empurra corrente ao contrário: o material volta a ser como era. Aguenta centenas de recargas.</p></div>
@@ -333,16 +343,16 @@ td b{font-family:"Baloo 2",sans-serif;font-size:17px}
 </div>
 
 <h2 class="sec">6. Os limites da pilha</h2>
-<div class="cards lim">
+<div class="al cards lim" style="--n:3">
 <div class="card"><b>A tensão cai com o uso</b><p>Nova, a alcalina dá uns 1,6 V. Com o uso vai descendo, 1,3… 1,1… Perto de 0,9 V ela está "morta" para a maioria dos aparelhos. A luz fica fraca antes de apagar.</p>
-<a class="sbtn" data-sim="pl-descarga" target="_blank" rel="noopener">Simular a pilha acabando</a></div>
+<div class="cact"><a class="sbtn" data-sim="pl-descarga" target="_blank" rel="noopener">Simular a pilha acabando</a></div></div>
 <div class="card"><b>O resistor escondido</b><p>Toda pilha tem um pouco de resistência <b>dentro</b>. Quando o aparelho puxa corrente, parte da tensão fica lá dentro. Na pilha velha esse resistor cresce: sem nada ligado ela mostra 1,4 V, mas com o aparelho cai para menos de 1 V.</p>
-<a class="sbtn" data-sim="pl-interna" target="_blank" rel="noopener">Simular o resistor de dentro</a></div>
-<div class="card warn"><b>Curto-circuito: perigo</b><p>Ligar o + direto no − com um fio (ou uma chave, ou moedas no bolso) não tem nada para frear: a corrente fica enorme, toda a energia vira <b>calor dentro da pilha</b>. Ela esquenta, pode vazar e, no lítio, pegar fogo.</p></div>
+<div class="cact"><a class="sbtn" data-sim="pl-interna" target="_blank" rel="noopener">Simular o resistor de dentro</a></div></div>
+<div class="card warn"><b>Curto-circuito: perigo</b><p>Ligar o + direto no − com um fio (ou uma chave, ou moedas no bolso) não tem nada para frear: a corrente fica enorme, toda a energia vira <b>calor dentro da pilha</b>. Ela esquenta, pode vazar e, no lítio, pegar fogo.</p><div class="cact"></div></div>
 <div class="card"><b>Não misture nova com velha</b><p>Em série, a pilha nova empurra a velha ao contrário: a velha esquenta e vaza. Em paralelo, a nova gasta energia enchendo a velha. Troque <b>todas juntas</b>, iguais, da mesma marca.</p>
-<a class="sbtn" data-sim="pl-misturar" target="_blank" rel="noopener">Simular nova + velha</a></div>
-<div class="card warn"><b>Não recarregue pilha comum</b><p>Só a que diz "recarregável" (NiMH, íon-lítio). Pilha comum ou alcalina no carregador esquenta, solta gás e pode estourar ou vazar.</p></div>
-<div class="card warn"><b>Lítio estufado</b><p>Bateria de celular inchada, quente ou com cheiro estranho: pare de usar e de carregar. Não fure, não amasse, não jogue no fogo. Leve a um ponto de coleta.</p></div>
+<div class="cact"><a class="sbtn" data-sim="pl-misturar" target="_blank" rel="noopener">Simular nova + velha</a></div></div>
+<div class="card warn"><b>Não recarregue pilha comum</b><p>Só a que diz "recarregável" (NiMH, íon-lítio). Pilha comum ou alcalina no carregador esquenta, solta gás e pode estourar ou vazar.</p><div class="cact"></div></div>
+<div class="card warn"><b>Lítio estufado</b><p>Bateria de celular inchada, quente ou com cheiro estranho: pare de usar e de carregar. Não fure, não amasse, não jogue no fogo. Leve a um ponto de coleta.</p><div class="cact"></div></div>
 </div>
 
 <h3 class="sec" style="margin-bottom:6px">Quanto tempo dura?</h3>

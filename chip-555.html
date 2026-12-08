@@ -108,6 +108,16 @@ a{color:inherit}
 @media(max-width:760px){.hchip{display:none}.top .wrap>h1,.top .wrap>p{max-width:none}.two,.pinout,.inside,.mode{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.cards,.cards.c3,.facts{grid-template-columns:minmax(0,1fr)}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.hchip,.hchip .hl{animation:none}}
+
+/* cartões alinhados: mesma faixa (subgrid) para título, desenho, texto e botões dos vizinhos */
+.al{row-gap:0!important}
+.al>.card,.al>.part{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span var(--n);row-gap:8px;margin:0 0 14px;align-content:start}
+.al>*>*{margin:0!important;align-self:start}
+.al>*>svg{align-self:stretch;height:100%;justify-self:center}
+.al>*>.tag,.al>*>.ok,.al>*>.k-page{justify-self:start}
+.cact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:start}
+.cact>*{margin:0!important}
+.cact>button.sbtn{max-width:calc(100% - 60px)}
 </style>
 <!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
 .k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
@@ -357,72 +367,63 @@ a{color:inherit}
 
 <h2 class="sec">4. Coisas para montar com um 555</h2>
 <p>Todos testados no simulador Falstad. Abra, leia as notas numeradas e siga o "COMO OLHAR".</p>
-<div class="cards c3">
+<div class="al cards c3" style="--n:5">
 <div class="card app" style="--c:#ff8a00">
 <svg viewBox="0 0 220 90" aria-hidden="true"><circle cx="40" cy="45" r="22" fill="#ff3b30"><animate attributeName="opacity" values=".95;.1;.95" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="110" cy="45" r="22" fill="#ffd84d"><animate attributeName="opacity" values=".1;.95;.1" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="180" cy="45" r="22" fill="#10a866"><animate attributeName="opacity" values=".95;.1;.95" dur="1.4s" repeatCount="indefinite"/></circle></svg>
 <span class="tag" style="--c:#ff8a00">astável</span>
 <h3>Pisca-pisca</h3>
 <p>O clássico: o LED pisca sozinho. Um controle muda o RB e o ritmo.</p>
-<a class="sbtn" data-sim="astavel" target="_blank" rel="noopener" style="--c:#ff8a00">Simular</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="astavel" target="_blank" rel="noopener" style="--c:#ff8a00">Simular</a></div></div>
 <div class="card app" style="--c:#4fa3ff">
 <svg viewBox="0 0 220 90" aria-hidden="true"><path class="w" d="M20 80H60V60H100V40H140V20H200"/><circle cx="170" cy="20" r="10" fill="#ffd84d" stroke="currentColor" stroke-width="2"/><path class="w" d="M170 6V2M182 12l4-4M158 12l-4-4"/></svg>
 <span class="tag" style="--c:#4fa3ff">monoestável</span>
 <h3>Luz de escada</h3>
 <p>Um toque no botão e a luz fica acesa ~5 s, depois apaga sozinha.</p>
-<a class="sbtn" data-sim="monoestavel" target="_blank" rel="noopener" style="--c:#4fa3ff">Simular</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="monoestavel" target="_blank" rel="noopener" style="--c:#4fa3ff">Simular</a></div></div>
 <div class="card app" style="--c:#7a5cff">
 <svg viewBox="0 0 220 90" aria-hidden="true"><rect x="60" y="20" width="100" height="50" rx="25" fill="var(--card)" stroke="currentColor" stroke-width="3"/><circle cx="135" cy="45" r="19" fill="#7a5cff"><animate attributeName="cx" values="85;135;135;85;85" dur="3s" repeatCount="indefinite"/></circle></svg>
 <span class="tag" style="--c:#7a5cff">biestável</span>
 <h3>Liga / desliga</h3>
 <p>Dois botões e uma memória: um liga, o outro desliga, e ele lembra.</p>
-<a class="sbtn" data-sim="biestavel" target="_blank" rel="noopener" style="--c:#7a5cff">Simular</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="biestavel" target="_blank" rel="noopener" style="--c:#7a5cff">Simular</a></div></div>
 <div class="card app" style="--c:#10a866">
 <svg viewBox="0 0 220 90" aria-hidden="true"><path class="w" d="M10 70V25H40V70H60V25H90V70H110V25H140V70H160V25H190V70H210" style="stroke:#10a866"/><path class="w" d="M10 52H210" stroke-dasharray="6 5"/></svg>
 <span class="tag" style="--c:#10a866">PWM</span>
 <h3>Dimmer (brilho)</h3>
 <p>Pisca tão rápido que o olho vê a média. Mudando quanto tempo fica ligado, muda o brilho. Motores usam o mesmo truque.</p>
-<a class="sbtn" data-sim="pwm" target="_blank" rel="noopener" style="--c:#10a866">Simular</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="pwm" target="_blank" rel="noopener" style="--c:#10a866">Simular</a></div></div>
 <div class="card app" style="--c:#ff4f9a">
 <svg viewBox="0 0 220 90" aria-hidden="true"><path d="M40 35h16l20-16v52L56 55H40z" fill="#ff4f9a" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path class="w" d="M92 32q10 13 0 26M106 22q20 23 0 46M120 12q30 33 0 66"/></svg>
 <span class="tag" style="--c:#ff4f9a">som</span>
 <h3>Nota musical</h3>
 <p>Um pisca-pisca muito rápido (~670 vezes por segundo) num alto-falante vira som. Dá para ouvir no simulador.</p>
-<a class="sbtn" data-sim="som" target="_blank" rel="noopener" style="--c:#ff4f9a">Simular</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="som" target="_blank" rel="noopener" style="--c:#ff4f9a">Simular</a></div></div>
 <div class="card app" style="--c:#ffbf00">
 <svg viewBox="0 0 220 90" aria-hidden="true"><path d="M80 82h60l-14-74h-32z" fill="#ffbf00" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path class="w" style="stroke:#1d1d27;stroke-width:4" d="M110 70L110 14"><animateTransform attributeName="transform" type="rotate" values="-22 110 70;22 110 70;-22 110 70" dur="0.7s" repeatCount="indefinite"/></path></svg>
 <span class="tag" style="--c:#ffbf00">metrônomo</span>
 <h3>Tique-taque</h3>
 <p>Um pulso curto ~3 vezes por segundo: o LED pisca e o alto-falante faz "tic". Um controle muda o andamento.</p>
-<a class="sbtn" data-sim="metronomo" target="_blank" rel="noopener" style="--c:#ffbf00">Simular</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="metronomo" target="_blank" rel="noopener" style="--c:#ffbf00">Simular</a></div></div>
 <div class="card app" style="--c:#e3312a">
 <svg viewBox="0 0 220 90" aria-hidden="true"><path d="M70 70a40 40 0 0 1 80 0z" fill="#e3312a" stroke="currentColor" stroke-width="2.5"><animate attributeName="fill" values="#e3312a;#1f6bff;#e3312a" dur="1.4s" repeatCount="indefinite"/></path><rect x="60" y="70" width="100" height="12" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/></svg>
 <span class="tag" style="--c:#e3312a">2 × 555</span>
 <h3>Sirene</h3>
 <p>Um 555 lento empurra o pino ctl de um 555 de som: a nota troca entre grave e aguda (~570 e ~810 vezes por segundo).</p>
-<a class="sbtn" data-sim="sirene" target="_blank" rel="noopener" style="--c:#e3312a">Simular</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="sirene" target="_blank" rel="noopener" style="--c:#e3312a">Simular</a></div></div>
 <div class="card app" style="--c:#ff6b5e">
 <svg viewBox="0 0 220 90" aria-hidden="true"><rect x="80" y="10" width="70" height="70" rx="14" fill="var(--card)" stroke="currentColor" stroke-width="3"/><g fill="#ff6b5e"><circle cx="98" cy="28" r="7"/><circle cx="115" cy="45" r="7"/><circle cx="132" cy="62" r="7"/></g></svg>
 <span class="tag" style="--c:#ff6b5e">o dado</span>
 <h3>O relógio do dado</h3>
 <p>No dado, o 555 dá pulsos rapidinhos para o contador 4017. Quando você solta o botão, o freio faz ele ir parando.</p>
-<a class="sbtn" data-sim="dado-relogio" target="_blank" rel="noopener" style="--c:#ff6b5e">Simular</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="dado-relogio" target="_blank" rel="noopener" style="--c:#ff6b5e">Simular</a></div></div>
 <div class="card app" style="--c:#8f7bff">
 <svg viewBox="0 0 220 90" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="70" cy="45" r="24"/><circle cx="150" cy="45" r="24"/></g><path class="w" d="M62 33V57M62 45H74L82 35M74 45L82 55M142 33V57M142 45H154L162 35M154 45L162 55"/><path class="w" d="M98 45H122" stroke-dasharray="4 4"/></svg>
 <span class="tag" style="--c:#8f7bff">por dentro de verdade</span>
 <h3>O 555 de transistores</h3>
 <p>Um 555 montado só com transistores e resistores, peça por peça: o simplificado (10 transistores) e o completo (26).</p>
-<a class="sbtn" data-sim="555simples" target="_blank" rel="noopener" style="--c:#8f7bff">Simplificado</a>
+<div class="cact"><a class="sbtn" data-sim="555simples" target="_blank" rel="noopener" style="--c:#8f7bff">Simplificado</a>
 <a class="sbtn" data-sim="555discreto" target="_blank" rel="noopener" style="--c:#8f7bff">Completo</a>
-<p class="note" style="margin-top:10px"><a href="transistor.html">Na página do transistor</a> os blocos dele são explicados um por um.</p>
-</div>
+<p class="note" style="margin-top:10px"><a href="transistor.html">Na página do transistor</a> os blocos dele são explicados um por um.</p></div></div>
 </div>
 
 <h2 class="sec">5. Curiosidades e limites</h2>

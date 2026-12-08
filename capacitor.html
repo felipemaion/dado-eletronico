@@ -83,6 +83,16 @@ ol.steps{margin:0 0 10px;padding-left:22px;font-size:15px}
 @media(max-width:760px){.hcap{display:none}.top .wrap>h1,.top .wrap>p{max-width:none}.intro,.rc,.code{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.cards,.cards.c3{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.hcap{animation:none}}
+
+/* cartões alinhados: mesma faixa (subgrid) para título, desenho, texto e botões dos vizinhos */
+.al{row-gap:0!important}
+.al>.card,.al>.part{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span var(--n);row-gap:8px;margin:0 0 14px;align-content:start}
+.al>*>*{margin:0!important;align-self:start}
+.al>*>svg{align-self:stretch;height:100%;justify-self:center}
+.al>*>.tag,.al>*>.ok,.al>*>.k-page{justify-self:start}
+.cact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:start}
+.cact>*{margin:0!important}
+.cact>button.sbtn{max-width:calc(100% - 60px)}
 </style>
 <!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
 .k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
@@ -211,7 +221,7 @@ ol.steps{margin:0 0 10px;padding-left:22px;font-size:15px}
 <div><button class="chip" data-c="104">104</button><button class="chip" data-c="103">103</button><button class="chip" data-c="473">473</button><button class="chip" data-c="222">222</button><button class="chip" data-c="471">471</button><button class="chip" data-c="105">105</button></div>
 </div>
 </div>
-<div class="cards" style="margin-top:14px">
+<div class="al cards" style="--n:3;margin-top:14px">
 <div class="card warn">
 <svg class="sch" viewBox="0 0 240 116" aria-hidden="true"><path d="M104 86v18M136 86v10" stroke="#9a9aa8" stroke-width="5" stroke-linecap="round"/><rect x="88" y="6" width="64" height="80" rx="12" fill="#2f6fde" stroke="currentColor" stroke-width="3"/><path d="M140 9v74" stroke="#d6e8ff" stroke-width="12"/><path d="M135 24h10M135 44h10M135 64h10" stroke="#0e2d5c" stroke-width="3"/><text x="96" y="104" text-anchor="end" class="t">perna longa: +</text><text x="158" y="50" class="t">faixa: −</text></svg>
 <h3>Eletrolítico tem lado certo</h3>
@@ -226,7 +236,7 @@ ol.steps{margin:0 0 10px;padding-left:22px;font-size:15px}
 
 <h2 class="sec">3. Juntando capacitores</h2>
 <p>Aqui é <b>ao contrário do resistor</b>. Na simulação, três baldes enchem pelo mesmo cano de 10 kΩ, e todos os capacitores são de 100 µF.</p>
-<div class="cards">
+<div class="al cards" style="--n:3">
 <div class="card">
 <svg class="sch" viewBox="0 0 240 120" aria-hidden="true"><path class="w" d="M30 20h150M70 20v30M170 20v30M70 58v32M170 58v32M30 90h150"/><path class="pl" d="M56 50h28M56 58h28M156 50h28M156 58h28"/><text x="18" y="24" class="t">+</text><text x="70" y="112" text-anchor="middle" class="t">100 µF</text><text x="170" y="112" text-anchor="middle" class="t">100 µF</text><text x="120" y="58" text-anchor="middle" class="t">= 200 µF</text><circle class="dot" cx="70" cy="20" r="3.5"/><circle class="dot" cx="70" cy="90" r="3.5"/></svg>
 <h3>Lado a lado (paralelo): somam</h3>
@@ -242,66 +252,59 @@ ol.steps{margin:0 0 10px;padding-left:22px;font-size:15px}
 
 <h2 class="sec">4. Para que serve</h2>
 <p>O capacitor <b>segura a tensão</b> e <b>barra o que muda devagar</b>, mas deixa passar o que vai e volta depressa. Com isso ele faz muita coisa:</p>
-<div class="cards c3">
+<div class="al cards c3" style="--n:5">
 <div class="card app" style="--c:#ff8a00">
 <svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><text x="4" y="40" class="t">+6V</text><path class="w" d="M34 36h14M76 36h74M120 36v22M120 66v20M174 36h22v12M196 62v24"/><circle class="dot" cx="48" cy="36" r="3"/><path class="w" d="M48 36l24-10"/><circle class="dot" cx="76" cy="36" r="3"/><circle class="dot" cx="120" cy="36" r="3.5"/><path class="pl" d="M106 58h28M106 66h28"/><rect class="pt" x="150" y="31" width="24" height="10" rx="2"/><path d="M187 48h18l-9 12z" fill="#ff2a1f" stroke="currentColor" stroke-width="2"/><path class="w" d="M187 62h18"/><path class="w" d="M110 86h20M114 91h12M118 96h4M186 86h20M190 91h12M194 96h4"/><text x="48" y="18" class="t">chave</text><text x="140" y="70" class="t">C</text><text x="156" y="26" class="t">R</text></svg>
 <span class="tag" style="--c:#ff8a00">temporizador</span>
 <h3>LED que apaga devagar</h3>
 <p>Chave fechada: o balde enche. Chave aberta: ele esvazia pelo LED, que fica aceso um tempo e vai apagando. Balde maior, mais tempo.</p>
-<a class="sbtn" data-sim="temporizador" target="_blank" rel="noopener" style="--c:#ff8a00">Simular</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="temporizador" target="_blank" rel="noopener" style="--c:#ff8a00">Simular</a></div></div>
 <div class="card app" style="--c:#10a866">
 <svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><circle class="pt" cx="24" cy="62" r="12"/><path class="w" d="M17 62q3.5-7 7 0t7 0"/><path class="w" d="M24 50V26h26M66 26h134M120 26v32M120 66v20M200 26v20M200 70v16M24 74v12"/><path d="M50 18v16l16-8z" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path class="w" d="M66 18v16"/><circle class="dot" cx="120" cy="26" r="3.5"/><path class="pl" d="M106 58h28M106 66h28"/><rect class="pt" x="195" y="46" width="10" height="24" rx="2"/><path class="w" d="M14 86h20M18 91h12M22 96h4M110 86h20M114 91h12M118 96h4M190 86h20M194 91h12M198 96h4"/><text x="140" y="66" class="t">470µF</text><text x="152" y="108" class="t">aparelho</text><text x="44" y="14" class="t">diodo</text></svg>
 <span class="tag" style="--c:#10a866">fonte</span>
 <h3>Alisa a corrente da tomada</h3>
 <p>A tomada dá corrente que vai e volta. O diodo deixa passar só metade, aos pulos. O capacitor enche nos picos e completa os buracos: a saída fica quase lisa.</p>
-<a class="sbtn" data-sim="fonte" target="_blank" rel="noopener" style="--c:#10a866">Simular a fonte</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="fonte" target="_blank" rel="noopener" style="--c:#10a866">Simular a fonte</a></div></div>
 <div class="card app" style="--c:#7a5cff">
 <svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><path class="wn" d="M8 20l3-6 3 10 3-12 3 9 3-7 3 10 3-8 3 9 3-11 3 8 3-6 3 9 3-7 3 4"/><path class="wv" d="M160 18q12-14 24 0t24 0t24 0"/><path class="w" d="M20 50h40M84 50h106M120 50v18M120 76v14"/><rect class="pt" x="60" y="45" width="24" height="10" rx="2"/><circle class="dot" cx="120" cy="50" r="3.5"/><path class="pl" d="M106 68h28M106 76h28"/><path class="w" d="M110 90h20M114 95h12M118 100h4"/><text x="8" y="44" class="t">entra</text><text x="194" y="44" class="t">sai</text><text x="66" y="72" class="t">R</text><text x="140" y="76" class="t">C</text></svg>
 <span class="tag" style="--c:#7a5cff">passa-baixa</span>
 <h3>Tira o chiado</h3>
 <p>O balde não consegue encher e esvaziar no ritmo de um chiado rápido: o chiado some e a onda lenta passa. É o botão de <b>graves</b> do som.</p>
-<a class="sbtn" data-sim="passa-baixa" target="_blank" rel="noopener" style="--c:#7a5cff">Simular passa-baixa</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="passa-baixa" target="_blank" rel="noopener" style="--c:#7a5cff">Simular passa-baixa</a></div></div>
 <div class="card app" style="--c:#ff4f9a">
 <svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><path class="wv" d="M8 22q12-16 24 0t24 0"/><path class="wn" d="M8 22l3-4 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-4"/><path class="wn" d="M162 20l3-4 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 4"/><path class="w" d="M20 50h52M80 50h110M120 50v12M120 86v4"/><path class="pl" d="M72 36v28M80 36v28"/><circle class="dot" cx="120" cy="50" r="3.5"/><rect class="pt" x="115" y="62" width="10" height="24" rx="2"/><path class="w" d="M110 90h20M114 95h12M118 100h4"/><text x="8" y="44" class="t">entra</text><text x="194" y="44" class="t">sai</text><text x="70" y="80" class="t">C</text><text x="132" y="78" class="t">R</text></svg>
 <span class="tag" style="--c:#ff4f9a">passa-alta</span>
 <h3>Tira o zumbido</h3>
 <p>Agora o C fica no caminho. A onda lenta enche o balde e é barrada; o apito rápido vai e volta antes e passa. É o filtro do <b>agudo</b> (tweeter).</p>
-<a class="sbtn" data-sim="passa-alta" target="_blank" rel="noopener" style="--c:#ff4f9a">Simular passa-alta</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="passa-alta" target="_blank" rel="noopener" style="--c:#ff4f9a">Simular passa-alta</a></div></div>
 <div class="card app" style="--c:#ffbf00">
 <svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><path class="gl" d="M6 32h50M160 26h66"/><path class="wv" d="M8 14q8-10 16 0t16 0t16 0"/><path class="wv" d="M162 26q8-10 16 0t16 0t16 0t16 0"/><text x="58" y="18" class="t">3 V</text><text x="228" y="30" class="t">0</text><path class="w" d="M20 56h52M80 56h110M120 56v10M120 90v4"/><path class="pl" d="M72 42v28M80 42v28"/><circle class="dot" cx="120" cy="56" r="3.5"/><rect class="pt" x="115" y="66" width="10" height="24" rx="2"/><path class="w" d="M110 94h20M114 99h12M118 104h4"/><text x="8" y="50" class="t">bloco 1</text><text x="178" y="50" class="t">bloco 2</text><text x="70" y="86" class="t">C</text></svg>
 <span class="tag" style="--c:#ffbf00">acoplamento</span>
 <h3>Passa o balanço, segura o nível</h3>
 <p>Uma onda que balança em volta de 3 V sai balançando em volta do 0. Assim um bloco passa o som para o próximo sem atrapalhar o nível dele.</p>
-<a class="sbtn" data-sim="acoplamento" target="_blank" rel="noopener" style="--c:#ffbf00">Simular acoplamento</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="acoplamento" target="_blank" rel="noopener" style="--c:#ffbf00">Simular acoplamento</a></div></div>
 <div class="card app" style="--c:#1f6bff">
 <svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><text x="4" y="24" class="t">+</text><path class="w" d="M16 20h164M60 20v20M60 48v14M180 20v42M60 62v24M180 90v-0"/><circle class="dot" cx="60" cy="20" r="3.5"/><path class="pl" d="M46 40h28M46 48h28"/><rect class="pt" x="156" y="62" width="48" height="28" rx="4"/><text x="180" y="81" text-anchor="middle" class="t">chip</text><path class="w" d="M50 86h20M54 91h12M58 96h4"/><text x="80" y="48" class="t">0,1 µF (104)</text></svg>
 <span class="tag" style="--c:#1f6bff">reserva</span>
 <h3>A reserva do chip</h3>
 <p>Pertinho de cada chip vai um capacitor de 0,1 µF (código 104). Quando o chip pede corrente de repente, ele entrega na hora, sem esperar a pilha.</p>
-</div>
+<div class="cact"></div></div>
 </div>
 
 <h2 class="sec">5. Os capacitores do dado</h2>
-<div class="cards">
+<div class="al cards" style="--n:5">
 <div class="card app" style="--c:#ffbf00">
 <span class="tag" style="--c:#ffbf00">C1 · 10 µF</span>
 <h3>O ritmo do relógio</h3>
 <p>C1 enche pelos resistores R2 e R8. Quando passa de 2/3, o chip 555 abre o ralo (<b>dis</b>) e ele esvazia rapidinho. Cada enche-esvazia é <b>um pulso</b>, e o dado avança um número.</p>
 <p>No Falstad, C1 sobe e desce entre 1,9 e 3,7 V, cerca de 7 pulsos por segundo. Com 1 µF o relógio travava; com 10 µF funcionou.</p>
-<a class="sbtn" data-sim="dado-relogio" target="_blank" rel="noopener" style="--c:#ffbf00">Simular o relógio</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="dado-relogio" target="_blank" rel="noopener" style="--c:#ffbf00">Simular o relógio</a></div></div>
 <div class="card app" style="--c:#b04dff">
 <span class="tag" style="--c:#b04dff">C2 · 47 µF</span>
 <h3>O freio</h3>
 <p>Apertando o botão, C2 enche. Soltando, ele vaza devagar pelo furinho R3 (470 kΩ). O transistor Q1 olha o nível do balde e alimenta o relógio: o dado gira rápido e vai <b>freando</b> até parar.</p>
 <p>τ = 470 kΩ × 47 µF ≈ 22 s. No Falstad, a constante de tempo deu perto de 20 s.</p>
-<a class="sbtn" data-sim="dado-freio" target="_blank" rel="noopener" style="--c:#b04dff">Simular o freio</a>
-</div>
+<div class="cact"><a class="sbtn" data-sim="dado-freio" target="_blank" rel="noopener" style="--c:#b04dff">Simular o freio</a></div></div>
 </div>
 <p class="note" style="margin-top:14px">Nas simulações, a tecla B (ou J, no freio) mexe na chave, e os gráficos embaixo mostram o nível do balde. Se ficar devagar, aumente a "Velocidade de Simulação" no painel da direita.</p>
 

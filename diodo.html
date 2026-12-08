@@ -76,6 +76,16 @@ a{color:inherit}
 @media(max-width:700px){.intro,.cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.steps,.cards3{grid-template-columns:minmax(0,1fr)}.jrow{grid-template-columns:minmax(0,1fr)}.jv{text-align:left}}
 @media (prefers-reduced-motion:reduce){.hdio,.hdio .flow,.valve .wd{animation:none}}
+
+/* cartões alinhados: mesma faixa (subgrid) para título, desenho, texto e botões dos vizinhos */
+.al{row-gap:0!important}
+.al>.card,.al>.part{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span var(--n);row-gap:8px;margin:0 0 14px;align-content:start}
+.al>*>*{margin:0!important;align-self:start}
+.al>*>svg{align-self:stretch;height:100%;justify-self:center}
+.al>*>.tag,.al>*>.ok,.al>*>.k-page{justify-self:start}
+.cact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:start}
+.cact>*{margin:0!important}
+.cact>button.sbtn{max-width:calc(100% - 60px)}
 </style>
 <!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
 .k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
@@ -229,14 +239,14 @@ a{color:inherit}
 
 <h2 class="sec">3. Para que serve</h2>
 <p>Cada uso tem sua simulação no Falstad. Abra, leia as notas ①②③ e o "COMO OLHAR".</p>
-<div class="cards3">
+<div class="al cards3" style="--n:4">
 <div class="card"><h3>Proteção contra pilha invertida</h3>
 <svg class="sch" viewBox="0 0 260 115" role="img" aria-label="Esquema: pilha, diodo D11 em série e o resto do circuito">
 <use href="#s-bat" transform="translate(30,60) rotate(90)"/><path class="w" d="M30 40V20H90M130 20H200V40M200 80V100H30V80"/>
 <use href="#s-dio" transform="translate(110,20)"/><use href="#s-res" transform="translate(200,60) rotate(90)"/>
 <text x="98" y="8">D11</text><text x="48" y="64">pilhas</text><text x="212" y="58">resto</text><text x="212" y="72">do dado</text></svg>
 <p>Pilha certa: passa (o dado recebe ~5,4 V). Pilha ao contrário: a porta fecha e nada estraga. É o <b>D11</b> do dado.</p>
-<a class="sbtn" data-sim="d-protecao" target="_blank" rel="noopener">Simular</a></div>
+<div class="cact"><a class="sbtn" data-sim="d-protecao" target="_blank" rel="noopener">Simular</a></div></div>
 
 <div class="card"><h3>Retificador de meia onda</h3>
 <svg class="sch" viewBox="0 0 260 115" role="img" aria-label="Esquema: fonte alternada, diodo e carga; a saída só tem as metades de cima">
@@ -244,7 +254,7 @@ a{color:inherit}
 <use href="#s-dio" transform="translate(110,20)"/><use href="#s-res" transform="translate(200,60) rotate(90)"/>
 <path d="M216 66q6 -18 12 0h12q6 -18 12 0" stroke="var(--pinkd)" stroke-width="2.5" fill="none"/><text x="48" y="64">AC</text></svg>
 <p>A tomada é <b>AC</b>: a corrente vai e volta. O diodo deixa passar só a ida. É o primeiro passo dos carregadores.</p>
-<a class="sbtn" data-sim="d-meia" target="_blank" rel="noopener">Simular</a></div>
+<div class="cact"><a class="sbtn" data-sim="d-meia" target="_blank" rel="noopener">Simular</a></div></div>
 
 <div class="card"><h3>Ponte de 4 diodos</h3>
 <svg class="sch" viewBox="0 0 260 160" role="img" aria-label="Esquema: ponte de quatro diodos ligando uma fonte alternada a uma carga">
@@ -256,7 +266,7 @@ a{color:inherit}
 <circle class="dot" cx="110" cy="75" r="3.5"/><circle class="dot" cx="170" cy="75" r="3.5"/><circle class="dot" cx="170" cy="15" r="3.5"/><circle class="dot" cx="170" cy="135" r="3.5"/>
 <text x="240" y="14">+</text><text x="240" y="140">−</text></svg>
 <p>Com 4 diodos, a volta também é aproveitada: ela é virada para o mesmo lado. Nada se perde.</p>
-<a class="sbtn" data-sim="d-ponte" target="_blank" rel="noopener">Simular</a></div>
+<div class="cact"><a class="sbtn" data-sim="d-ponte" target="_blank" rel="noopener">Simular</a></div></div>
 
 <div class="card"><h3>As portinhas do dado (porta OU)</h3>
 <svg class="sch" viewBox="0 0 280 130" role="img" aria-label="Esquema: duas entradas A e B, cada uma com um diodo, juntas num LED">
@@ -265,8 +275,8 @@ a{color:inherit}
 <use href="#s-res" transform="translate(220,65)"/><use href="#s-led" transform="translate(255,100) rotate(90)"/><use href="#s-gnd" transform="translate(255,120)"/>
 <circle class="dot" cx="170" cy="65" r="3.5"/><text x="12" y="34">A</text><text x="12" y="104">B</text></svg>
 <p>A <b>ou</b> B acende o LED. E o diodo não deixa a energia de A voltar para B: sem ele, seria um cabo de guerra. É assim que o dado escolhe as bolinhas.</p>
-<a class="sbtn" data-sim="d-ou" target="_blank" rel="noopener">Simular</a>
-<a class="sbtn" style="--c:#2fd08a" href="portinhas.html" target="_blank" rel="noopener">Ver as portinhas</a></div>
+<div class="cact"><a class="sbtn" data-sim="d-ou" target="_blank" rel="noopener">Simular</a>
+<a class="sbtn" style="--c:#2fd08a" href="portinhas.html" target="_blank" rel="noopener">Ver as portinhas</a></div></div>
 
 <div class="card"><h3>LED com resistor</h3>
 <svg class="sch" viewBox="0 0 220 120" role="img" aria-label="Esquema: pilha, resistor e LED">
@@ -274,7 +284,7 @@ a{color:inherit}
 <use href="#s-res" transform="translate(100,20)"/><use href="#s-led" transform="translate(180,60) rotate(90)"/>
 <text x="48" y="64">6 V</text></svg>
 <p>O LED fica com ~2 V; o resto fica no resistor. Resistor menor, mais luz. LED virado: não acende.</p>
-<a class="sbtn" data-sim="d-led" target="_blank" rel="noopener">Simular</a></div>
+<div class="cact"><a class="sbtn" data-sim="d-led" target="_blank" rel="noopener">Simular</a></div></div>
 
 <div class="card"><h3>Zener: segura a tensão</h3>
 <svg class="sch" viewBox="0 0 300 120" role="img" aria-label="Esquema: fonte variável, resistor, diodo zener ao contrário e o aparelho">
@@ -283,7 +293,7 @@ a{color:inherit}
 <circle class="dot" cx="160" cy="20" r="3.5"/><circle class="dot" cx="160" cy="100" r="3.5"/>
 <text x="48" y="64">8–12 V</text><text x="170" y="64">5,6 V</text><text x="242" y="64">aparelho</text></svg>
 <p>Um diodo especial, ligado <b>ao contrário</b>. Acima de 5,6 V ele abre e joga o excesso fora: a saída fica parada, mesmo com a entrada balançando.</p>
-<a class="sbtn" data-sim="d-zener" target="_blank" rel="noopener">Simular</a></div>
+<div class="cact"><a class="sbtn" data-sim="d-zener" target="_blank" rel="noopener">Simular</a></div></div>
 </div>
 
 <div class="card dado sec">
