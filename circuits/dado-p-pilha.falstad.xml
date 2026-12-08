@@ -1,0 +1,21 @@
+<cir f="1" ts="0.0001" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<v x="96 256 96 128" f="0" wf="0" maxv="6"/>
+<g x="96 256 96 272" f="0"/>
+<w x="96 128 96 96" f="0"/>
+<w x="96 96 192 96" f="0"/>
+<s x="192 96 256 96" f="0" p="1" lab="chave" key="b"/>
+<w x="256 96 288 96" f="0"/>
+<r x="288 96 352 96" f="0" r="470"/>
+<w x="352 96 384 96" f="0"/>
+<w x="384 96 384 128" f="0"/>
+<LED x="384 128 384 176" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<w x="384 176 384 256" f="0"/>
+<w x="384 256 96 256" f="0"/>
+<x x="-420 -160 -220 -160" f="4" si="18" te="PILHA"/>
+<x x="-420 -136 -220 -136" f="4" si="18" te="① Ela EMPURRA a energia, como uma bomba"/>
+<x x="-420 -112 -220 -112" f="4" si="18" te="   de água: sai pelo + e volta pelo −."/>
+<x x="-420 -88 -220 -88" f="4" si="18" te="② Só anda se houver um caminho fechado"/>
+<x x="-420 -64 -220 -64" f="4" si="18" te="   (uma volta completa)."/>
+<x x="-420 -40 -220 -40" f="4" si="18" te="COMO TESTAR: tecle B para fechar a chave."/>
+<x x="-420 -16 -220 -16" f="4" si="18" te="As bolinhas mostram a corrente dando a volta."/>
+</cir>

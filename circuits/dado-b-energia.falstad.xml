@@ -1,0 +1,32 @@
+<cir f="1" ts="0.0001" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<v x="96 256 96 128" f="0" wf="0" maxv="6"/>
+<g x="96 256 96 272" f="0"/>
+<w x="96 128 96 96" f="0"/>
+<w x="96 96 160 96" f="0"/>
+<d x="160 96 224 96" f="2" mo="default"/>
+<w x="224 96 288 96" f="0"/>
+<r x="288 96 288 160" f="0" r="470"/>
+<LED x="288 160 288 208" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<w x="288 208 288 256" f="0"/>
+<w x="288 256 96 256" f="0"/>
+<x x="40 320 240 320" f="4" si="16" te="PILHAS CERTAS"/>
+<x x="150 70 350 70" f="4" si="14" te="D11"/>
+<v x="544 128 544 256" f="0" wf="0" maxv="6"/>
+<g x="544 256 544 272" f="0"/>
+<w x="544 128 544 96" f="0"/>
+<w x="544 96 608 96" f="0"/>
+<d x="608 96 672 96" f="2" mo="default"/>
+<w x="672 96 736 96" f="0"/>
+<r x="736 96 736 160" f="0" r="470"/>
+<LED x="736 160 736 208" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<w x="736 208 736 256" f="0"/>
+<w x="736 256 544 256" f="0"/>
+<x x="488 320 688 320" f="4" si="16" te="PILHAS INVERTIDAS"/>
+<x x="598 70 798 70" f="4" si="14" te="D11"/>
+<x x="-420 -160 -220 -160" f="4" si="18" te="① ENERGIA"/>
+<x x="-420 -136 -220 -136" f="4" si="18" te="① 4 pilhas = 6 V empurram a energia."/>
+<x x="-420 -112 -220 -112" f="4" si="18" te="② D11 é a porta de mão única na saída"/>
+<x x="-420 -88 -220 -88" f="4" si="18" te="   do +. O LED faz o papel do resto do dado."/>
+<x x="-420 -64 -220 -64" f="4" si="18" te="③ Direita: pilhas colocadas ao contrário."/>
+<x x="-420 -40 -220 -40" f="4" si="18" te="   D11 fecha a porta e nada queima."/>
+</cir>

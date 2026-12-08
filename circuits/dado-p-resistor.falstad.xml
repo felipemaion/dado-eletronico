@@ -1,0 +1,24 @@
+<cir f="1" ts="0.0001" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<R x="128 64 128 32" f="0" wf="0" maxv="6"/>
+<r x="128 64 128 128" f="0" r="220"/>
+<Ammeter x="128 128 128 192" f="1" me="0" sc="0"/>
+<LED x="128 192 128 240" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="128 240 128 256" f="0"/>
+<R x="288 64 288 32" f="0" wf="0" maxv="6"/>
+<r x="288 64 288 128" f="0" r="1000"/>
+<Ammeter x="288 128 288 192" f="1" me="0" sc="0"/>
+<LED x="288 192 288 240" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="288 240 288 256" f="0"/>
+<R x="448 64 448 32" f="0" wf="0" maxv="6"/>
+<r x="448 64 448 128" f="0" r="10000"/>
+<Ammeter x="448 128 448 192" f="1" me="0" sc="0"/>
+<LED x="448 192 448 240" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="448 240 448 256" f="0"/>
+<x x="-420 -160 -220 -160" f="4" si="18" te="RESISTOR"/>
+<x x="-420 -136 -220 -136" f="4" si="18" te="① É um cano mais fino: deixa passar"/>
+<x x="-420 -112 -220 -112" f="4" si="18" te="   só um pouco de corrente."/>
+<x x="-420 -88 -220 -88" f="4" si="18" te="② Três LEDs iguais, três resistores:"/>
+<x x="-420 -64 -220 -64" f="4" si="18" te="   220, 1000 e 10000 (Ω, ohms)."/>
+<x x="-420 -40 -220 -40" f="4" si="18" te="COMO OLHAR: compare os amperímetros."/>
+<x x="-420 -16 -220 -16" f="4" si="18" te="Cano mais fino = menos corrente = LED mais fraco."/>
+</cir>

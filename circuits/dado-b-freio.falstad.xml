@@ -1,0 +1,36 @@
+<cir f="1" ts="0.001" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<R x="96 96 96 64" f="0" wf="0" maxv="6"/>
+<s x="96 96 160 96" f="0" p="1" lab="S1" key="j"/>
+<w x="160 96 224 96" f="0"/>
+<w x="224 96 288 96" f="0"/>
+<w x="288 96 352 96" f="0"/>
+<c x="224 96 224 160" f="0" c="4.7e-05" iv="0" sr="0"/>
+<g x="224 160 224 176" f="0"/>
+<r x="288 96 288 160" f="0" r="470000"/>
+<g x="288 160 288 176" f="0"/>
+<r x="352 96 416 96" f="0" r="470000"/>
+<w x="416 96 416 160" f="0"/>
+<w x="416 160 448 160" f="0"/>
+<t x="448 160 480 160" f="0" pn="1" be="100" mo="default" vBE="0" vBC="0"/>
+<R x="480 96 480 64" f="0" wf="0" maxv="6"/>
+<w x="480 96 480 144" f="0"/>
+<Ammeter x="480 176 480 240" f="1" me="0" sc="0"/>
+<r x="480 240 480 304" f="0" r="100"/>
+<LED x="480 304 480 352" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.0008"/>
+<g x="480 352 480 368" f="0"/>
+<x x="188 134 388 134" f="4" si="14" te="C2"/>
+<x x="252 134 452 134" f="4" si="14" te="R3"/>
+<x x="372 124 572 124" f="4" si="14" te="R1"/>
+<x x="500 130 700 130" f="4" si="14" te="Q1"/>
+<x x="-420 -160 -220 -160" f="4" si="18" te="② BOTÃO E FREIO"/>
+<x x="-420 -136 -220 -136" f="4" si="18" te="① Tecle J: S1 fecha e enche o balde C2."/>
+<x x="-420 -112 -220 -112" f="4" si="18" te="② Tecle J de novo: S1 abre e o balde"/>
+<x x="-420 -88 -220 -88" f="4" si="18" te="   vaza devagar pelo furinho R3."/>
+<x x="-420 -64 -220 -64" f="4" si="18" te="③ Q1 é a torneira: a base olha o balde"/>
+<x x="-420 -40 -220 -40" f="4" si="18" te="   (por R1) e solta corrente pelo emissor."/>
+<x x="-420 -16 -220 -16" f="4" si="18" te="④ No dado, essa corrente alimenta o"/>
+<x x="-420 8 -220 8" f="4" si="18" te="   relógio. Aqui, um LED no lugar dele:"/>
+<x x="-420 32 -220 32" f="4" si="18" te="   ele vai apagando junto com o balde."/>
+<x x="-420 56 -220 56" f="4" si="18" te="(Aumente a Velocidade de Simulação.)"/>
+<o en="5" sp="256" f="x2" p="0" x="C2: o balde do freio"><p v="0" sc="2"/></o>
+</cir>

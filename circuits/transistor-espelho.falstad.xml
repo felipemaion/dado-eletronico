@@ -1,0 +1,35 @@
+<cir f="1" ts="5e-05" ic="10.2" cb="50" pb="50" vr="5" mts="5e-11">
+<t x="240 240 272 240" f="0" pn="1" be="100" mo="default" vBE="0" vBC="0"/>
+<t x="400 240 432 240" f="0" pn="1" be="100" mo="default" vBE="0" vBC="0"/>
+<g x="272 256 272 272" f="0"/>
+<g x="432 256 432 272" f="0"/>
+<R x="272 0 272 -32" f="0" wf="0" maxv="5"/>
+<r x="272 0 272 64" f="0" r="1000"/>
+<LED x="272 64 272 112" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<Ammeter x="272 112 272 176" f="1" me="0" sc="0"/>
+<w x="272 176 272 192" f="0"/>
+<w x="272 192 272 208" f="0"/>
+<w x="272 208 272 224" f="0"/>
+<w x="240 240 208 240" f="0"/>
+<w x="208 240 208 192" f="0"/>
+<w x="208 192 272 192" f="0"/>
+<w x="272 208 352 208" f="0"/>
+<w x="352 208 352 240" f="0"/>
+<w x="352 240 400 240" f="0"/>
+<R x="432 0 432 -32" f="0" wf="0" maxv="5"/>
+<r x="432 0 432 64" f="0" r="100"/>
+<LED x="432 64 432 112" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<Ammeter x="432 112 432 176" f="1" me="0" sc="0"/>
+<w x="432 176 432 224" f="0"/>
+<x x="-400 -200 -200 -200" f="4" si="18" te="ESPELHO DE CORRENTE"/>
+<x x="-400 -176 -200 -176" f="4" si="18" te="① O transistor da esquerda tem a base"/>
+<x x="-400 -152 -200 -152" f="4" si="18" te="   ligada no próprio coletor: ele MEDE"/>
+<x x="-400 -128 -200 -128" f="4" si="18" te="   a corrente que passa (o original)."/>
+<x x="-400 -104 -200 -104" f="4" si="18" te="② O da direita recebe a mesma base e"/>
+<x x="-400 -80 -200 -80" f="4" si="18" te="   COPIA essa corrente, mesmo com outro"/>
+<x x="-400 -56 -200 -56" f="4" si="18" te="   resistor (100 em vez de 1000)."/>
+<x x="-400 360 -200 360" f="4" si="18" te="COMO TESTAR: compare os dois amperímetros."/>
+<x x="-400 384 -200 384" f="4" si="18" te="Mova 'Resistor do original' (à direita):"/>
+<x x="-400 408 -200 408" f="4" si="18" te="a cópia acompanha. Os LEDs brilham igual."/>
+<adj e="5" ei="0" en="Resistance (ohms)" mn="470" mx="4700" st="Resistor do original"/>
+</cir>

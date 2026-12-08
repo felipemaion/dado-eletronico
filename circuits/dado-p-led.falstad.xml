@@ -1,0 +1,25 @@
+<cir f="1" ts="0.0001" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<R x="128 64 128 32" f="0" wf="0" maxv="6"/>
+<r x="128 64 128 128" f="0" r="470"/>
+<LED x="128 128 128 176" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="128 176 128 192" f="0"/>
+<R x="320 64 320 32" f="0" wf="0" maxv="6"/>
+<r x="320 64 320 128" f="0" r="470"/>
+<LED x="320 176 320 128" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="320 176 320 192" f="0"/>
+<R x="512 0 512 -32" f="0" wf="0" maxv="6"/>
+<r x="512 0 512 64" f="0" r="10"/>
+<Ammeter x="512 64 512 128" f="1" me="0" sc="0"/>
+<LED x="512 128 512 176" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="512 176 512 192" f="0"/>
+<x x="64 250 264 250" f="4" si="16" te="certo"/>
+<x x="256 250 456 250" f="4" si="16" te="invertido"/>
+<x x="448 250 648 250" f="4" si="16" te="resistor de 10"/>
+<x x="-420 -160 -220 -160" f="4" si="18" te="LED"/>
+<x x="-420 -136 -220 -136" f="4" si="18" te="① É um diodo que ACENDE. Perna comprida = +."/>
+<x x="-420 -112 -220 -112" f="4" si="18" te="② Esquerda: certo, com resistor: acende."/>
+<x x="-420 -88 -220 -88" f="4" si="18" te="③ Meio: invertido: não acende (é um diodo!)."/>
+<x x="-420 -64 -220 -64" f="4" si="18" te="④ Direita: resistor quase nada (10): veja"/>
+<x x="-420 -40 -220 -40" f="4" si="18" te="   a corrente no amperímetro. De verdade ele"/>
+<x x="-420 -16 -220 -16" f="4" si="18" te="   queimaria: o resistor limita a corrente."/>
+</cir>

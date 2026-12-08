@@ -1,0 +1,33 @@
+<cir f="1" ts="2e-05" ic="10.2" cb="50" pb="50" vr="9" mts="5e-11">
+<t x="208 240 240 240" f="0" pn="1" be="100" mo="default" vBE="0" vBC="0"/>
+<R x="240 64 240 32" f="0" wf="0" maxv="9"/>
+<r x="240 64 240 128" f="0" r="4700"/>
+<w x="240 128 240 160" f="0"/>
+<w x="240 160 240 224" f="0"/>
+<r x="240 256 240 320" f="0" r="1000"/>
+<g x="240 320 240 336" f="0"/>
+<R x="144 112 144 80" f="0" wf="0" maxv="9"/>
+<r x="144 112 144 176" f="0" r="47000"/>
+<w x="144 176 144 240" f="0"/>
+<w x="144 240 208 240" f="0"/>
+<r x="144 240 144 304" f="0" r="10000"/>
+<g x="144 304 144 320" f="0"/>
+<c x="80 240 144 240" f="0" c="1e-06" iv="0" sr="0"/>
+<R x="80 240 80 288" f="0" wf="1" fr="100" maxv="0.2" bias="0"/>
+<w x="240 160 272 160" f="0"/>
+<c x="272 160 336 160" f="0" c="1e-06" iv="0" sr="0"/>
+<r x="336 160 336 224" f="0" r="100000"/>
+<g x="336 224 336 240" f="0"/>
+<x x="-400 -200 -200 -200" f="4" si="18" te="AMPLIFICADOR (emissor comum)"/>
+<x x="-400 -176 -200 -176" f="4" si="18" te="① Os resistores 47k e 10k deixam o"/>
+<x x="-400 -152 -200 -152" f="4" si="18" te="   transistor MEIO ABERTO (torneira)."/>
+<x x="-400 -128 -200 -128" f="4" si="18" te="② A onda pequena entra pelo capacitor"/>
+<x x="-400 -104 -200 -104" f="4" si="18" te="   e balança a base um pouquinho."/>
+<x x="-400 -80 -200 -80" f="4" si="18" te="③ O coletor balança ~5 vezes mais"/>
+<x x="-400 -56 -200 -56" f="4" si="18" te="   (4,7k ÷ 1k), no mesmo ritmo."/>
+<x x="-400 380 -200 380" f="4" si="18" te="COMO OLHAR: compare o 'Max' no canto"/>
+<x x="-400 404 -200 404" f="4" si="18" te="de cada gráfico: 0,2 V na entrada e"/>
+<x x="-400 428 -200 428" f="4" si="18" te="~1 V na saída (e de cabeça para baixo)."/>
+<o en="14" sp="8" f="x2" p="0" x="ENTRADA: onda pequena (0,2 V)"><p v="0" sc="1"/></o>
+<o en="17" sp="8" f="x2" p="1" x="SAÍDA: a mesma onda, grande"><p v="0" sc="1"/></o>
+</cir>

@@ -1,0 +1,19 @@
+<cir f="1" ts="0.001" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<R x="96 96 96 64" f="0" wf="0" maxv="6"/>
+<s x="96 96 160 96" f="0" p="1" lab="chave" key="b"/>
+<r x="160 96 224 96" f="0" r="100"/>
+<w x="224 96 288 96" f="0"/>
+<c x="224 96 224 160" f="0" c="0.0022" iv="0" sr="0"/>
+<g x="224 160 224 176" f="0"/>
+<r x="288 96 288 160" f="0" r="1000"/>
+<LED x="288 160 288 208" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="288 208 288 224" f="0"/>
+<x x="-420 -160 -220 -160" f="4" si="18" te="CAPACITOR"/>
+<x x="-420 -136 -220 -136" f="4" si="18" te="① É um balde de eletricidade."/>
+<x x="-420 -112 -220 -112" f="4" si="18" te="② Chave fechada: o balde enche na hora."/>
+<x x="-420 -88 -220 -88" f="4" si="18" te="③ Chave aberta: o balde esvazia pelo LED,"/>
+<x x="-420 -64 -220 -64" f="4" si="18" te="   que fica aceso um tempo e vai apagando."/>
+<x x="-420 -40 -220 -40" f="4" si="18" te="COMO TESTAR: tecle B (enche), espere,"/>
+<x x="-420 -16 -220 -16" f="4" si="18" te="tecle B de novo (esvazia). Veja o gráfico."/>
+<o en="4" sp="64" f="x2" p="0" x="Nível do balde (capacitor)"><p v="0" sc="2"/></o>
+</cir>

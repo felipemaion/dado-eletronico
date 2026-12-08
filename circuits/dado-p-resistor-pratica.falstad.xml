@@ -1,0 +1,33 @@
+<cir f="1" ts="0.0001" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<R x="128 64 128 32" f="0" wf="0" maxv="6"/>
+<r x="128 64 128 128" f="0" r="2000"/>
+<r x="128 128 128 192" f="0" r="220"/>
+<LED x="128 192 128 240" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="128 240 128 256" f="0"/>
+<R x="384 64 384 32" f="0" wf="0" maxv="6"/>
+<r x="384 64 384 128" f="0" r="10000"/>
+<r x="384 128 384 192" f="0" r="500"/>
+<g x="384 192 384 208" f="0"/>
+<w x="384 128 448 128" f="0"/>
+<r x="448 128 512 128" f="0" r="10000"/>
+<t x="512 128 544 128" f="0" pn="1" be="100" mo="default" vBE="0" vBC="0"/>
+<g x="544 144 544 160" f="0"/>
+<R x="544 -16 544 -48" f="0" wf="0" maxv="6"/>
+<r x="544 -16 544 48" f="0" r="470"/>
+<LED x="544 48 544 96" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<w x="544 96 544 112" f="0"/>
+<x x="64 300 264 300" f="4" si="16" te="dimmer"/>
+<x x="352 300 552 300" f="4" si="16" te="luz noturna"/>
+<x x="-420 -160 -220 -160" f="4" si="18" te="RESISTOR NA PRÁTICA"/>
+<x x="-420 -136 -220 -136" f="4" si="18" te="① DIMMER: um resistor que muda de valor"/>
+<x x="-420 -112 -220 -112" f="4" si="18" te="   controla o brilho (como o volume)."/>
+<x x="-420 -88 -220 -88" f="4" si="18" te="② LUZ NOTURNA: o sensor de luz (LDR) é um"/>
+<x x="-420 -64 -220 -64" f="4" si="18" te="   resistor que sobe no escuro. Num divisor,"/>
+<x x="-420 -40 -220 -40" f="4" si="18" te="   o meio sobe e liga o transistor."/>
+<x x="-420 -16 -220 -16" f="4" si="18" te="③ No dado: R4 a R7 limitam os LEDs;"/>
+<x x="-420 8 -220 8" f="4" si="18" te="   R3 e C2 fazem o freio;"/>
+<x x="-420 32 -220 32" f="4" si="18" te="   R2 e R8 dão o ritmo do 555."/>
+<x x="-420 56 -220 56" f="4" si="18" te="COMO TESTAR: mova os 2 controles à direita."/>
+<adj e="1" ei="0" en="Resistance (ohms)" mn="100" mx="10000" st="Brilho (resistor variável)"/>
+<adj e="7" ei="0" en="Resistance (ohms)" mn="500" mx="100000" st="Escuridão (sensor de luz)"/>
+</cir>

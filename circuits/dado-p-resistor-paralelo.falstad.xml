@@ -1,0 +1,19 @@
+<cir f="1" ts="0.0001" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<R x="128 64 128 32" f="0" wf="0" maxv="6"/>
+<r x="128 64 128 192" f="0" r="1000"/>
+<w x="128 64 256 64" f="0"/>
+<s x="256 64 256 128" f="0" p="1" lab="chave" key="b"/>
+<r x="256 128 256 192" f="0" r="1000"/>
+<w x="256 192 128 192" f="0"/>
+<Ammeter x="128 192 128 256" f="1" me="0" sc="0"/>
+<LED x="128 256 128 304" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="128 304 128 320" f="0"/>
+<x x="-420 -160 -220 -160" f="4" si="18" te="RESISTORES EM PARALELO"/>
+<x x="-420 -136 -220 -136" f="4" si="18" te="① Lado a lado: a corrente pode ir"/>
+<x x="-420 -112 -220 -112" f="4" si="18" te="   por um caminho OU pelo outro."/>
+<x x="-420 -88 -220 -88" f="4" si="18" te="② Dois canos lado a lado passam mais"/>
+<x x="-420 -64 -220 -64" f="4" si="18" te="   água: 1k ao lado de 1k = 500 Ω."/>
+<x x="-420 -40 -220 -40" f="4" si="18" te="COMO TESTAR: tecle B para ligar o"/>
+<x x="-420 -16 -220 -16" f="4" si="18" te="segundo resistor. A corrente quase"/>
+<x x="-420 8 -220 8" f="4" si="18" te="dobra e o LED fica mais forte."/>
+</cir>

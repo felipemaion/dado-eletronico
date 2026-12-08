@@ -1,0 +1,24 @@
+<cir f="1" ts="0.0001" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<R x="128 64 128 32" f="0" wf="0" maxv="6"/>
+<r x="128 64 128 128" f="0" r="1000"/>
+<Ammeter x="128 128 128 192" f="1" me="0" sc="0"/>
+<LED x="128 192 128 240" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.005"/>
+<g x="128 240 128 256" f="0"/>
+<R x="352 -64 352 -96" f="0" wf="0" maxv="6"/>
+<r x="352 -64 352 0" f="0" r="1000"/>
+<r x="352 0 352 64" f="0" r="1000"/>
+<r x="352 64 352 128" f="0" r="1000"/>
+<Ammeter x="352 128 352 192" f="1" me="0" sc="0"/>
+<LED x="352 192 352 240" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.005"/>
+<g x="352 240 352 256" f="0"/>
+<x x="64 300 264 300" f="4" si="16" te="1 resistor"/>
+<x x="288 300 488 300" f="4" si="16" te="3 em série"/>
+<x x="-420 -160 -220 -160" f="4" si="18" te="RESISTORES EM SÉRIE"/>
+<x x="-420 -136 -220 -136" f="4" si="18" te="① Um atrás do outro: a corrente passa"/>
+<x x="-420 -112 -220 -112" f="4" si="18" te="   por todos, um de cada vez."/>
+<x x="-420 -88 -220 -88" f="4" si="18" te="② Os valores SOMAM: 1k + 1k + 1k = 3k."/>
+<x x="-420 -64 -220 -64" f="4" si="18" te="   É como emendar canos finos: fica"/>
+<x x="-420 -40 -220 -40" f="4" si="18" te="   ainda mais difícil passar."/>
+<x x="-420 -16 -220 -16" f="4" si="18" te="COMO OLHAR: compare os amperímetros."/>
+<x x="-420 8 -220 8" f="4" si="18" te="Com 3 em série, ~3x menos corrente."/>
+</cir>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dado Eletrônico Explicado</title>
+<meta name="claude:search" content="Página interativa e colorida que explica para crianças como um dado eletrônico acende as bolinhas certas. Você clica num número ou joga o dado e vê a energia sair do contador, passar pelas portinhas de mão única (diodos) e acender os LEDs da face. Parece um brinquedo de ciências com tabela verdade, times de LEDs e perguntas para a turma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: crianças, alegre e claro, poucas palavras
+   IDEA   um brinquedo de ciências: o dado de verdade e um "mapa da energia" do circuito
+   PICTURE dado grande + mapa interativo: saídas do contador, portinhas (diodos), fios dos times
+   COLOUR vermelho de dado como faixa, branco, 4 cores de time (amarelo, azul, verde, rosa)
+   TYPE   Baloo 2 (títulos) + Nunito (texto)
+   LAYOUT laptop: dado e botões à esquerda, mapa à direita; celular: título, dado, botões, mapa */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161c);--ink:light-dark(#1d1d27,#f3f1ec);--soft:light-dark(#f4f2ee,#22232c);--line:light-dark(#c9c6c0,#4a4b57);--red:light-dark(#e3312a,#b3221d);--card:light-dark(#ffffff,#1d1e26);--C:#ffbf00;--A:#1f6bff;--B:#10a866;--M:#ff4f9a;--off:light-dark(#e6e3dd,#3a3b46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);color:#fff;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+p{margin:0 0 12px;max-width:62ch}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--red);padding-bottom:clamp(90px,10vw,130px)}
+.top p{color:#fff;font-size:19px;margin-top:10px}
+.board{max-width:1240px;margin:calc(-1 * clamp(80px,9vw,115px)) auto 0;background:var(--card);border-radius:24px;box-shadow:0 10px 0 color-mix(in srgb,var(--red) 55%,#000);border:3px solid var(--ink);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding:24px}
+.side{display:flex;flex-direction:column;gap:16px;align-items:center}
+.die{width:220px;aspect-ratio:1;background:#fdfcf8;border:4px solid #1d1d27;border-radius:34px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:20px;gap:6px;box-shadow:inset -10px -12px 0 #e7e2d6,0 8px 0 #1d1d27}
+.led{width:46px;height:46px;border-radius:50%;place-self:center;background:#d9d4c8;border:3px solid #b9b3a5;transition:background .15s,box-shadow .15s}
+.led.on{border-color:#1d1d27}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}
+.nums button,.go,.tog{font:800 22px "Baloo 2",sans-serif;min-height:48px;border-radius:14px;border:3px solid var(--ink);background:var(--soft);color:var(--ink);cursor:pointer}
+.nums button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.go{width:100%;background:var(--C);color:#1d1d27;font-size:24px;box-shadow:0 5px 0 var(--ink)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.tog{font:700 15px Nunito,sans-serif;min-height:44px;padding:0 14px;background:transparent}
+button:focus-visible{outline:4px solid var(--A);outline-offset:2px}
+.say{font-weight:800;text-align:center;min-height:3.2em;margin:0}
+.map .scroll{overflow-x:auto}
+#map{display:block;width:100%;min-width:560px;height:auto}
+.map svg text{font-family:Nunito,sans-serif;font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:6px;opacity:.85}
+.legend svg{width:15px;height:15px;min-width:0;flex:none}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.flow{stroke-dasharray:10 8;animation:run .6s linear infinite}
+@keyframes run{to{stroke-dashoffset:-18}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.steps{display:grid;gap:clamp(28px,4vw,48px)}
+.steps.wrap{max-width:1060px}
+.step{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:center}
+.step p{max-width:none}
+.pic{background:var(--soft);border-radius:20px;padding:20px;display:flex;justify-content:center;align-items:center;min-height:200px}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.team{background:var(--card);border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;border:2px solid var(--line)}
+.mini{width:62px;height:62px;flex:none;border:3px solid #1d1d27;border-radius:12px;background:#fdfcf8;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5px}
+.mini i{width:12px;height:12px;border-radius:50%;place-self:center;background:#ddd8cc}
+table{border-collapse:collapse;width:100%;font-weight:700}
+th,td{padding:8px 6px;text-align:center;border-bottom:2px solid var(--line)}
+th{font-family:"Baloo 2",sans-serif;font-size:18px}
+tbody tr{cursor:pointer}
+tbody tr.sel{background:color-mix(in srgb,var(--C) 30%,transparent)}
+.dot{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle}
+.door{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.door figure{margin:0;text-align:center;font-weight:800}
+details{background:var(--soft);border-radius:16px;padding:14px 18px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer;font-size:18px}
+.note{font-size:15px;opacity:.85}
+@media(max-width:860px){.board{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.die{width:190px}.led{width:38px;height:38px}.teams{grid-template-columns:minmax(0,1fr)}th,td{padding:6px 3px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Como o dado eletrônico acende as bolinhas certas</h1>
+<p>Aperte um número ou jogue o dado e veja o caminho da energia. Para conhecer as outras peças do dado, veja <a href="dado-pecas-e-blocos.html" style="color:#fff;font-weight:800">as peças e os blocos</a>.</p>
+</div></header>
+
+<section class="band" style="padding-top:0">
+<div class="board">
+  <div class="side">
+    <div class="die" id="die" aria-label="Face do dado"></div>
+    <p class="say" id="say"></p>
+    <div class="nums" id="nums"></div>
+    <button class="go" id="go">Jogar o dado!</button>
+    <button class="tog" id="tog" aria-pressed="true">Cores dos times: ligadas</button>
+  </div>
+  <div class="map">
+    <div class="scroll"><svg id="map" viewBox="0 0 640 485" role="img" aria-label="Mapa da energia: do contador, pelas portinhas, até os times de LEDs"></svg></div>
+    <div class="legend">
+      <span><svg width="22" height="22" viewBox="-12 -12 24 24"><circle r="11" fill="#fff" stroke="#1d1d27" stroke-width="2"/><path d="M-6,-5 6,-5 0,5Z M-6,6 6,6" fill="#1d1d27" stroke="#1d1d27" stroke-width="2"/></svg> portinha de mão única (diodo)</span>
+      <span><svg width="22" height="22" viewBox="-12 -12 24 24"><path d="M-7,-7 7,7 M7,-7 -7,7" stroke="#e3312a" stroke-width="4" stroke-linecap="round"/></svg> a portinha não deixa a energia voltar</span>
+      <span><svg width="26" height="22" viewBox="-13 -11 26 22"><path d="M-12,4 -6,4 A6,6 0 0 1 6,4 L12,4" fill="none" stroke="currentColor" stroke-width="3"/></svg> ponte: os fios não se tocam</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<main class="band"><div class="wrap steps">
+
+<div class="step">
+  <div>
+    <h2>1. O contador levanta uma mão de cada vez</h2>
+    <p>O chip contador (o 4017) é como uma fila de seis crianças. A cada "tique" do relógio, <b>só uma</b> levanta a mão: primeiro a do 1, depois a do 2, a do 3… até a do 6, e então volta para o 1.</p>
+    <p>Levantar a mão quer dizer <b>mandar energia</b> pelo seu fio. As outras ficam quietinhas, sem energia.</p>
+    <p class="note">Quando você joga o dado, o contador passa rapidinho e vai freando até parar num número. Ninguém escolhe: é sorte!</p>
+  </div>
+  <div class="pic"><svg viewBox="0 0 360 170" width="100%" style="max-width:420px" id="kids"></svg></div>
+</div>
+
+<div class="step">
+  <div>
+    <h2>2. As bolinhas trabalham em times</h2>
+    <p>O dado tem 7 bolinhas, mas repare: as bolinhas dos cantos opostos sempre acendem juntas. Então dá para juntar as bolinhas em <b>4 times</b>.</p>
+    <p>Cada time tem um fio só dele. Se o fio do time recebe energia, o time inteiro acende.</p>
+    <p class="note">No dado de verdade todos os LEDs são vermelhos. Aqui cada time ganhou uma cor para ficar fácil de ver.</p>
+  </div>
+  <div class="pic"><div class="teams" id="teams"></div></div>
+</div>
+
+<div class="step">
+  <div>
+    <h2>3. A tabela do segredo</h2>
+    <p>Para cada número, marcamos quais times precisam acender. Isso se chama <b>tabela verdade</b>. Clique numa linha para ver no dado.</p>
+    <p>Agora leia de cima para baixo, uma coluna de cada vez:</p>
+    <p><b>Centro</b> acende no 1, no 3 e no 5 (os ímpares!). <b>Diagonal A</b> acende em todos, menos no 1. <b>Diagonal B</b> acende do 4 para cima. <b>Meio</b> só no 6.</p>
+  </div>
+  <div class="pic" style="display:block"><table><thead><tr><th>Nº</th><th>Centro</th><th>Diag. A</th><th>Diag. B</th><th>Meio</th></tr></thead><tbody id="tt"></tbody></table></div>
+</div>
+
+<div class="step">
+  <div>
+    <h2>4. A portinha de mão única</h2>
+    <p>O fio do time Centro recebe energia de três crianças: a do 1, a do 3 e a do 5. Se a gente ligasse as três com fio direto, a energia do 1 ia <b>escapar</b> pelos fios das crianças quietas, em vez de acender o LED. Seria um cabo de guerra!</p>
+    <p>Por isso cada ligação tem um <b>diodo</b>: uma portinha que só abre para um lado, como a catraca do ônibus. A energia passa da criança para o time, mas não consegue voltar.</p>
+    <p class="note">No mapa lá em cima, o X vermelho mostra onde a energia tentou voltar e a portinha segurou.</p>
+  </div>
+  <div class="pic"><div class="door">
+    <figure><svg width="150" height="90" viewBox="0 0 150 90"><path d="M10,45 H55 M95,45 H140" stroke="currentColor" stroke-width="5"/><path d="M55,25 V65 L95,45Z" fill="#10a866" stroke="currentColor" stroke-width="4"/><path d="M95,25 V65" stroke="currentColor" stroke-width="5"/><path d="M20,15 H50 M42,8 50,15 42,22" stroke="#10a866" stroke-width="4" fill="none"/></svg><figcaption>Para lá: passa</figcaption></figure>
+    <figure><svg width="150" height="90" viewBox="0 0 150 90"><path d="M10,45 H55 M95,45 H140" stroke="currentColor" stroke-width="5"/><path d="M55,25 V65 L95,45Z" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="M95,25 V65" stroke="currentColor" stroke-width="5"/><path d="M130,15 H100 M108,8 100,15 108,22" stroke="#e3312a" stroke-width="4" fill="none"/><path d="M112,62 128,78 M128,62 112,78" stroke="#e3312a" stroke-width="5" stroke-linecap="round"/></svg><figcaption>Para cá: bloqueado</figcaption></figure>
+  </div></div>
+</div>
+
+<div class="step">
+  <div>
+    <h2>5. O atalho esperto</h2>
+    <p>Olhe de novo a tabela: <b>toda vez que a Diagonal B acende, a Diagonal A acende também</b> (no 4, no 5 e no 6).</p>
+    <p>Então, em vez de colocar mais três portinhas, quem inventou o circuito usou <b>uma só</b>, ligando o fio do time B ao fio do time A. No mapa, é a portinha lá em cima, entre os dois. Economizou peças!</p>
+    <p class="note">Cada portinha "gasta" um pouquinho de energia. Por isso, no 4, no 5 e no 6, a Diagonal A brilha um tiquinho mais fraca.</p>
+  </div>
+  <div class="pic"><svg viewBox="0 0 300 160" width="100%" style="max-width:380px"><path d="M60,130 V45 H240 V130" fill="none" stroke="currentColor" stroke-width="5"/><path d="M60,45 V130" stroke="var(--A)" stroke-width="8"/><path d="M240,45 V130" stroke="var(--B)" stroke-width="8"/><g transform="translate(150,45) rotate(90)"><circle r="20" fill="#fff" stroke="#1d1d27" stroke-width="3"/><path d="M-10,-8 10,-8 0,8Z M-10,10 10,10" fill="#1d1d27" stroke="#1d1d27" stroke-width="3"/></g><text x="60" y="152" text-anchor="middle" font-weight="800" fill="currentColor">time A</text><text x="240" y="152" text-anchor="middle" font-weight="800" fill="currentColor">time B</text><text x="150" y="18" text-anchor="middle" font-weight="800" fill="currentColor">o atalho (de B para A)</text></svg></div>
+</div>
+
+<div>
+  <h2>Perguntas para a turma</h2>
+  <details><summary>Por que o 1 usa só uma portinha?</summary><p>Porque no 1 só o time Centro acende. Uma criança, um time, uma portinha.</p></details>
+  <details><summary>Se tirarmos o atalho, como fica o 4?</summary><p>Só a Diagonal B acenderia: duas bolinhas em diagonal. O 4 ia parecer um 2 torto!</p></details>
+  <details><summary>Por que o 6 liga o time Meio sem portinha?</summary><p>Porque só a criança do 6 manda energia para o time Meio. Não tem ninguém para fazer cabo de guerra.</p></details>
+  <details><summary>Quantas portinhas o circuito usa ao todo?</summary><p>Nove: três no Centro, três na Diagonal B, duas na Diagonal A e o atalho.</p></details>
+</div>
+
+</div></main>
+
+<script>
+{
+const T={C:{n:'Centro',c:'var(--C)'},A:{n:'Diagonal A',c:'var(--A)'},B:{n:'Diagonal B',c:'var(--B)'},M:{n:'Meio',c:'var(--M)'}};
+const POS=['A',null,'B','M','C','M','B',null,'A'];
+const FACE={1:['C'],2:['A'],3:['C','A'],4:['A','B'],5:['C','A','B'],6:['A','B','M']};
+const DIODE={C:[0,2,4],A:[1,2],B:[3,4,5]};
+const COLX={C:250,A:345,B:440,M:535},ROWY=i=>80+i*62;
+let num=1,colors=true,timer=null;
+const $=id=>document.getElementById(id);
+
+$('die').innerHTML=POS.map(t=>t?`<span class="led" data-t="${t}"></span>`:'<span></span>').join('');
+$('nums').innerHTML=[1,2,3,4,5,6].map(n=>`<button data-n="${n}" aria-label="Número ${n}">${n}</button>`).join('');
+$('tt').innerHTML=[1,2,3,4,5,6].map(n=>`<tr data-n="${n}"><td>${n}</td>${['C','A','B','M'].map(t=>`<td>${FACE[n].includes(t)?`<span class="dot" style="background:${T[t].c}"></span>`:''}</td>`).join('')}</tr>`).join('');
+$('teams').innerHTML=['C','A','B','M'].map(t=>`<div class="team"><div class="mini">${POS.map(p=>`<i style="${p===t?'background:'+T[t].c:''}"></i>`).join('')}</div><b>Time ${T[t].n}</b></div>`).join('');
+
+function door(x,y,on,rot){return `<g transform="translate(${x},${y})${rot?' rotate('+rot+')':''}"><circle r="13" fill="${on?'#fff7c2':'var(--card)'}" stroke="${on?'#1d1d27':'currentColor'}" stroke-width="2.5"/><path d="M-7,-6 7,-6 0,6Z M-7,7 7,7" fill="${on?'#1d1d27':'currentColor'}" stroke="${on?'#1d1d27':'currentColor'}" stroke-width="2.5"/></g>`}
+function cross(x,y){return `<path d="M${x-7},${y-7} ${x+7},${y+7} M${x+7},${y-7} ${x-7},${y+7}" stroke="#e3312a" stroke-width="4" stroke-linecap="round"/>`}
+function drawMap(){
+  const on=new Set(FACE[num]),q=num-1,dim='var(--line)';let s='';
+  s+=`<rect x="14" y="44" width="112" height="406" rx="12" fill="#2b2b36"/><text x="70" y="32" text-anchor="middle" fill="currentColor" font-size="16">contador 4017</text>`;
+  for(const t of ['C','A','B','M']){const x=COLX[t],o=on.has(t),y0=t==='A'||t==='B'?40:56;
+    s+=`<path d="M${x},${y0} V430" stroke="${o?T[t].c:dim}" stroke-width="${o?7:4}" fill="none"/>`;
+    if(o)s+=`<path class="flow" d="M${x},${y0} V430" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>`;
+    s+=`<circle cx="${x}" cy="450" r="15" fill="${o?T[t].c:'var(--off)'}" stroke="currentColor" stroke-width="2.5"/><text x="${x}" y="479" text-anchor="middle" fill="currentColor" font-size="13">${T[t].n}</text>`}
+  for(let i=0;i<6;i++){const y=ROWY(i),hot=i===q,end=i===5?COLX.M:i<1?COLX.C:i<3?COLX.A:COLX.B;let d=`M126,${y}`;
+    for(const t of ['C','A','B','M']){const x=COLX[t];if(x>end)break;const conn=(DIODE[t]||[]).includes(i)||(t==='M'&&i===5);
+      d+=conn?` L${x},${y}`:` L${x-9},${y} A9,9 0 0 1 ${x+9},${y}`}
+    s+=`<path d="${d}" stroke="${hot?'#ffbf00':dim}" stroke-width="${hot?7:4}" fill="none" stroke-linejoin="round"/>`;
+    if(hot)s+=`<path class="flow" d="${d}" stroke="#1d1d27" stroke-opacity=".55" stroke-width="2" fill="none"/>`;
+    s+=`<circle cx="104" cy="${y}" r="15" fill="${hot?'#ffbf00':'#4a4a58'}"/><text x="104" y="${y+6}" text-anchor="middle" font-size="17" fill="${hot?'#1d1d27':'#fff'}">${i+1}</text><text x="34" y="${y+5}" fill="#c9c6d6" font-size="13">saída</text>`}
+  for(const t of ['C','A','B'])for(const i of DIODE[t]){const x=COLX[t],y=ROWY(i);s+=door(x,y,i===q);if(on.has(t)&&i!==q)s+=cross(x-26,y-17)}
+  s+=`<circle cx="${COLX.M}" cy="${ROWY(5)}" r="6" fill="${q===5?T.M.c:'currentColor'}"/>`;
+  const bOn=on.has('B'),mx=(COLX.A+COLX.B)/2;
+  s+=`<path d="M${COLX.A},40 H${COLX.B}" stroke="${bOn?T.A.c:dim}" stroke-width="${bOn?7:4}"/>`;
+  s+=door(mx,40,bOn,90)+`<text x="${mx}" y="18" text-anchor="middle" fill="currentColor" font-size="13">atalho</text>`;
+  if(on.has('A')&&!bOn)s+=cross(mx+24,26);
+  $('map').innerHTML=s;
+}
+function show(n){num=n;const on=new Set(FACE[n]);
+  document.querySelectorAll('.led').forEach(l=>{const o=on.has(l.dataset.t),c=colors?T[l.dataset.t].c:'#ff2a1f';l.classList.toggle('on',o);l.style.background=o?c:'';l.style.boxShadow=o?`0 0 18px ${c}`:''});
+  document.querySelectorAll('#nums button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
+  document.querySelectorAll('#tt tr').forEach(r=>r.classList.toggle('sel',+r.dataset.n===n));
+  const names=FACE[n].map(t=>T[t].n);
+  $('say').textContent=`Número ${n}: a criança do ${n} manda energia e acende ${names.length>1?'os times ':'o time '}${names.join(' + ')}.`;
+  drawMap()}
+function roll(){if(timer)clearTimeout(timer);let n=num,wait=50,left=14+Math.floor(Math.random()*6);
+  const step=()=>{n=n%6+1;show(n);if(--left>0){wait*=1.18;timer=setTimeout(step,wait)}else timer=null};step()}
+$('nums').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(timer){clearTimeout(timer);timer=null}show(+b.dataset.n)}});
+$('tt').addEventListener('click',e=>{const r=e.target.closest('tr');if(r)show(+r.dataset.n)});
+$('go').addEventListener('click',roll);
+$('tog').addEventListener('click',()=>{colors=!colors;$('tog').setAttribute('aria-pressed',String(colors));$('tog').textContent='Cores dos times: '+(colors?'ligadas':'vermelho de verdade');show(num)});
+
+const shirt=['#ffbf00','#1f6bff','#10a866','#ff4f9a','#e3312a','#7a5cff'];
+$('kids').innerHTML=[1,2,3,4,5,6].map((n,i)=>{const x=30+i*60,up=n===3;return `<g transform="translate(${x},0)"><circle cx="0" cy="${up?58:70}" r="16" fill="#f2c59b" stroke="#1d1d27" stroke-width="3"/><rect x="-18" y="${up?78:90}" width="36" height="${up?60:48}" rx="12" fill="${shirt[i]}" stroke="#1d1d27" stroke-width="3"/>${up?'<path d="M14,88 L26,34" stroke="#1d1d27" stroke-width="9" stroke-linecap="round"/><circle cx="27" cy="28" r="8" fill="#f2c59b" stroke="#1d1d27" stroke-width="3"/>':''}<text x="0" y="162" text-anchor="middle" font-weight="800" font-size="18" fill="currentColor">${n}</text></g>`}).join('')+'<text x="180" y="18" text-anchor="middle" font-weight="800" font-size="16" fill="currentColor">agora é a vez do 3!</text>';
+show(3);
+}
+</script>
+
+<style>
+.emb-btn{display:inline-flex;align-items:center;margin:6px 0 0 8px;padding:10px 16px;min-height:44px;border-radius:14px;border:3px solid currentColor;background:transparent;color:inherit;font:800 18px "Baloo 2",Nunito,sans-serif;cursor:pointer}
+.emb-btn[aria-expanded="true"]{background:var(--ink,#1d1d27);color:var(--bg,#fff)}
+.emb{grid-column:1/-1;width:100%;margin:12px 0 4px;border:3px solid var(--ink,#1d1d27);border-radius:16px;overflow:hidden;background:#000}
+.emb iframe{display:block;width:100%;height:min(78vh,620px);border:0}
+.emb p{margin:0;padding:8px 12px;font-size:14px;background:var(--soft,#f4f2ee);color:var(--ink,#1d1d27)}
+</style>
+<script>
+{let open=null;
+ function close(){if(open){open.panel.remove();open.btn.setAttribute('aria-expanded','false');open.btn.textContent='▶ Simular aqui';open=null}}
+ function toggle(a,btn){if(open&&open.btn===btn){close();return}close();
+  const box=a.closest('.block,.card,.part')||a.parentElement;
+  const panel=document.createElement('div');panel.className='emb';
+  panel.innerHTML='<p>Clique no desenho antes de usar as teclas. Para tela cheia, use o botão ao lado.</p>';
+  const f=document.createElement('iframe');f.src=a.href;f.title='Simulador Falstad';f.allow='autoplay';panel.appendChild(f);
+  if(box.classList.contains('block'))box.appendChild(panel);else box.after(panel);
+  btn.setAttribute('aria-expanded','true');btn.textContent='■ Fechar simulador';open={btn,panel};
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ function deco(){document.querySelectorAll('a[href*="falstad.com/circuit"]:not([data-emb])').forEach(a=>{
+  if(!/circuitjs\.html\?/.test(a.href))return;a.dataset.emb=1;
+  const b=document.createElement('button');b.type='button';b.className='emb-btn';b.textContent='▶ Simular aqui';b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',()=>toggle(a,b));a.after(b)})}
+ deco();const mo=new MutationObserver(deco);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});}
+</script>
+</body>
+</html>
