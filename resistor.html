@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Resistor de Perto</title>
+<meta name="claude:search" content="Página didática sobre o resistor para crianças e leigos: o que é, como ler o código de cores com um leitor interativo, resistores em série e em paralelo, divisor de tensão e aplicações práticas como dimmer e luz noturna, cada um com simulação no Falstad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: crianças e leigos, alegre, frases curtas
+   IDEA   a "linha de montagem" do dado: seis estações coloridas que o sinal percorre, e uma caixa de peças
+   PICTURE diagrama de blocos grande e clicável no topo; cada peça com seu desenho
+   COLOUR faixa vermelha de dado, branco, uma cor por bloco
+   TYPE   Baloo 2 + Nunito (mesma família da página das portinhas)
+   LAYOUT topo: título + linha de blocos; depois caixa de peças em grade; blocos em seções texto+figura */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161c);--ink:light-dark(#1d1d27,#f3f1ec);--soft:light-dark(#f4f2ee,#22232c);--line:light-dark(#c9c6c0,#4a4b57);--red:light-dark(#e3312a,#b3221d);--card:light-dark(#ffffff,#1d1e26);--b1:#ff8a00;--b2:#7a5cff;--b3:#ffbf00;--b4:#1f6bff;--b5:#10a866;--b6:#ff4f9a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);color:#fff;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+h3{font-size:22px;margin-bottom:4px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.top{background:var(--red);padding-bottom:clamp(90px,10vw,130px)}
+.top p{color:#fff;font-size:19px;margin-top:10px;max-width:60ch}
+.top a{color:#fff;font-weight:800}
+.flowcard{max-width:1080px;margin:calc(-1 * clamp(80px,9vw,115px)) auto 0;background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:0 10px 0 color-mix(in srgb,var(--red) 55%,#000);padding:22px}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.flow a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;text-align:center;padding:12px 6px;border-radius:16px;border:3px solid var(--ink);background:var(--soft);height:100%;position:relative}
+.flow a:hover,.flow a:focus-visible{transform:translateY(-3px);outline:none;box-shadow:0 4px 0 var(--ink)}
+.flow li:not(:last-child) a::after{content:"";position:absolute;right:-15px;top:50%;border:8px solid transparent;border-left:9px solid var(--ink);transform:translateY(-50%)}
+.flow b{font-family:"Baloo 2",sans-serif;font-size:19px;line-height:1.1}
+.flow small{font-size:14px;opacity:.85;line-height:1.3}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;color:#1d1d27;border:3px solid var(--ink);flex:none}
+.cap{margin:14px 0 0;font-size:15px;opacity:.85}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.part{background:var(--soft);border-radius:18px;padding:16px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}
+.part svg{width:72px;height:72px}
+.part p{font-size:15px;margin:0 0 6px}
+.tag{font-size:13px;font-weight:800;opacity:.8}
+.block{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:center;padding-top:14px;border-top:6px solid var(--c);scroll-margin-top:16px}
+.block+.block{margin-top:clamp(36px,5vw,56px)}
+.label{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pic{background:var(--soft);border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;min-height:200px}
+.pic svg{width:100%;max-width:380px;height:auto}
+.kit{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px;padding:0;list-style:none}
+.kit li{font-size:14px;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);border:2px solid var(--c);white-space:nowrap}
+.test{font-size:15px;border-left:4px solid var(--c);padding:6px 0 6px 12px;margin-top:6px}
+.sim{width:100%;display:grid;gap:10px;justify-items:center}
+.sim input{width:100%;accent-color:var(--b2);height:30px}
+.clock{width:64px;height:64px;border-radius:50%;background:var(--b3);border:4px solid #1d1d27;transition:opacity .05s}
+.clock.off{opacity:.25}
+.big{font:800 26px "Baloo 2",sans-serif;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--soft);border-radius:18px;padding:16px}
+.card p{font-size:15px;margin:0 0 6px}
+.ok{font-weight:800}
+.note{font-size:15px;opacity:.85}
+.sbtn{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 16px;min-height:44px;border-radius:14px;border:3px solid var(--ink);background:var(--c,var(--b3));color:#1d1d27;font:800 18px "Baloo 2",sans-serif;text-decoration:none;box-shadow:0 4px 0 var(--ink)}
+.sbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.rmore svg{width:100%;max-width:280px;height:auto;display:block;margin:0 auto 8px}.rmore .sl{font:800 13px "Nunito",sans-serif;fill:currentColor}.rmore h3{margin:4px 0 6px}
+.rcode{margin-bottom:14px}.rcode .steps{margin:0 0 10px;padding-left:22px;font-size:15px}
+.rbox{display:grid;justify-items:center;gap:2px;background:var(--card);border-radius:14px;padding:12px}
+.rbox svg{width:100%;max-width:360px;height:auto}.rbox .big{font-size:30px;margin:0}.rexpl{font-size:15px;margin:0;text-align:center}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}.prow b{width:100%;font-size:14px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.rex{margin-top:12px;font-size:15px}.rex button{font:800 14px Nunito,sans-serif;margin:3px 4px 3px 0;padding:6px 10px;border-radius:999px;border:2px solid var(--ink);background:var(--soft);color:var(--ink);cursor:pointer}
+.hint{display:block;font-size:14px;margin-top:8px;opacity:.85}
+@media(max-width:900px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow li:nth-child(3) a::after{display:none}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.block{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow a::after{display:none}.parts{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.flow a:hover{transform:none}}
+.hwrap{position:relative}.hres{position:absolute;right:0;top:50%;width:clamp(160px,22vw,260px);transform:translateY(-50%) rotate(-8deg);animation:hr 5s ease-in-out infinite}@keyframes hr{50%{transform:translateY(-58%) rotate(-3deg)}}.rtop .wrap>h1,.rtop .wrap>p{max-width:calc(100% - 280px)}@media(max-width:760px){.hres{display:none}.rtop .wrap>h1,.rtop .wrap>p{max-width:none}}@media (prefers-reduced-motion:reduce){.hres{animation:none}}
+.rtop{padding-bottom:clamp(28px,4vw,56px);background:#a0522d}.intro{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:clamp(28px,4vw,44px)}.hico{width:96px;height:96px}.sec{margin-top:clamp(32px,5vw,52px)}@media(max-width:520px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
+.k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
+.k-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px)}
+.k-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px/1 "Baloo 2",Nunito,sans-serif;flex:none}
+.k-logo svg{width:38px;height:38px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.k-logo:hover svg{transform:rotate(-24deg) scale(1.08)}
+.k-links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none;padding:2px}
+.k-links::-webkit-scrollbar{display:none}
+.k-links a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font:800 16px/1 "Baloo 2",Nunito,sans-serif;border:2px solid transparent}
+.k-links a i{width:12px;height:12px;border-radius:50%;background:var(--kc);flex:none}
+.k-links a:hover{border-color:var(--ink)}
+.k-links a[aria-current]{background:var(--ink);color:var(--bg)}
+.k-links a:focus-visible,.k-logo:focus-visible{outline:3px solid var(--b4,#1f6bff);outline-offset:2px}
+@media(max-width:640px){.k-logo span{display:none}.k-links a{padding:6px 11px;font-size:15px}}
+
+/* botões: "bala" colorida com círculo de play, sombra que afunda ao apertar */
+.sbtn{display:inline-flex;align-items:center;gap:10px;min-height:54px;margin:12px 10px 0 0;padding:7px 22px 7px 7px;border:0;border-radius:999px;background:var(--c,var(--b3,#ffbf00));color:#1d1d27;font:800 18px/1.1 "Baloo 2",Nunito,sans-serif;text-decoration:none;text-align:left;cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 8px 18px -8px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+.sbtn::before{content:"";width:40px;height:40px;flex:none;border-radius:50%;background:#1d1d27 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1.5l5.5 3.5-5.5 3.5z' fill='%23fff'/%3E%3C/svg%3E") 55% 50%/16px no-repeat}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 7px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 12px 22px -8px rgba(0,0,0,.5)}
+.sbtn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000)}
+.sbtn:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost{min-height:46px;padding:6px 18px;background:transparent;color:var(--ink);font-size:16px;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.sbtn.k-ghost::before{display:none}
+.sbtn.k-ghost::after{content:"↗";font-size:18px}
+.sbtn.k-go::after{content:"→"}
+.sbtn.k-icon{width:48px;min-height:48px;padding:0;justify-content:center}.sbtn.k-icon::after{font-size:20px}
+.k-page{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:14px;min-height:52px;padding:8px 18px;border-radius:16px;background:color-mix(in srgb,var(--c,#ffbf00) 20%,transparent);border:2.5px dashed var(--c,#ffbf00);color:var(--ink);font:800 17px/1.15 "Baloo 2",Nunito,sans-serif;text-decoration:none;transition:background .15s}
+.k-page::after{content:"→";font-size:22px;transition:transform .15s}
+.k-page:hover{background:color-mix(in srgb,var(--c,#ffbf00) 38%,transparent)}.k-page:hover::after{transform:translateX(4px)}
+.k-page:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost:hover{background:var(--ink);color:var(--bg)}
+.sbtn[aria-expanded="true"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5h5v5h-5z' fill='%23fff'/%3E%3C/svg%3E")}
+
+/* simulador embutido (só no site; na claude.ai iframe de outro site é bloqueado) */
+.k-emb{grid-column:1/-1;width:100%;margin:16px 0 6px;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 0 0 3px var(--ink),0 18px 40px -18px rgba(0,0,0,.6)}
+.k-emb iframe{display:block;width:100%;height:min(78vh,640px);border:0;background:#000}
+.k-emb p{margin:0;padding:10px 16px;font-size:15px;background:var(--b3,#ffbf00);color:#1d1d27;font-weight:700}
+
+/* rodapé: continue explorando */
+.k-foot{background:var(--soft);padding:clamp(32px,5vw,64px) max(5vw,16px);margin-top:clamp(40px,6vw,72px)}
+.k-in2{max-width:1080px;margin:0 auto}
+.k-foot h2{font:800 clamp(28px,3.6vw,38px)/1.05 "Baloo 2",Nunito,sans-serif;margin:0 0 18px;color:var(--ink)}
+.k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.k-tile{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:var(--kc);color:#1d1d27;text-decoration:none;box-shadow:0 6px 0 color-mix(in srgb,var(--kc) 50%,#000);transition:transform .15s}
+.k-tile:hover{transform:translateY(-4px) rotate(-1deg)}
+.k-tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.k-tile svg{width:60px;height:60px;flex:none;background:#fff;border-radius:16px;padding:6px;color:#1d1d27}
+.k-tile b{display:block;font:800 22px/1.1 "Baloo 2",Nunito,sans-serif}
+.k-tile small{font-size:14px;line-height:1.3;display:block;margin-top:2px}
+.k-back{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:54px;padding:8px 24px;border-radius:999px;background:var(--ink);color:var(--bg);font:800 19px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none}
+.k-back:hover{transform:translateX(-4px)}
+.k-back:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sbtn,.k-tile,.k-logo svg,.k-back{transition:none}.sbtn:hover,.k-tile:hover,.k-back:hover,.k-logo:hover svg{transform:none}}
+</style><!--/KIT:css--></head>
+<body><!--KIT:nav--><nav class="k-nav" aria-label="Páginas do dado"><div class="k-in"><a class="k-logo" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="33" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="15" cy="33" r="4.2" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#fff"/></svg><span>Dado eletrônico</span></a><div class="k-links"><a href="index.html" style="--kc:#ff6b5e"><i></i>Início</a><a href="resistor.html" style="--kc:#ffbf00" aria-current="page"><i></i>Resistor</a><a href="transistor.html" style="--kc:#8f7bff"><i></i>Transistor</a><a href="portinhas.html" style="--kc:#2fd08a"><i></i>Portinhas</a></div></div></nav><!--/KIT:nav-->
+<header class="band top rtop"><div class="wrap hwrap">
+<svg class="hres" viewBox="0 0 220 80" aria-hidden="true"><path d="M0 40h50M170 40h50" stroke="#e8e4dc" stroke-width="8" stroke-linecap="round"/><rect x="46" y="14" width="128" height="52" rx="24" fill="#e9c98f" stroke="#3a2413" stroke-width="5"/><path d="M76 16v48M98 16v48" stroke="#f5d000" stroke-width="10"/><path d="M98 16v48" stroke="#8a3fc7" stroke-width="10"/><path d="M120 16v48" stroke="#7b4a2a" stroke-width="10"/><path d="M150 16v48" stroke="#c9a227" stroke-width="8"/></svg>
+<h1>O resistor de perto</h1>
+<p>A peça que mais aparece no dado: R1 a R8. Aqui você aprende a ler o valor pelas cores e descobre o que acontece quando juntamos vários.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section class="intro card">
+<svg viewBox="0 0 72 72" aria-hidden="true" class="hico"><path d="M2 36h14M56 36h14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="16" y="26" width="40" height="20" rx="9" fill="#e9c98f" stroke="currentColor" stroke-width="4"/><path d="M26 26v20M34 26v20M42 26v20" stroke="#a0522d" stroke-width="4"/><path d="M50 26v20" stroke="#d4af37" stroke-width="4"/></svg>
+<div><h2>Um cano mais fino</h2>
+<p>O resistor deixa passar só um pouco de corrente, como um cano fino deixa passar pouca água. Quanto mais <b>ohms (Ω)</b>, mais fino o cano e mais fraco o LED.</p>
+<p class="note">Na simulação: três LEDs iguais com 220, 1000 e 10000 Ω. Compare os amperímetros.</p>
+<a class="sbtn" data-sim="p-resistor" target="_blank" rel="noopener">Simular os 3 resistores</a></div>
+</section>
+
+<h2 class="sec">1. Como ler as cores</h2>
+
+<div class="card rcode" id="rcode">
+<p>O valor do resistor vem pintado em listras. Para ler:</p>
+<ol class="steps">
+<li>Vire o resistor com a faixa <b>dourada</b> (ou prateada) para a <b>direita</b>.</li>
+<li>A <b>1ª</b> e a <b>2ª</b> faixas são os dois primeiros números.</li>
+<li>A <b>3ª</b> faixa diz <b>quantos zeros</b> vêm depois.</li>
+<li>A <b>4ª</b> faixa (dourada) é a margem de erro: 5%.</li>
+</ol>
+<div class="rbox">
+<svg id="rsvg" viewBox="0 0 320 84" role="img" aria-label="Resistor com as faixas escolhidas"><path d="M0 42h60M260 42h60" stroke="#9a9aa8" stroke-width="6"/><rect x="60" y="17" width="200" height="50" rx="22" fill="#e9c98f" stroke="currentColor" stroke-width="3"/><rect id="rb0" x="92" y="18" width="18" height="48"/><rect id="rb1" x="124" y="18" width="18" height="48"/><rect id="rb2" x="156" y="18" width="18" height="48"/><rect id="rb3" x="218" y="18" width="18" height="48"/></svg>
+<p class="big" id="rval" aria-live="polite"></p>
+<p class="rexpl" id="rexpl"></p>
+</div>
+<div id="rpick"></div>
+<p class="rex"><b>Os resistores do dado:</b> <span id="rdado"></span></p>
+<p class="note">Tabela: preto 0 · marrom 1 · vermelho 2 · laranja 3 · amarelo 4 · verde 5 · azul 6 · violeta 7 · cinza 8 · branco 9. Alguns resistores têm 5 faixas: aí são 3 números antes dos zeros.</p>
+</div>
+
+<h2 class="sec">2. Juntando resistores</h2>
+<p>Ligar dois ou mais juntos muda o que eles fazem. Cada jeito tem sua simulação.</p>
+<div class="cards rmore">
+<div class="card"><svg viewBox="0 0 240 90"><text x="4" y="52" class="sl">+6V</text><path d="M34 47h12M76 47h10M116 47h10M156 47h14M184 47h16v16" stroke="currentColor" stroke-width="3" fill="none"/><g transform="translate(46,40)"><rect width="30" height="14" rx="3" fill="#e9c98f" stroke="currentColor" stroke-width="3"/></g><text x="61" y="35" text-anchor="middle" class="sl">1k</text><g transform="translate(86,40)"><rect width="30" height="14" rx="3" fill="#e9c98f" stroke="currentColor" stroke-width="3"/></g><text x="101" y="35" text-anchor="middle" class="sl">1k</text><g transform="translate(126,40)"><rect width="30" height="14" rx="3" fill="#e9c98f" stroke="currentColor" stroke-width="3"/></g><text x="141" y="35" text-anchor="middle" class="sl">1k</text><path d="M170 39v16l14-8z" fill="#ff2a1f" stroke="currentColor" stroke-width="2.5"/><path d="M184 39v16" stroke="currentColor" stroke-width="3"/><path d="M200 63v6M190 69h20M194 74h12M198 79h4" stroke="currentColor" stroke-width="3"/><text x="120" y="84" text-anchor="middle" class="sl">1k + 1k + 1k = 3k</text></svg><h3>Em série: um atrás do outro</h3><p>A corrente passa por todos, um de cada vez, e os valores <b>somam</b>: 1k + 1k + 1k = 3k. É como emendar canos finos. Com 3 em série passa cerca de 3 vezes menos corrente (4,2 mA contra 1,4 mA).</p><a class="sbtn" data-sim="p-resistor-serie" target="_blank" rel="noopener">Simular série</a></div>
+<div class="card"><svg viewBox="0 0 240 110"><text x="4" y="58" class="sl">+6V</text><path d="M34 53h16M50 30v46M50 30h30M110 30h30M50 76h10M60 76h0M140 30v46M140 53h20M174 53h16v16" stroke="currentColor" stroke-width="3" fill="none"/><g transform="translate(80,23)"><rect width="30" height="14" rx="3" fill="#e9c98f" stroke="currentColor" stroke-width="3"/></g><text x="95" y="18" text-anchor="middle" class="sl">1k</text><path d="M50 76h18" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="74" cy="76" r="3" fill="currentColor"/><path d="M74 76l12-7" stroke="currentColor" stroke-width="3" fill="none"/><path d="M92 76h18M140 76h0" stroke="currentColor" stroke-width="3" fill="none"/><g transform="translate(110,69)"><rect width="30" height="14" rx="3" fill="#e9c98f" stroke="currentColor" stroke-width="3"/></g><text x="125" y="64" text-anchor="middle" class="sl"></text><text x="125" y="100" text-anchor="middle" class="sl">chave B + 1k</text><path d="M160 45v16l14-8z" fill="#ff2a1f" stroke="currentColor" stroke-width="2.5"/><path d="M174 45v16" stroke="currentColor" stroke-width="3"/><path d="M190 69v6M180 75h20M184 80h12M188 85h4" stroke="currentColor" stroke-width="3"/></svg><h3>Em paralelo: lado a lado</h3><p>A corrente pode ir por um caminho <b>ou</b> pelo outro. Dois canos lado a lado passam mais água: 1k ao lado de 1k vale 500 Ω. Na simulação, a tecla B liga o segundo resistor e a corrente quase dobra (4,2 → 8,3 mA).</p><a class="sbtn" data-sim="p-resistor-paralelo" target="_blank" rel="noopener">Simular paralelo</a></div>
+<div class="card"><svg viewBox="0 0 240 130"><text x="70" y="14" class="sl">+6V</text><path d="M90 18v8M90 56v18M90 104v6M90 65h50" stroke="currentColor" stroke-width="3" fill="none"/><g transform="translate(83,26)"><rect width="14" height="30" rx="3" fill="#e9c98f" stroke="currentColor" stroke-width="3"/></g><text x="102" y="46" class="sl">10k</text><g transform="translate(83,74)"><rect width="14" height="30" rx="3" fill="#e9c98f" stroke="currentColor" stroke-width="3"/></g><text x="102" y="94" class="sl">10k</text><path d="M90 110v6M80 116h20M84 121h12M88 126h4" stroke="currentColor" stroke-width="3"/><circle cx="90" cy="65" r="3.5" fill="currentColor"/><text x="146" y="70" class="sl" style="font-size:18px">3 V</text></svg><h3>Divisor de tensão</h3><p>Dois resistores em série dividem os 6 V, e quem tem mais Ω fica com a maior parte. 10k e 10k: <b>3 V</b> no meio. 20k em cima e 10k embaixo: <b>2 V</b>. O potenciômetro é um divisor que gira: o cursor escolhe qualquer valor de 0 a 6 V.</p><a class="sbtn" data-sim="p-resistor-divisor" target="_blank" rel="noopener">Simular divisor</a></div>
+<div class="card"><svg viewBox="0 0 240 110"><text x="4" y="45" class="sl">+6V</text><path d="M34 40h14M78 40h12M120 40h14M148 40h16v16" stroke="currentColor" stroke-width="3" fill="none"/><g transform="translate(48,33)"><rect width="30" height="14" rx="3" fill="#e9c98f" stroke="currentColor" stroke-width="3"/></g><text x="63" y="28" text-anchor="middle" class="sl"></text><path d="M44 58l38-34M76 24h6v6" stroke="#d1342b" stroke-width="3" fill="none"/><text x="63" y="72" text-anchor="middle" class="sl">gira</text><g transform="translate(90,33)"><rect width="30" height="14" rx="3" fill="#e9c98f" stroke="currentColor" stroke-width="3"/></g><text x="105" y="28" text-anchor="middle" class="sl">220</text><path d="M134 32v16l14-8z" fill="#ff2a1f" stroke="currentColor" stroke-width="2.5"/><path d="M148 32v16" stroke="currentColor" stroke-width="3"/><path d="M164 56v6M154 62h20M158 67h12M162 72h4" stroke="currentColor" stroke-width="3"/><text x="120" y="100" text-anchor="middle" class="sl">dimmer: muda o resistor, muda o brilho</text></svg><h3>Na prática</h3><p><b>Dimmer:</b> um resistor que muda de valor controla o brilho, como o botão de volume. <b>Luz noturna:</b> o sensor de luz (LDR) é um resistor que sobe no escuro; num divisor, o meio sobe e liga o transistor. <b>No dado:</b> R4 a R7 limitam a corrente dos LEDs, R3 e C2 fazem o freio, R2 e R8 dão o ritmo do 555.</p><a class="sbtn" data-sim="p-resistor-pratica" target="_blank" rel="noopener">Simular aplicações</a></div>
+</div>
+
+</div></main>
+
+<script>
+const $=id=>document.getElementById(id);
+const SIM=/*SIM*/{"p-resistor": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%22128%2064%20128%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22128%2064%20128%20128%22%20f%3D%220%22%20r%3D%22220%22%2F%3E%0A%3CAmmeter%20x%3D%22128%20128%20128%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3CLED%20x%3D%22128%20192%20128%20240%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22128%20240%20128%20256%22%20f%3D%220%22%2F%3E%0A%3CR%20x%3D%22288%2064%20288%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22288%2064%20288%20128%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3CAmmeter%20x%3D%22288%20128%20288%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3CLED%20x%3D%22288%20192%20288%20240%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22288%20240%20288%20256%22%20f%3D%220%22%2F%3E%0A%3CR%20x%3D%22448%2064%20448%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22448%2064%20448%20128%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3CAmmeter%20x%3D%22448%20128%20448%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3CLED%20x%3D%22448%20192%20448%20240%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22448%20240%20448%20256%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22-420%20-160%20-220%20-160%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22RESISTOR%22%2F%3E%0A%3Cx%20x%3D%22-420%20-136%20-220%20-136%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20%C3%89%20um%20cano%20mais%20fino%3A%20deixa%20passar%22%2F%3E%0A%3Cx%20x%3D%22-420%20-112%20-220%20-112%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20s%C3%B3%20um%20pouco%20de%20corrente.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-88%20-220%20-88%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Tr%C3%AAs%20LEDs%20iguais%2C%20tr%C3%AAs%20resistores%3A%22%2F%3E%0A%3Cx%20x%3D%22-420%20-64%20-220%20-64%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20220%2C%201000%20e%2010000%20%28%CE%A9%2C%20ohms%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-40%20-220%20-40%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20compare%20os%20amper%C3%ADmetros.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-16%20-220%20-16%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22Cano%20mais%20fino%20%3D%20menos%20corrente%20%3D%20LED%20mais%20fraco.%22%2F%3E%0A%3C%2Fcir%3E%0A", "p-resistor-serie": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%22128%2064%20128%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22128%2064%20128%20128%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3CAmmeter%20x%3D%22128%20128%20128%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3CLED%20x%3D%22128%20192%20128%20240%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.005%22%2F%3E%0A%3Cg%20x%3D%22128%20240%20128%20256%22%20f%3D%220%22%2F%3E%0A%3CR%20x%3D%22352%20-64%20352%20-96%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22352%20-64%20352%200%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cr%20x%3D%22352%200%20352%2064%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cr%20x%3D%22352%2064%20352%20128%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3CAmmeter%20x%3D%22352%20128%20352%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3CLED%20x%3D%22352%20192%20352%20240%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.005%22%2F%3E%0A%3Cg%20x%3D%22352%20240%20352%20256%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%2264%20300%20264%20300%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%221%20resistor%22%2F%3E%0A%3Cx%20x%3D%22288%20300%20488%20300%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%223%20em%20s%C3%A9rie%22%2F%3E%0A%3Cx%20x%3D%22-420%20-160%20-220%20-160%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22RESISTORES%20EM%20S%C3%89RIE%22%2F%3E%0A%3Cx%20x%3D%22-420%20-136%20-220%20-136%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Um%20atr%C3%A1s%20do%20outro%3A%20a%20corrente%20passa%22%2F%3E%0A%3Cx%20x%3D%22-420%20-112%20-220%20-112%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20por%20todos%2C%20um%20de%20cada%20vez.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-88%20-220%20-88%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Os%20valores%20SOMAM%3A%201k%20%2B%201k%20%2B%201k%20%3D%203k.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-64%20-220%20-64%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20%C3%89%20como%20emendar%20canos%20finos%3A%20fica%22%2F%3E%0A%3Cx%20x%3D%22-420%20-40%20-220%20-40%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20ainda%20mais%20dif%C3%ADcil%20passar.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-16%20-220%20-16%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20compare%20os%20amper%C3%ADmetros.%22%2F%3E%0A%3Cx%20x%3D%22-420%208%20-220%208%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22Com%203%20em%20s%C3%A9rie%2C%20~3x%20menos%20corrente.%22%2F%3E%0A%3C%2Fcir%3E%0A", "p-resistor-paralelo": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%22128%2064%20128%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22128%2064%20128%20192%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cw%20x%3D%22128%2064%20256%2064%22%20f%3D%220%22%2F%3E%0A%3Cs%20x%3D%22256%2064%20256%20128%22%20f%3D%220%22%20p%3D%221%22%20lab%3D%22chave%22%20key%3D%22b%22%2F%3E%0A%3Cr%20x%3D%22256%20128%20256%20192%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cw%20x%3D%22256%20192%20128%20192%22%20f%3D%220%22%2F%3E%0A%3CAmmeter%20x%3D%22128%20192%20128%20256%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3CLED%20x%3D%22128%20256%20128%20304%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22128%20304%20128%20320%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22-420%20-160%20-220%20-160%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22RESISTORES%20EM%20PARALELO%22%2F%3E%0A%3Cx%20x%3D%22-420%20-136%20-220%20-136%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Lado%20a%20lado%3A%20a%20corrente%20pode%20ir%22%2F%3E%0A%3Cx%20x%3D%22-420%20-112%20-220%20-112%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20por%20um%20caminho%20OU%20pelo%20outro.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-88%20-220%20-88%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Dois%20canos%20lado%20a%20lado%20passam%20mais%22%2F%3E%0A%3Cx%20x%3D%22-420%20-64%20-220%20-64%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20%C3%A1gua%3A%201k%20ao%20lado%20de%201k%20%3D%20500%20%CE%A9.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-40%20-220%20-40%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20TESTAR%3A%20tecle%20B%20para%20ligar%20o%22%2F%3E%0A%3Cx%20x%3D%22-420%20-16%20-220%20-16%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22segundo%20resistor.%20A%20corrente%20quase%22%2F%3E%0A%3Cx%20x%3D%22-420%208%20-220%208%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22dobra%20e%20o%20LED%20fica%20mais%20forte.%22%2F%3E%0A%3C%2Fcir%3E%0A", "p-resistor-divisor": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%22128%2064%20128%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22128%2064%20128%20128%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Cr%20x%3D%22128%20128%20128%20192%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Cg%20x%3D%22128%20192%20128%20208%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22128%20128%20192%20128%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22192%20128%20192%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cg%20x%3D%22192%20192%20192%20208%22%20f%3D%220%22%2F%3E%0A%3CR%20x%3D%22352%2064%20352%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22352%2064%20352%20128%22%20f%3D%220%22%20r%3D%2220000%22%2F%3E%0A%3Cr%20x%3D%22352%20128%20352%20192%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Cg%20x%3D%22352%20192%20352%20208%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22352%20128%20416%20128%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22416%20128%20416%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cg%20x%3D%22416%20192%20416%20208%22%20f%3D%220%22%2F%3E%0A%3CR%20x%3D%22576%2064%20576%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cpt%20x%3D%22576%2064%20576%20192%22%20f%3D%220%22%20ma%3D%2210000%22%20po%3D%220.5%22%20sl%3D%22Divisor%20que%20gira%20%28potenci%C3%B4metro%29%22%2F%3E%0A%3Cg%20x%3D%22576%20192%20576%20208%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22592%20128%20640%20128%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22640%20128%20640%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cg%20x%3D%22640%20192%20640%20208%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%2264%20260%20264%20260%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22meio%20a%20meio%22%2F%3E%0A%3Cx%20x%3D%22288%20260%20488%20260%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%222%20para%201%22%2F%3E%0A%3Cx%20x%3D%22512%20260%20712%20260%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22potenci%C3%B4metro%22%2F%3E%0A%3Cx%20x%3D%22-420%20-160%20-220%20-160%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22DIVISOR%20DE%20TENS%C3%83O%22%2F%3E%0A%3Cx%20x%3D%22-420%20-136%20-220%20-136%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Dois%20resistores%20em%20s%C3%A9rie%20dividem%20os%206%20V.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-112%20-220%20-112%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Quem%20tem%20mais%20%CE%A9%20fica%20com%20a%20maior%20parte%3A%22%2F%3E%0A%3Cx%20x%3D%22-420%20-88%20-220%20-88%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%2010k%20e%2010k%3A%203%20V%20no%20meio.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-64%20-220%20-64%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%2020k%20e%2010k%3A%202%20V%20no%20meio.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-40%20-220%20-40%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20O%20potenci%C3%B4metro%20%C3%A9%20um%20divisor%20que%20gira%3A%22%2F%3E%0A%3Cx%20x%3D%22-420%20-16%20-220%20-16%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20o%20cursor%20escolhe%20de%200%20a%206%20V.%22%2F%3E%0A%3Cx%20x%3D%22-420%208%20-220%208%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20TESTAR%3A%20mova%20o%20controle%20%C3%A0%20direita%22%2F%3E%0A%3Cx%20x%3D%22-420%2032%20-220%2032%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22e%20veja%20o%20volt%C3%ADmetro%20mudar.%22%2F%3E%0A%3C%2Fcir%3E%0A", "p-resistor-pratica": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%22128%2064%20128%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22128%2064%20128%20128%22%20f%3D%220%22%20r%3D%222000%22%2F%3E%0A%3Cr%20x%3D%22128%20128%20128%20192%22%20f%3D%220%22%20r%3D%22220%22%2F%3E%0A%3CLED%20x%3D%22128%20192%20128%20240%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22128%20240%20128%20256%22%20f%3D%220%22%2F%3E%0A%3CR%20x%3D%22384%2064%20384%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22384%2064%20384%20128%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Cr%20x%3D%22384%20128%20384%20192%22%20f%3D%220%22%20r%3D%22500%22%2F%3E%0A%3Cg%20x%3D%22384%20192%20384%20208%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22384%20128%20448%20128%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22448%20128%20512%20128%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Ct%20x%3D%22512%20128%20544%20128%22%20f%3D%220%22%20pn%3D%221%22%20be%3D%22100%22%20mo%3D%22default%22%20vBE%3D%220%22%20vBC%3D%220%22%2F%3E%0A%3Cg%20x%3D%22544%20144%20544%20160%22%20f%3D%220%22%2F%3E%0A%3CR%20x%3D%22544%20-16%20544%20-48%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22544%20-16%20544%2048%22%20f%3D%220%22%20r%3D%22470%22%2F%3E%0A%3CLED%20x%3D%22544%2048%20544%2096%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cw%20x%3D%22544%2096%20544%20112%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%2264%20300%20264%20300%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22dimmer%22%2F%3E%0A%3Cx%20x%3D%22352%20300%20552%20300%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22luz%20noturna%22%2F%3E%0A%3Cx%20x%3D%22-420%20-160%20-220%20-160%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22RESISTOR%20NA%20PR%C3%81TICA%22%2F%3E%0A%3Cx%20x%3D%22-420%20-136%20-220%20-136%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20DIMMER%3A%20um%20resistor%20que%20muda%20de%20valor%22%2F%3E%0A%3Cx%20x%3D%22-420%20-112%20-220%20-112%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20controla%20o%20brilho%20%28como%20o%20volume%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-88%20-220%20-88%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20LUZ%20NOTURNA%3A%20o%20sensor%20de%20luz%20%28LDR%29%20%C3%A9%20um%22%2F%3E%0A%3Cx%20x%3D%22-420%20-64%20-220%20-64%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20resistor%20que%20sobe%20no%20escuro.%20Num%20divisor%2C%22%2F%3E%0A%3Cx%20x%3D%22-420%20-40%20-220%20-40%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20o%20meio%20sobe%20e%20liga%20o%20transistor.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-16%20-220%20-16%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20No%20dado%3A%20R4%20a%20R7%20limitam%20os%20LEDs%3B%22%2F%3E%0A%3Cx%20x%3D%22-420%208%20-220%208%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20R3%20e%20C2%20fazem%20o%20freio%3B%22%2F%3E%0A%3Cx%20x%3D%22-420%2032%20-220%2032%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20R2%20e%20R8%20d%C3%A3o%20o%20ritmo%20do%20555.%22%2F%3E%0A%3Cx%20x%3D%22-420%2056%20-220%2056%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20TESTAR%3A%20mova%20os%202%20controles%20%C3%A0%20direita.%22%2F%3E%0A%3Cadj%20e%3D%221%22%20ei%3D%220%22%20en%3D%22Resistance%20%28ohms%29%22%20mn%3D%22100%22%20mx%3D%2210000%22%20st%3D%22Brilho%20%28resistor%20vari%C3%A1vel%29%22%2F%3E%0A%3Cadj%20e%3D%227%22%20ei%3D%220%22%20en%3D%22Resistance%20%28ohms%29%22%20mn%3D%22500%22%20mx%3D%22100000%22%20st%3D%22Escurid%C3%A3o%20%28sensor%20de%20luz%29%22%2F%3E%0A%3C%2Fcir%3E%0A"}/*SIM*/;
+document.querySelectorAll('[data-sim]').forEach(a=>{if(SIM[a.dataset.sim])a.href=SIM[a.dataset.sim];else a.remove()});
+
+{const C=[['preto','#1b1b1b'],['marrom','#7b4a2a'],['vermelho','#d7261e'],['laranja','#f07c12'],['amarelo','#f5d000'],['verde','#1f9d48'],['azul','#1f5fd1'],['violeta','#8a3fc7'],['cinza','#8c8c8c'],['branco','#f4f4f4']];
+ const GOLD=['dourado','#c9a227'],SILV=['prateado','#c0c0c0'];
+ const ROWS=[['1ª faixa: 1º número',C.map((c,i)=>[...c,i])],['2ª faixa: 2º número',C.map((c,i)=>[...c,i])],
+  ['3ª faixa: quantos zeros',[...C.slice(0,7).map((c,i)=>[...c,i]),[...GOLD,-1],[...SILV,-2]]],['4ª faixa: margem de erro',[[...GOLD,5],[...SILV,10],['marrom','#7b4a2a',1]]]];
+ const st=[4,7,1,0];  // 470 Ω
+ const fmt=v=>{const f=(x,u)=>(Math.round(x*100)/100).toString().replace('.',',')+' '+u;return v>=1e6?f(v/1e6,'MΩ'):v>=1e3?f(v/1e3,'kΩ'):f(v,'Ω')};
+ const zeros=n=>n>0?'0'.repeat(n):'';
+ function draw(){ROWS.forEach((r,i)=>{const o=r[1][st[i]];$('rb'+i).setAttribute('fill',o[1]);
+   document.querySelectorAll('#rpick .prow')[i].querySelectorAll('.sw').forEach((b,j)=>b.setAttribute('aria-pressed',j===st[i]))});
+  const a=ROWS[0][1][st[0]],b=ROWS[1][1][st[1]],m=ROWS[2][1][st[2]],t=ROWS[3][1][st[3]];
+  const v=(a[2]*10+b[2])*Math.pow(10,m[2]);
+  $('rval').textContent=fmt(v);
+  $('rexpl').textContent=`${a[0]} = ${a[2]}, ${b[0]} = ${b[2]}, ${m[0]} = `+(m[2]>=0?`${m[2]} zero${m[2]==1?'':'s'}`:`÷ ${m[2]==-1?10:100}`)+
+   ` → ${m[2]>=0?Number(`${a[2]}${b[2]}${zeros(m[2])}`).toLocaleString('pt-BR'):fmt(v).replace(' Ω','')} Ω · ${t[0]}: ±${t[2]}%`;}
+ $('rpick').innerHTML=ROWS.map((r,i)=>`<div class="prow"><b>${r[0]}</b>${r[1].map((o,j)=>`<button class="sw" style="background:${o[1]}" aria-label="${o[0]}" title="${o[0]}" data-r="${i}" data-j="${j}"></button>`).join('')}</div>`).join('');
+ $('rpick').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;st[+b.dataset.r]=+b.dataset.j;draw()});
+ const DADO=[['R4–R7 (LEDs)',4,7,1],['R5 (centro)',1,0,2],['R2',1,0,3],['R8',1,0,1],['R1 e R3',4,7,4]];
+ $('rdado').innerHTML=DADO.map((d,i)=>`<button data-k="${i}">${d[0]}</button>`).join('');
+ $('rdado').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=DADO[+b.dataset.k];st[0]=d[1];st[1]=d[2];st[2]=d[3];st[3]=0;draw()});
+ draw();}
+</script>
+<!--KIT:foot--><footer class="k-foot"><div class="k-in2"><h2>Continue explorando</h2><div class="k-tiles"><a class="k-tile" href="index.html" style="--kc:#ff6b5e"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="33" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="15" cy="33" r="4.2" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#fff"/></svg><span><b>Peças e blocos</b><small>As 9 peças e os 6 blocos do dado.</small></span></a><a class="k-tile" href="transistor.html" style="--kc:#8f7bff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 22a12 12 0 0 1 24 0v8H12z" fill="#2b2b36"/><path d="M17 30v14M24 30v14M31 30v14" stroke="#9a9aa8" stroke-width="3.5" stroke-linecap="round"/><text x="24" y="27" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">NPN</text></svg><span><b>O transistor</b><small>A torneira que virou cérebro.</small></span></a><a class="k-tile" href="portinhas.html" style="--kc:#2fd08a"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24h42" stroke="#1d1d27" stroke-width="3.5"/><path d="M15 12v24l18-12z" fill="#10a866" stroke="#1d1d27" stroke-width="3"/><path d="M33 12v24" stroke="#1d1d27" stroke-width="4"/></svg><span><b>As portinhas</b><small>Como o dado escolhe as bolinhas.</small></span></a></div><a class="k-back" href="index.html">← Voltar para o início</a></div></footer><!--/KIT:foot--><!--KIT:js--><script>/* KIT: no site (GitHub Pages ou servidor local) cada link do Falstad ganha "Simular aqui", que abre o
+   simulador dentro da página; o link original vira "Tela cheia". Na claude.ai não faz nada (iframe bloqueado). */
+{const site=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+ let open=null;
+ function close(){if(!open)return;open.panel.remove();open.btn.setAttribute('aria-expanded','false');open.btn.lastChild.textContent=open.label;open=null}
+ function toggle(a,btn,label){if(open&&open.btn===btn){close();return}close();
+  let box=a.parentElement;   // ancestral mais de fora que está numa grade: o painel entra depois dele, na linha toda
+  for(let e=a;e&&e.parentElement&&e.parentElement!==document.body;e=e.parentElement)if(getComputedStyle(e.parentElement).display==='grid')box=e;
+  const panel=document.createElement('div');panel.className='k-emb';
+  panel.innerHTML='<p>Clique no desenho antes de usar as teclas do teclado.</p>';
+  const f=document.createElement('iframe');f.src=a.href;f.title='Simulador: '+label;f.allow='autoplay';panel.appendChild(f);
+  box.after(panel);btn.setAttribute('aria-expanded','true');btn.lastChild.textContent='Fechar simulador';open={btn,panel,label};
+  panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
+ function deco(){document.querySelectorAll('a[href*="falstad.com/circuit/circuitjs.html?"]:not([data-k])').forEach(a=>{
+  a.dataset.k=1;const label=a.textContent.trim()||'Simular';
+  const b=document.createElement('button');b.type='button';b.className='sbtn';b.setAttribute('aria-expanded','false');
+  if(a.style.cssText)b.style.cssText=a.style.cssText;b.append(document.createTextNode(label));
+  b.addEventListener('click',()=>toggle(a,b,label));
+  a.before(b);a.textContent='';a.className='sbtn k-ghost k-icon';a.title='Abrir em tela cheia (nova aba)';a.setAttribute('aria-label',label+': abrir em tela cheia')})}
+ if(site){deco();const mo=new MutationObserver(deco);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}}
+</script><!--/KIT:js--></body>
+</html>

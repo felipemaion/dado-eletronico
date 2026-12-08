@@ -73,8 +73,61 @@ svg text{font-family:Nunito,sans-serif;font-weight:800}
 @media(max-width:760px){.div2{grid-template-columns:minmax(0,1fr)}.duo,.two,.blocks{grid-template-columns:minmax(0,1fr)}.legs{grid-template-columns:minmax(0,1fr)}.parts555{grid-template-columns:repeat(2,minmax(0,1fr))}.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.ctrl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.parts555{grid-template-columns:minmax(0,1fr)}}
 </style>
-</head>
-<body>
+<!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
+.k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
+.k-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px)}
+.k-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px/1 "Baloo 2",Nunito,sans-serif;flex:none}
+.k-logo svg{width:38px;height:38px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.k-logo:hover svg{transform:rotate(-24deg) scale(1.08)}
+.k-links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none;padding:2px}
+.k-links::-webkit-scrollbar{display:none}
+.k-links a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font:800 16px/1 "Baloo 2",Nunito,sans-serif;border:2px solid transparent}
+.k-links a i{width:12px;height:12px;border-radius:50%;background:var(--kc);flex:none}
+.k-links a:hover{border-color:var(--ink)}
+.k-links a[aria-current]{background:var(--ink);color:var(--bg)}
+.k-links a:focus-visible,.k-logo:focus-visible{outline:3px solid var(--b4,#1f6bff);outline-offset:2px}
+@media(max-width:640px){.k-logo span{display:none}.k-links a{padding:6px 11px;font-size:15px}}
+
+/* botões: "bala" colorida com círculo de play, sombra que afunda ao apertar */
+.sbtn{display:inline-flex;align-items:center;gap:10px;min-height:54px;margin:12px 10px 0 0;padding:7px 22px 7px 7px;border:0;border-radius:999px;background:var(--c,var(--b3,#ffbf00));color:#1d1d27;font:800 18px/1.1 "Baloo 2",Nunito,sans-serif;text-decoration:none;text-align:left;cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 8px 18px -8px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+.sbtn::before{content:"";width:40px;height:40px;flex:none;border-radius:50%;background:#1d1d27 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1.5l5.5 3.5-5.5 3.5z' fill='%23fff'/%3E%3C/svg%3E") 55% 50%/16px no-repeat}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 7px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 12px 22px -8px rgba(0,0,0,.5)}
+.sbtn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000)}
+.sbtn:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost{min-height:46px;padding:6px 18px;background:transparent;color:var(--ink);font-size:16px;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.sbtn.k-ghost::before{display:none}
+.sbtn.k-ghost::after{content:"↗";font-size:18px}
+.sbtn.k-go::after{content:"→"}
+.sbtn.k-icon{width:48px;min-height:48px;padding:0;justify-content:center}.sbtn.k-icon::after{font-size:20px}
+.k-page{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:14px;min-height:52px;padding:8px 18px;border-radius:16px;background:color-mix(in srgb,var(--c,#ffbf00) 20%,transparent);border:2.5px dashed var(--c,#ffbf00);color:var(--ink);font:800 17px/1.15 "Baloo 2",Nunito,sans-serif;text-decoration:none;transition:background .15s}
+.k-page::after{content:"→";font-size:22px;transition:transform .15s}
+.k-page:hover{background:color-mix(in srgb,var(--c,#ffbf00) 38%,transparent)}.k-page:hover::after{transform:translateX(4px)}
+.k-page:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost:hover{background:var(--ink);color:var(--bg)}
+.sbtn[aria-expanded="true"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5h5v5h-5z' fill='%23fff'/%3E%3C/svg%3E")}
+
+/* simulador embutido (só no site; na claude.ai iframe de outro site é bloqueado) */
+.k-emb{grid-column:1/-1;width:100%;margin:16px 0 6px;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 0 0 3px var(--ink),0 18px 40px -18px rgba(0,0,0,.6)}
+.k-emb iframe{display:block;width:100%;height:min(78vh,640px);border:0;background:#000}
+.k-emb p{margin:0;padding:10px 16px;font-size:15px;background:var(--b3,#ffbf00);color:#1d1d27;font-weight:700}
+
+/* rodapé: continue explorando */
+.k-foot{background:var(--soft);padding:clamp(32px,5vw,64px) max(5vw,16px);margin-top:clamp(40px,6vw,72px)}
+.k-in2{max-width:1080px;margin:0 auto}
+.k-foot h2{font:800 clamp(28px,3.6vw,38px)/1.05 "Baloo 2",Nunito,sans-serif;margin:0 0 18px;color:var(--ink)}
+.k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.k-tile{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:var(--kc);color:#1d1d27;text-decoration:none;box-shadow:0 6px 0 color-mix(in srgb,var(--kc) 50%,#000);transition:transform .15s}
+.k-tile:hover{transform:translateY(-4px) rotate(-1deg)}
+.k-tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.k-tile svg{width:60px;height:60px;flex:none;background:#fff;border-radius:16px;padding:6px;color:#1d1d27}
+.k-tile b{display:block;font:800 22px/1.1 "Baloo 2",Nunito,sans-serif}
+.k-tile small{font-size:14px;line-height:1.3;display:block;margin-top:2px}
+.k-back{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:54px;padding:8px 24px;border-radius:999px;background:var(--ink);color:var(--bg);font:800 19px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none}
+.k-back:hover{transform:translateX(-4px)}
+.k-back:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sbtn,.k-tile,.k-logo svg,.k-back{transition:none}.sbtn:hover,.k-tile:hover,.k-back:hover,.k-logo:hover svg{transform:none}}
+</style><!--/KIT:css--></head>
+<body><!--KIT:nav--><nav class="k-nav" aria-label="Páginas do dado"><div class="k-in"><a class="k-logo" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="33" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="15" cy="33" r="4.2" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#fff"/></svg><span>Dado eletrônico</span></a><div class="k-links"><a href="index.html" style="--kc:#ff6b5e"><i></i>Início</a><a href="resistor.html" style="--kc:#ffbf00"><i></i>Resistor</a><a href="transistor.html" style="--kc:#8f7bff" aria-current="page"><i></i>Transistor</a><a href="portinhas.html" style="--kc:#2fd08a"><i></i>Portinhas</a></div></div></nav><!--/KIT:nav-->
 <header class="band top"><div class="wrap">
 <h1>O transistor: a torneira que virou cérebro</h1>
 <p>Um transistor sozinho é simples: um fiozinho de corrente controla uma corrente grande. Juntando alguns, saem blocos que lembram, contam, piscam e comparam. Juntando blocos, sai um chip.</p>
@@ -268,31 +321,25 @@ $('l4017b').innerHTML=SB('4017-porta-e-mos','Simular: porta E com 6 MOSFETs','--
 $('stair').innerHTML=[['--o','1','uma chave',70],['--p','2','memória ou pisca-pisca',100],['--v','26','o 555 que montamos',140],['--g','centenas','um 4017',180],['--b','bilhões','um celular',230]].map(([c,n,t,h])=>`<div class="st" style="--c:var(${c});min-height:${h}px"><b>${n}</b><span>${t}</span></div>`).join('');
 }
 </script>
-
-<style>
-.emb-btn{display:inline-flex;align-items:center;margin:6px 0 0 8px;padding:10px 16px;min-height:44px;border-radius:14px;border:3px solid currentColor;background:transparent;color:inherit;font:800 18px "Baloo 2",Nunito,sans-serif;cursor:pointer}
-.emb-btn[aria-expanded="true"]{background:var(--ink,#1d1d27);color:var(--bg,#fff)}
-.emb{grid-column:1/-1;width:100%;margin:12px 0 4px;border:3px solid var(--ink,#1d1d27);border-radius:16px;overflow:hidden;background:#000}
-.emb iframe{display:block;width:100%;height:min(78vh,620px);border:0}
-.emb p{margin:0;padding:8px 12px;font-size:14px;background:var(--soft,#f4f2ee);color:var(--ink,#1d1d27)}
-</style>
-<script>
-{let open=null;
- function close(){if(open){open.panel.remove();open.btn.setAttribute('aria-expanded','false');open.btn.textContent='▶ Simular aqui';open=null}}
- function toggle(a,btn){if(open&&open.btn===btn){close();return}close();
-  let box=a.parentElement;  // o ancestral mais de fora que está numa grade: o painel entra logo depois dele, na linha toda
+<!--KIT:foot--><footer class="k-foot"><div class="k-in2"><h2>Continue explorando</h2><div class="k-tiles"><a class="k-tile" href="index.html" style="--kc:#ff6b5e"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="33" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="15" cy="33" r="4.2" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#fff"/></svg><span><b>Peças e blocos</b><small>As 9 peças e os 6 blocos do dado.</small></span></a><a class="k-tile" href="resistor.html" style="--kc:#ffbf00"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h9M37 24h9" stroke="#9a9aa8" stroke-width="4" stroke-linecap="round"/><rect x="10" y="16" width="28" height="16" rx="7" fill="#e9c98f" stroke="#1d1d27" stroke-width="3"/><path d="M17 16v16M23 16v16" stroke="#7b4a2a" stroke-width="3.5"/><path d="M29 16v16" stroke="#d7261e" stroke-width="3.5"/><path d="M34 16v16" stroke="#c9a227" stroke-width="3"/></svg><span><b>O resistor de perto</b><small>Cores, série, paralelo e divisor.</small></span></a><a class="k-tile" href="portinhas.html" style="--kc:#2fd08a"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24h42" stroke="#1d1d27" stroke-width="3.5"/><path d="M15 12v24l18-12z" fill="#10a866" stroke="#1d1d27" stroke-width="3"/><path d="M33 12v24" stroke="#1d1d27" stroke-width="4"/></svg><span><b>As portinhas</b><small>Como o dado escolhe as bolinhas.</small></span></a></div><a class="k-back" href="index.html">← Voltar para o início</a></div></footer><!--/KIT:foot--><!--KIT:js--><script>/* KIT: no site (GitHub Pages ou servidor local) cada link do Falstad ganha "Simular aqui", que abre o
+   simulador dentro da página; o link original vira "Tela cheia". Na claude.ai não faz nada (iframe bloqueado). */
+{const site=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+ let open=null;
+ function close(){if(!open)return;open.panel.remove();open.btn.setAttribute('aria-expanded','false');open.btn.lastChild.textContent=open.label;open=null}
+ function toggle(a,btn,label){if(open&&open.btn===btn){close();return}close();
+  let box=a.parentElement;   // ancestral mais de fora que está numa grade: o painel entra depois dele, na linha toda
   for(let e=a;e&&e.parentElement&&e.parentElement!==document.body;e=e.parentElement)if(getComputedStyle(e.parentElement).display==='grid')box=e;
-  const panel=document.createElement('div');panel.className='emb';
-  panel.innerHTML='<p>Clique no desenho antes de usar as teclas. Para tela cheia, use o botão ao lado.</p>';
-  const f=document.createElement('iframe');f.src=a.href;f.title='Simulador Falstad';f.allow='autoplay';panel.appendChild(f);
-  box.after(panel);
-  btn.setAttribute('aria-expanded','true');btn.textContent='■ Fechar simulador';open={btn,panel};
-  panel.scrollIntoView({behavior:'smooth',block:'nearest'})}
- function deco(){document.querySelectorAll('a[href*="falstad.com/circuit"]:not([data-emb])').forEach(a=>{
-  if(!/circuitjs\.html\?/.test(a.href))return;a.dataset.emb=1;
-  const b=document.createElement('button');b.type='button';b.className='emb-btn';b.textContent='▶ Simular aqui';b.setAttribute('aria-expanded','false');
-  b.addEventListener('click',()=>toggle(a,b));a.after(b)})}
- deco();const mo=new MutationObserver(deco);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});}
-</script>
-</body>
+  const panel=document.createElement('div');panel.className='k-emb';
+  panel.innerHTML='<p>Clique no desenho antes de usar as teclas do teclado.</p>';
+  const f=document.createElement('iframe');f.src=a.href;f.title='Simulador: '+label;f.allow='autoplay';panel.appendChild(f);
+  box.after(panel);btn.setAttribute('aria-expanded','true');btn.lastChild.textContent='Fechar simulador';open={btn,panel,label};
+  panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
+ function deco(){document.querySelectorAll('a[href*="falstad.com/circuit/circuitjs.html?"]:not([data-k])').forEach(a=>{
+  a.dataset.k=1;const label=a.textContent.trim()||'Simular';
+  const b=document.createElement('button');b.type='button';b.className='sbtn';b.setAttribute('aria-expanded','false');
+  if(a.style.cssText)b.style.cssText=a.style.cssText;b.append(document.createTextNode(label));
+  b.addEventListener('click',()=>toggle(a,b,label));
+  a.before(b);a.textContent='';a.className='sbtn k-ghost k-icon';a.title='Abrir em tela cheia (nova aba)';a.setAttribute('aria-label',label+': abrir em tela cheia')})}
+ if(site){deco();const mo=new MutationObserver(deco);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}}
+</script><!--/KIT:js--></body>
 </html>
