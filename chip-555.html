@@ -37,7 +37,7 @@ a{color:inherit}
 .cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .note{font-size:15px;opacity:.85}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
-.stage{background:var(--soft);border-radius:16px;padding:12px;display:grid;gap:8px;justify-items:center}
+.stage{background:var(--soft);border-radius:16px;padding:12px;display:grid;gap:8px;justify-items:center;align-content:center}
 .stage svg{width:100%;height:auto}
 .big{font:800 24px "Baloo 2",sans-serif;text-align:center;margin:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -63,7 +63,7 @@ a{color:inherit}
 .pbtn{font:800 14px Nunito,sans-serif;min-height:38px;padding:4px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 .pbtn[aria-pressed=true]{background:var(--y);color:#1d1d27}
 /* por dentro */
-.inside{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+.inside{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:stretch}
 #inner{width:100%;height:auto;display:block}
 #inner .box{fill:var(--card);stroke:currentColor;stroke-width:2.5;transition:fill .2s}
 #inner .res{fill:var(--card);stroke:currentColor;stroke-width:2.5}
