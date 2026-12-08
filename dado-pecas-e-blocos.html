@@ -253,11 +253,12 @@ lvl.addEventListener('input',tick);tick();
 {let open=null;
  function close(){if(open){open.panel.remove();open.btn.setAttribute('aria-expanded','false');open.btn.textContent='▶ Simular aqui';open=null}}
  function toggle(a,btn){if(open&&open.btn===btn){close();return}close();
-  const box=a.closest('.block,.card,.part')||a.parentElement;
+  let box=a.parentElement;  // o ancestral mais de fora que está numa grade: o painel entra logo depois dele, na linha toda
+  for(let e=a;e&&e.parentElement&&e.parentElement!==document.body;e=e.parentElement)if(getComputedStyle(e.parentElement).display==='grid')box=e;
   const panel=document.createElement('div');panel.className='emb';
   panel.innerHTML='<p>Clique no desenho antes de usar as teclas. Para tela cheia, use o botão ao lado.</p>';
   const f=document.createElement('iframe');f.src=a.href;f.title='Simulador Falstad';f.allow='autoplay';panel.appendChild(f);
-  if(box.classList.contains('block'))box.appendChild(panel);else box.after(panel);
+  box.after(panel);
   btn.setAttribute('aria-expanded','true');btn.textContent='■ Fechar simulador';open={btn,panel};
   panel.scrollIntoView({behavior:'smooth',block:'nearest'})}
  function deco(){document.querySelectorAll('a[href*="falstad.com/circuit"]:not([data-emb])').forEach(a=>{
