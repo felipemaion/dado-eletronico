@@ -1,0 +1,26 @@
+<cir f="1" ts="5e-05" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<R x="96 192 96 128" f="0" wf="1" fr="50" maxv="6" bias="0"/>
+<w x="96 192 160 192" f="0"/>
+<d x="160 192 224 192" f="2" mo="default"/>
+<w x="224 192 288 192" f="0"/>
+<r x="288 192 288 256" f="0" r="1000"/>
+<g x="288 256 288 272" f="0"/>
+<w x="288 192 384 192" f="0"/>
+<s x="384 192 384 256" f="0" p="1" lab="F" key="f"/>
+<c x="384 256 384 320" f="0" c="0.0001" iv="0" sr="0"/>
+<g x="384 320 384 336" f="0"/>
+<x x="-420 -200 -220 -200" f="4" si="18" te="MEIA ONDA"/>
+<x x="-420 -176 -220 -176" f="4" si="18" te="① A tomada é AC: a tensão sobe e"/>
+<x x="-420 -152 -220 -152" f="4" si="18" te="   desce, vira + e vira -."/>
+<x x="-420 -128 -220 -128" f="4" si="18" te="② O diodo só deixa passar a metade +."/>
+<x x="-420 -104 -220 -104" f="4" si="18" te="   A metade - é barrada."/>
+<x x="-420 -80 -220 -80" f="4" si="18" te="③ A saída fica aos pulinhos, só para"/>
+<x x="-420 -56 -220 -56" f="4" si="18" te="   um lado (e ~0,6 V mais baixa)."/>
+<x x="-420 -32 -220 -32" f="4" si="18" te="④ Tecla F liga o capacitor (balde):"/>
+<x x="-420 -8 -220 -8" f="4" si="18" te="   ele enche nos pulos e segura o"/>
+<x x="-420 16 -220 16" f="4" si="18" te="   nível no meio. A saída fica quase lisa."/>
+<x x="-420 400 -220 400" f="4" si="18" te="COMO OLHAR: compare os dois gráficos."/>
+<x x="-420 424 -220 424" f="4" si="18" te="Depois tecle F e veja a saída alisar."/>
+<o en="0" sp="8" f="x2" p="0" x="ENTRADA: sobe e desce (AC)"><p v="0" sc="1"/></o>
+<o en="4" sp="8" f="x2" p="1" x="SAÍDA: só as metades de cima"><p v="0" sc="1"/></o>
+</cir>

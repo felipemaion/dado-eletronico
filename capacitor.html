@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Capacitor de Perto</title>
+<meta name="claude:search" content="Página didática sobre o capacitor para crianças e leigos: o balde de eletricidade, placas e isolante, curva de carga e constante de tempo RC com controles, como ler µF, nF e o código 104, polaridade do eletrolítico, série e paralelo, e aplicações com simulação no Falstad: temporizador, filtro de fonte, passa-baixa, passa-alta, acoplamento e os capacitores do dado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  crianças e leigos, alegre, frases curtas, analogia do balde de água
+   COLOUR azul do capacitor (#4fa3ff) + as cores dos blocos do dado
+   TYPE   Baloo 2 + Nunito (mesma família das outras páginas) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161c);--ink:light-dark(#1d1d27,#f3f1ec);--soft:light-dark(#f2f6fc,#20232d);--line:light-dark(#c9cfd9,#4a4f5e);--card:light-dark(#ffffff,#1d1f27);--blue:#4fa3ff;--deep:#1a5bbf;--plate:light-dark(#8b95a5,#a9b3c2);--water:light-dark(#3d8ff0,#4fa3ff);--b1:#ff8a00;--b2:#7a5cff;--b3:#ffbf00;--b4:#1f6bff;--b5:#10a866;--b6:#ff4f9a;--warn:#e3312a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);color:#fff;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+h3{font-size:22px;margin:4px 0 6px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.top{background:var(--deep);padding-bottom:clamp(28px,4vw,56px)}
+.top p{color:#fff;font-size:19px;margin-top:10px;max-width:60ch}
+.hwrap{position:relative}.top .wrap>h1,.top .wrap>p{max-width:calc(100% - 240px)}
+.hcap{position:absolute;right:10px;top:50%;width:clamp(80px,10vw,124px);transform:translateY(-50%) rotate(8deg);animation:hc 5s ease-in-out infinite}
+@keyframes hc{50%{transform:translateY(-56%) rotate(3deg)}}
+.sec{margin-top:clamp(36px,5vw,56px)}
+.card{background:var(--soft);border-radius:18px;padding:16px}
+.card p{font-size:15px;margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.note{font-size:15px;opacity:.85}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.stage{background:var(--soft);border-radius:16px;padding:12px;display:grid;gap:8px;justify-items:center}
+.stage svg{width:100%;max-width:420px;height:auto}
+.big{font:800 26px "Baloo 2",sans-serif;text-align:center;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{font:800 16px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:3px solid var(--ink);background:var(--c,var(--blue));color:#1d1d27;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:4px solid var(--b4);outline-offset:3px}
+.sch{width:100%;max-width:300px;height:auto;display:block;margin:0 auto 8px}
+.sch .w{stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sch .pl{stroke:currentColor;stroke-width:4;fill:none}
+.sch .pt{fill:var(--card);stroke:currentColor;stroke-width:2.5}
+.sch .t{font:800 12px Nunito,sans-serif;fill:currentColor}
+.sch .wv{stroke:var(--deep);stroke-width:2.2;fill:none}
+.sch .wn{stroke:var(--b6);stroke-width:1.6;fill:none}
+.sch .gl{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 4;fill:none}
+.sch .dot{fill:currentColor}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sch .wv{stroke:var(--blue)}}
+:root[data-theme=dark] .sch .wv{stroke:var(--blue)}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center}
+.ctl{display:grid;gap:4px;margin-bottom:10px}
+.ctl label{font-weight:800}
+.ctl output{font:800 20px "Baloo 2",sans-serif}
+.ctl input{width:100%;accent-color:var(--deep);height:30px}
+.tau{font:800 22px "Baloo 2",sans-serif;background:var(--soft);border-radius:12px;padding:8px 12px;margin:6px 0}
+.plot{background:var(--soft);border-radius:16px;padding:10px}
+.plot svg{width:100%;height:auto;display:block}
+.plot .ax{stroke:currentColor;stroke-width:2;fill:none}.plot .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.plot .cv{stroke:var(--deep);stroke-width:4;fill:none;stroke-linecap:round}
+.plot .t{font:700 12px Nunito,sans-serif;fill:currentColor}
+.plot .mk{stroke:var(--b6);stroke-width:2;stroke-dasharray:5 4;fill:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .plot .cv{stroke:var(--blue)}}
+:root[data-theme=dark] .plot .cv{stroke:var(--blue)}
+.code{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.cbox{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:8px;justify-items:center;text-align:center}
+.cbox svg{width:140px;height:auto}
+.cbox input{font:800 30px "Baloo 2",sans-serif;width:5ch;text-align:center;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);padding:2px}
+.chip{font:800 14px Nunito,sans-serif;margin:3px 4px 3px 0;padding:6px 12px;min-height:36px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800;font-size:15px;margin:8px 0}
+.ladder span{background:color-mix(in srgb,var(--blue) 22%,transparent);border:2px solid var(--blue);border-radius:999px;padding:3px 10px}
+.warn{border-left:6px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--soft))}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--blue)) 25%,transparent);border:2px solid var(--c,var(--blue));margin-bottom:6px}
+.app{border-top:6px solid var(--c,var(--blue))}
+ol.steps{margin:0 0 10px;padding-left:22px;font-size:15px}
+#bucket .bt{font:800 15px "Baloo 2",sans-serif;fill:currentColor}#bucket .bs{font:700 12px Nunito,sans-serif;fill:currentColor}
+@media(max-width:860px){.cards.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hcap{display:none}.top .wrap>h1,.top .wrap>p{max-width:none}.intro,.rc,.code{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.cards,.cards.c3{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.hcap{animation:none}}
+</style>
+<!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
+.k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
+.k-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px)}
+.k-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px/1 "Baloo 2",Nunito,sans-serif;flex:none}
+.k-logo svg{width:38px;height:38px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.k-logo:hover svg{transform:rotate(-24deg) scale(1.08)}
+.k-links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none;padding:2px}
+.k-links::-webkit-scrollbar{display:none}
+.k-links a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font:800 16px/1 "Baloo 2",Nunito,sans-serif;border:2px solid transparent}
+.k-links a i{width:12px;height:12px;border-radius:50%;background:var(--kc);flex:none}
+.k-links a:hover{border-color:var(--ink)}
+.k-links a[aria-current]{background:var(--ink);color:var(--bg)}
+.k-links a:focus-visible,.k-logo:focus-visible{outline:3px solid var(--b4,#1f6bff);outline-offset:2px}
+@media(max-width:640px){.k-logo span{display:none}.k-links a{padding:6px 11px;font-size:15px}}
+
+/* botões: "bala" colorida com círculo de play, sombra que afunda ao apertar */
+.sbtn{display:inline-flex;align-items:center;gap:10px;min-height:54px;margin:12px 10px 0 0;padding:7px 22px 7px 7px;border:0;border-radius:999px;background:var(--c,var(--b3,#ffbf00));color:#1d1d27;font:800 18px/1.1 "Baloo 2",Nunito,sans-serif;text-decoration:none;text-align:left;cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 8px 18px -8px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+.sbtn::before{content:"";width:40px;height:40px;flex:none;border-radius:50%;background:#1d1d27 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1.5l5.5 3.5-5.5 3.5z' fill='%23fff'/%3E%3C/svg%3E") 55% 50%/16px no-repeat}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 7px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 12px 22px -8px rgba(0,0,0,.5)}
+.sbtn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000)}
+.sbtn:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost{min-height:46px;padding:6px 18px;background:transparent;color:var(--ink);font-size:16px;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.sbtn.k-ghost::before{display:none}
+.sbtn.k-ghost::after{content:"↗";font-size:18px}
+.sbtn.k-go::after{content:"→"}
+.sbtn.k-icon{width:48px;min-height:48px;padding:0;justify-content:center}.sbtn.k-icon::after{font-size:20px}
+.k-page{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:14px;min-height:52px;padding:8px 18px;border-radius:16px;background:color-mix(in srgb,var(--c,#ffbf00) 20%,transparent);border:2.5px dashed var(--c,#ffbf00);color:var(--ink);font:800 17px/1.15 "Baloo 2",Nunito,sans-serif;text-decoration:none;transition:background .15s}
+.k-page::after{content:"→";font-size:22px;transition:transform .15s}
+.k-page:hover{background:color-mix(in srgb,var(--c,#ffbf00) 38%,transparent)}.k-page:hover::after{transform:translateX(4px)}
+.k-page:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost:hover{background:var(--ink);color:var(--bg)}
+.sbtn[aria-expanded="true"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5h5v5h-5z' fill='%23fff'/%3E%3C/svg%3E")}
+
+/* simulador embutido (só no site; na claude.ai iframe de outro site é bloqueado) */
+.k-emb{grid-column:1/-1;width:100%;margin:16px 0 6px;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 0 0 3px var(--ink),0 18px 40px -18px rgba(0,0,0,.6)}
+.k-emb iframe{display:block;width:100%;height:min(78vh,640px);border:0;background:#000}
+.k-emb p{margin:0;padding:10px 16px;font-size:15px;background:var(--b3,#ffbf00);color:#1d1d27;font-weight:700}
+
+/* rodapé: continue explorando */
+.k-foot{background:var(--soft);padding:clamp(32px,5vw,64px) max(5vw,16px);margin-top:clamp(40px,6vw,72px)}
+.k-in2{max-width:1080px;margin:0 auto}
+.k-foot h2{font:800 clamp(28px,3.6vw,38px)/1.05 "Baloo 2",Nunito,sans-serif;margin:0 0 18px;color:var(--ink)}
+.k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.k-tile{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:var(--kc);color:#1d1d27;text-decoration:none;box-shadow:0 6px 0 color-mix(in srgb,var(--kc) 50%,#000);transition:transform .15s}
+.k-tile:hover{transform:translateY(-4px) rotate(-1deg)}
+.k-tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.k-tile svg{width:60px;height:60px;flex:none;background:#fff;border-radius:16px;padding:6px;color:#1d1d27}
+.k-tile b{display:block;font:800 22px/1.1 "Baloo 2",Nunito,sans-serif}
+.k-tile small{font-size:14px;line-height:1.3;display:block;margin-top:2px}
+.k-back{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:54px;padding:8px 24px;border-radius:999px;background:var(--ink);color:var(--bg);font:800 19px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none}
+.k-back:hover{transform:translateX(-4px)}
+.k-back:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sbtn,.k-tile,.k-logo svg,.k-back{transition:none}.sbtn:hover,.k-tile:hover,.k-back:hover,.k-logo:hover svg{transform:none}}
+</style><!--/KIT:css--></head>
+<body><!--KIT:nav--><nav class="k-nav" aria-label="Páginas do dado"><div class="k-in"><a class="k-logo" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="33" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="15" cy="33" r="4.2" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#fff"/></svg><span>Dado eletrônico</span></a><div class="k-links"><a href="index.html" style="--kc:#ff6b5e"><i></i>Início</a><a href="resistor.html" style="--kc:#ffbf00"><i></i>Resistor</a><a href="capacitor.html" style="--kc:#4fa3ff" aria-current="page"><i></i>Capacitor</a><a href="diodo.html" style="--kc:#ff8fc8"><i></i>Diodo</a><a href="transistor.html" style="--kc:#8f7bff"><i></i>Transistor</a><a href="portinhas.html" style="--kc:#2fd08a"><i></i>Portinhas</a></div></div></nav><!--/KIT:nav-->
+<header class="band top"><div class="wrap hwrap">
+<svg class="hcap" viewBox="0 0 120 190" aria-hidden="true"><path d="M44 130v52M76 130v40" stroke="#e8e4dc" stroke-width="7" stroke-linecap="round"/><rect x="20" y="8" width="80" height="126" rx="18" fill="#4fa3ff" stroke="#0e2d5c" stroke-width="5"/><path d="M84 12v118" stroke="#d6e8ff" stroke-width="14"/><path d="M79 34h10M79 60h10M79 86h10M79 112h10" stroke="#0e2d5c" stroke-width="4"/><text x="48" y="66" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#0e2d5c">10µF</text><text x="48" y="88" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#0e2d5c">16V</text></svg>
+<h1>O capacitor de perto</h1>
+<p>No dado tem dois: C1 dá o ritmo do relógio e C2 faz o dado frear devagar. Aqui você vê como ele guarda eletricidade, aprende a ler o valor e descobre para que mais ele serve.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section class="intro">
+<div>
+<h2>Um balde de eletricidade</h2>
+<p>Por dentro, o capacitor tem <b>duas placas de metal</b> bem pertinho, com um <b>isolante</b> no meio. A corrente não atravessa o isolante: ela vai se <b>acumulando</b> nas placas, como água num balde.</p>
+<p>Ligado na pilha, o balde <b>enche</b>. Depois ele <b>devolve</b> o que guardou: por um tempinho, acende um LED mesmo sem pilha.</p>
+<p class="note">Quanto maior o balde, mais ele guarda. O tamanho se mede em <b>farads</b>; os nossos são pequenos, em <b>microfarads (µF)</b>.</p>
+<a class="sbtn" data-sim="temporizador" target="_blank" rel="noopener" style="--c:#4fa3ff">Simular o balde com LED</a>
+</div>
+<div class="stage">
+<svg id="bucket" viewBox="0 0 400 220" role="img" aria-label="Capacitor e balde enchendo e esvaziando">
+<defs><clipPath id="bk"><path d="M250 60h110l-12 120h-86z"/></clipPath></defs>
+<text x="80" y="22" text-anchor="middle" class="bt">por dentro</text>
+<rect x="56" y="38" width="48" height="140" fill="#ffd54a" opacity=".35"/>
+<text x="80" y="200" text-anchor="middle" class="bs">isolante</text>
+<rect x="44" y="38" width="12" height="140" rx="3" fill="var(--plate)" stroke="currentColor" stroke-width="2"/>
+<rect x="104" y="38" width="12" height="140" rx="3" fill="var(--plate)" stroke="currentColor" stroke-width="2"/>
+<g id="qp" fill="#e3312a" font-weight="800" font-size="16" font-family="Nunito,sans-serif" text-anchor="middle"></g>
+<g id="qn" fill="#1f6bff" font-weight="800" font-size="22" font-family="Nunito,sans-serif" text-anchor="middle"></g>
+<text x="305" y="22" text-anchor="middle" class="bt">é como um balde</text>
+<g clip-path="url(#bk)"><rect id="wat" x="240" y="180" width="130" height="0" fill="var(--water)"/></g>
+<path d="M250 60h110l-12 120h-86z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+<path d="M250 60q55-40 110 0" fill="none" stroke="currentColor" stroke-width="3"/>
+<g transform="translate(186 150)"><circle id="glow" r="22" fill="#ff3b30" opacity="0"/><path d="M-9 -8h18l-9 14z" fill="#ff3b30" stroke="currentColor" stroke-width="2"/><path d="M-9 8h18" stroke="currentColor" stroke-width="3"/></g>
+<text x="186" y="196" text-anchor="middle" class="bs">LED</text>
+</svg>
+<p class="big" id="lvl" aria-live="polite">0,0 V de 5 V</p>
+<div class="row"><button class="btn" id="fill" style="--c:#4fa3ff">Encher (pilha)</button><button class="btn" id="drain" style="--c:#ff8a8a">Esvaziar (pelo LED)</button></div>
+</div>
+</section>
+
+<h2 class="sec">1. Enche depressa no começo, devagar no fim</h2>
+<p>O balde enche por um <b>cano</b>: o resistor (R). No começo entra muita água; quando o balde está quase cheio, entra pouca. Por isso a subida é uma <b>curva</b>, não uma reta.</p>
+<div class="rc">
+<div>
+<div class="ctl"><label for="sr">R: grossura do cano</label><input id="sr" type="range" min="0" max="6" step="1" value="3"><output id="or" for="sr"></output></div>
+<div class="ctl"><label for="sc">C: tamanho do balde</label><input id="sc" type="range" min="0" max="5" step="1" value="3"><output id="oc" for="sc"></output></div>
+<p class="tau" id="tau" aria-live="polite"></p>
+<p class="note"><b>τ (tau)</b> é a <b>constante de tempo</b>: R × C. Em 1 τ o balde chega a <b>63%</b>; em 5 τ está praticamente cheio. Cano mais fino ou balde maior: mais tempo.</p>
+<div class="row" style="justify-content:flex-start"><button class="btn" id="go" style="--c:#4fa3ff">Encher agora</button></div>
+<a class="sbtn" data-sim="carga" target="_blank" rel="noopener" style="--c:#4fa3ff">Simular carga e descarga</a>
+</div>
+<div class="plot"><svg id="plot" viewBox="0 0 340 200" role="img" aria-label="Curva de carga do capacitor"></svg></div>
+</div>
+
+<h2 class="sec">2. Como ler o valor</h2>
+<div class="code">
+<div class="card">
+<h3>Unidades: do maior para o menor</h3>
+<div class="ladder"><span>1 µF</span>=<span>1.000 nF</span>=<span>1.000.000 pF</span></div>
+<p>µ = micro, n = nano, p = pico: cada degrau é mil vezes menor. Os <b>grandes</b> (eletrolíticos, latinha azul ou preta) trazem o valor escrito: <b>10 µF</b>, <b>47 µF</b>. Os <b>pequenos</b> (cerâmicos, pastilha amarela ou laranja) usam um código de 3 números:</p>
+<ol class="steps"><li>Os 2 primeiros números são o começo do valor.</li><li>O 3º número diz <b>quantos zeros</b> vêm depois.</li><li>O resultado está em <b>pF</b>.</li></ol>
+<p class="note">Igual ao código de cores do resistor, só que com números.</p>
+</div>
+<div class="cbox">
+<svg viewBox="0 0 140 120" aria-hidden="true"><path d="M58 80v36M82 80v36" stroke="#9a9aa8" stroke-width="5" stroke-linecap="round"/><ellipse cx="70" cy="48" rx="52" ry="40" fill="#f0a23a" stroke="#5a3410" stroke-width="4"/><text id="ctext" x="70" y="58" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#3a2008">104</text></svg>
+<label for="cin" style="font-weight:800">Digite o código:</label>
+<input id="cin" inputmode="numeric" maxlength="3" value="104" aria-describedby="cout">
+<p class="big" id="cout" aria-live="polite"></p>
+<p class="note" id="cexp"></p>
+<div><button class="chip" data-c="104">104</button><button class="chip" data-c="103">103</button><button class="chip" data-c="473">473</button><button class="chip" data-c="222">222</button><button class="chip" data-c="471">471</button><button class="chip" data-c="105">105</button></div>
+</div>
+</div>
+<div class="cards" style="margin-top:14px">
+<div class="card warn">
+<svg class="sch" viewBox="0 0 240 116" aria-hidden="true"><path d="M104 86v18M136 86v10" stroke="#9a9aa8" stroke-width="5" stroke-linecap="round"/><rect x="88" y="6" width="64" height="80" rx="12" fill="#2f6fde" stroke="currentColor" stroke-width="3"/><path d="M140 9v74" stroke="#d6e8ff" stroke-width="12"/><path d="M135 24h10M135 44h10M135 64h10" stroke="#0e2d5c" stroke-width="3"/><text x="96" y="104" text-anchor="end" class="t">perna longa: +</text><text x="158" y="50" class="t">faixa: −</text></svg>
+<h3>Eletrolítico tem lado certo</h3>
+<p>O lado da <b>faixa com sinais de menos (−)</b> vai no negativo (GND). A <b>perna comprida</b> é o +. Ligado ao contrário, ele <b>esquenta, estufa e pode estourar</b>. Ele também traz a tensão máxima (16 V, 25 V…): nunca passe dela.</p>
+</div>
+<div class="card">
+<svg class="sch" viewBox="0 0 240 116" aria-hidden="true"><path class="w" d="M20 50h86M134 50h86"/><path class="pl" d="M106 28v44M134 28v44"/><text x="100" y="24" text-anchor="end" class="t">placa</text><text x="140" y="24" class="t">placa</text><text x="120" y="92" text-anchor="middle" class="t">o vão do meio é o isolante</text></svg>
+<h3>O símbolo: duas placas</h3>
+<p>No desenho do circuito, o capacitor são <b>duas linhas paralelas</b>: as placas, com o vão do isolante entre elas. O eletrolítico ganha um <b>+</b> de um lado. O cerâmico pode ser ligado de qualquer jeito.</p>
+</div>
+</div>
+
+<h2 class="sec">3. Juntando capacitores</h2>
+<p>Aqui é <b>ao contrário do resistor</b>. Na simulação, três baldes enchem pelo mesmo cano de 10 kΩ, e todos os capacitores são de 100 µF.</p>
+<div class="cards">
+<div class="card">
+<svg class="sch" viewBox="0 0 240 120" aria-hidden="true"><path class="w" d="M30 20h150M70 20v30M170 20v30M70 58v32M170 58v32M30 90h150"/><path class="pl" d="M56 50h28M56 58h28M156 50h28M156 58h28"/><text x="18" y="24" class="t">+</text><text x="70" y="112" text-anchor="middle" class="t">100 µF</text><text x="170" y="112" text-anchor="middle" class="t">100 µF</text><text x="120" y="58" text-anchor="middle" class="t">= 200 µF</text><circle class="dot" cx="70" cy="20" r="3.5"/><circle class="dot" cx="70" cy="90" r="3.5"/></svg>
+<h3>Lado a lado (paralelo): somam</h3>
+<p>Dois baldes lado a lado são um balde mais largo: <b>100 + 100 = 200 µF</b>. Guarda mais e demora o dobro para encher (τ = 2 s).</p>
+</div>
+<div class="card">
+<svg class="sch" viewBox="0 0 240 120" aria-hidden="true"><path class="w" d="M120 6v22M120 36v20M120 64v22M120 94v20"/><path class="pl" d="M106 28h28M106 36h28M106 86h28M106 94h28"/><text x="142" y="36" class="t">100 µF</text><text x="142" y="94" class="t">100 µF</text><text x="30" y="64" class="t">= 50 µF</text></svg>
+<h3>Um atrás do outro (série): vale menos</h3>
+<p>Em série, é como afastar as placas: cabe menos. <b>Dois de 100 µF valem 50 µF</b>. O conjunto enche na metade do tempo (τ = 0,5 s).</p>
+</div>
+</div>
+<a class="sbtn" data-sim="serie-paralelo" target="_blank" rel="noopener" style="--c:#4fa3ff">Simular série e paralelo</a>
+
+<h2 class="sec">4. Para que serve</h2>
+<p>O capacitor <b>segura a tensão</b> e <b>barra o que muda devagar</b>, mas deixa passar o que vai e volta depressa. Com isso ele faz muita coisa:</p>
+<div class="cards c3">
+<div class="card app" style="--c:#ff8a00">
+<svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><text x="4" y="40" class="t">+6V</text><path class="w" d="M34 36h14M76 36h74M120 36v22M120 66v20M174 36h22v12M196 62v24"/><circle class="dot" cx="48" cy="36" r="3"/><path class="w" d="M48 36l24-10"/><circle class="dot" cx="76" cy="36" r="3"/><circle class="dot" cx="120" cy="36" r="3.5"/><path class="pl" d="M106 58h28M106 66h28"/><rect class="pt" x="150" y="31" width="24" height="10" rx="2"/><path d="M187 48h18l-9 12z" fill="#ff2a1f" stroke="currentColor" stroke-width="2"/><path class="w" d="M187 62h18"/><path class="w" d="M110 86h20M114 91h12M118 96h4M186 86h20M190 91h12M194 96h4"/><text x="48" y="18" class="t">chave</text><text x="140" y="70" class="t">C</text><text x="156" y="26" class="t">R</text></svg>
+<span class="tag" style="--c:#ff8a00">temporizador</span>
+<h3>LED que apaga devagar</h3>
+<p>Chave fechada: o balde enche. Chave aberta: ele esvazia pelo LED, que fica aceso um tempo e vai apagando. Balde maior, mais tempo.</p>
+<a class="sbtn" data-sim="temporizador" target="_blank" rel="noopener" style="--c:#ff8a00">Simular</a>
+</div>
+<div class="card app" style="--c:#10a866">
+<svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><circle class="pt" cx="24" cy="62" r="12"/><path class="w" d="M17 62q3.5-7 7 0t7 0"/><path class="w" d="M24 50V26h26M66 26h134M120 26v32M120 66v20M200 26v20M200 70v16M24 74v12"/><path d="M50 18v16l16-8z" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path class="w" d="M66 18v16"/><circle class="dot" cx="120" cy="26" r="3.5"/><path class="pl" d="M106 58h28M106 66h28"/><rect class="pt" x="195" y="46" width="10" height="24" rx="2"/><path class="w" d="M14 86h20M18 91h12M22 96h4M110 86h20M114 91h12M118 96h4M190 86h20M194 91h12M198 96h4"/><text x="140" y="66" class="t">470µF</text><text x="152" y="108" class="t">aparelho</text><text x="44" y="14" class="t">diodo</text></svg>
+<span class="tag" style="--c:#10a866">fonte</span>
+<h3>Alisa a corrente da tomada</h3>
+<p>A tomada dá corrente que vai e volta. O diodo deixa passar só metade, aos pulos. O capacitor enche nos picos e completa os buracos: a saída fica quase lisa.</p>
+<a class="sbtn" data-sim="fonte" target="_blank" rel="noopener" style="--c:#10a866">Simular a fonte</a>
+</div>
+<div class="card app" style="--c:#7a5cff">
+<svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><path class="wn" d="M8 20l3-6 3 10 3-12 3 9 3-7 3 10 3-8 3 9 3-11 3 8 3-6 3 9 3-7 3 4"/><path class="wv" d="M160 18q12-14 24 0t24 0t24 0"/><path class="w" d="M20 50h40M84 50h106M120 50v18M120 76v14"/><rect class="pt" x="60" y="45" width="24" height="10" rx="2"/><circle class="dot" cx="120" cy="50" r="3.5"/><path class="pl" d="M106 68h28M106 76h28"/><path class="w" d="M110 90h20M114 95h12M118 100h4"/><text x="8" y="44" class="t">entra</text><text x="194" y="44" class="t">sai</text><text x="66" y="72" class="t">R</text><text x="140" y="76" class="t">C</text></svg>
+<span class="tag" style="--c:#7a5cff">passa-baixa</span>
+<h3>Tira o chiado</h3>
+<p>O balde não consegue encher e esvaziar no ritmo de um chiado rápido: o chiado some e a onda lenta passa. É o botão de <b>graves</b> do som.</p>
+<a class="sbtn" data-sim="passa-baixa" target="_blank" rel="noopener" style="--c:#7a5cff">Simular passa-baixa</a>
+</div>
+<div class="card app" style="--c:#ff4f9a">
+<svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><path class="wv" d="M8 22q12-16 24 0t24 0"/><path class="wn" d="M8 22l3-4 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-4"/><path class="wn" d="M162 20l3-4 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 4"/><path class="w" d="M20 50h52M80 50h110M120 50v12M120 86v4"/><path class="pl" d="M72 36v28M80 36v28"/><circle class="dot" cx="120" cy="50" r="3.5"/><rect class="pt" x="115" y="62" width="10" height="24" rx="2"/><path class="w" d="M110 90h20M114 95h12M118 100h4"/><text x="8" y="44" class="t">entra</text><text x="194" y="44" class="t">sai</text><text x="70" y="80" class="t">C</text><text x="132" y="78" class="t">R</text></svg>
+<span class="tag" style="--c:#ff4f9a">passa-alta</span>
+<h3>Tira o zumbido</h3>
+<p>Agora o C fica no caminho. A onda lenta enche o balde e é barrada; o apito rápido vai e volta antes e passa. É o filtro do <b>agudo</b> (tweeter).</p>
+<a class="sbtn" data-sim="passa-alta" target="_blank" rel="noopener" style="--c:#ff4f9a">Simular passa-alta</a>
+</div>
+<div class="card app" style="--c:#ffbf00">
+<svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><path class="gl" d="M6 32h50M160 26h66"/><path class="wv" d="M8 14q8-10 16 0t16 0t16 0"/><path class="wv" d="M162 26q8-10 16 0t16 0t16 0t16 0"/><text x="58" y="18" class="t">3 V</text><text x="228" y="30" class="t">0</text><path class="w" d="M20 56h52M80 56h110M120 56v10M120 90v4"/><path class="pl" d="M72 42v28M80 42v28"/><circle class="dot" cx="120" cy="56" r="3.5"/><rect class="pt" x="115" y="66" width="10" height="24" rx="2"/><path class="w" d="M110 94h20M114 99h12M118 104h4"/><text x="8" y="50" class="t">bloco 1</text><text x="178" y="50" class="t">bloco 2</text><text x="70" y="86" class="t">C</text></svg>
+<span class="tag" style="--c:#ffbf00">acoplamento</span>
+<h3>Passa o balanço, segura o nível</h3>
+<p>Uma onda que balança em volta de 3 V sai balançando em volta do 0. Assim um bloco passa o som para o próximo sem atrapalhar o nível dele.</p>
+<a class="sbtn" data-sim="acoplamento" target="_blank" rel="noopener" style="--c:#ffbf00">Simular acoplamento</a>
+</div>
+<div class="card app" style="--c:#1f6bff">
+<svg class="sch" viewBox="0 0 240 110" aria-hidden="true"><text x="4" y="24" class="t">+</text><path class="w" d="M16 20h164M60 20v20M60 48v14M180 20v42M60 62v24M180 90v-0"/><circle class="dot" cx="60" cy="20" r="3.5"/><path class="pl" d="M46 40h28M46 48h28"/><rect class="pt" x="156" y="62" width="48" height="28" rx="4"/><text x="180" y="81" text-anchor="middle" class="t">chip</text><path class="w" d="M50 86h20M54 91h12M58 96h4"/><text x="80" y="48" class="t">0,1 µF (104)</text></svg>
+<span class="tag" style="--c:#1f6bff">reserva</span>
+<h3>A reserva do chip</h3>
+<p>Pertinho de cada chip vai um capacitor de 0,1 µF (código 104). Quando o chip pede corrente de repente, ele entrega na hora, sem esperar a pilha.</p>
+</div>
+</div>
+
+<h2 class="sec">5. Os capacitores do dado</h2>
+<div class="cards">
+<div class="card app" style="--c:#ffbf00">
+<span class="tag" style="--c:#ffbf00">C1 · 10 µF</span>
+<h3>O ritmo do relógio</h3>
+<p>C1 enche pelos resistores R2 e R8. Quando passa de 2/3, o chip 555 abre o ralo (<b>dis</b>) e ele esvazia rapidinho. Cada enche-esvazia é <b>um pulso</b>, e o dado avança um número.</p>
+<p>No Falstad, C1 sobe e desce entre 1,9 e 3,7 V, cerca de 7 pulsos por segundo. Com 1 µF o relógio travava; com 10 µF funcionou.</p>
+<a class="sbtn" data-sim="dado-relogio" target="_blank" rel="noopener" style="--c:#ffbf00">Simular o relógio</a>
+</div>
+<div class="card app" style="--c:#b04dff">
+<span class="tag" style="--c:#b04dff">C2 · 47 µF</span>
+<h3>O freio</h3>
+<p>Apertando o botão, C2 enche. Soltando, ele vaza devagar pelo furinho R3 (470 kΩ). O transistor Q1 olha o nível do balde e alimenta o relógio: o dado gira rápido e vai <b>freando</b> até parar.</p>
+<p>τ = 470 kΩ × 47 µF ≈ 22 s. No Falstad, a constante de tempo deu perto de 20 s.</p>
+<a class="sbtn" data-sim="dado-freio" target="_blank" rel="noopener" style="--c:#b04dff">Simular o freio</a>
+</div>
+</div>
+<p class="note" style="margin-top:14px">Nas simulações, a tecla B (ou J, no freio) mexe na chave, e os gráficos embaixo mostram o nível do balde. Se ficar devagar, aumente a "Velocidade de Simulação" no painel da direita.</p>
+
+</div></main>
+
+<script>
+const $=id=>document.getElementById(id);
+const SIM=/*SIM*/{"carga": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%225%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%2096%2096%2064%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%225%22%2F%3E%0A%3Cw%20x%3D%2296%2096%2096%20144%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20144%20160%20144%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20176%20128%20176%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22128%20176%20128%20192%22%20f%3D%220%22%2F%3E%0A%3CS%20x%3D%22224%20160%20160%20160%22%20f%3D%220%22%20p%3D%220%22%20lab%3D%22S%22%20key%3D%22b%22%20li%3D%220%22%20th%3D%222%22%2F%3E%0A%3Cr%20x%3D%22224%20160%20288%20160%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Cw%20x%3D%22288%20160%20352%20160%22%20f%3D%220%22%2F%3E%0A%3Cc%20x%3D%22352%20160%20352%20224%22%20f%3D%220%22%20c%3D%220.0001%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22352%20224%20352%20240%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22-440%20-150%20-240%20-150%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22CARGA%20E%20DESCARGA%22%2F%3E%0A%3Cx%20x%3D%22-440%20-126%20-240%20-126%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Tecle%20B%3A%20a%20chave%20S%20liga%20o%20balde%20C%22%2F%3E%0A%3Cx%20x%3D%22-440%20-102%20-240%20-102%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20ao%20%2B5%20V%20pelo%20cano%20fino%20R.%20Ele%20enche.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-78%20-240%20-78%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Tecle%20B%20de%20novo%3A%20S%20liga%20ao%20terra%20e%22%2F%3E%0A%3Cx%20x%3D%22-440%20-54%20-240%20-54%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20o%20balde%20esvazia%20pelo%20mesmo%20cano.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-30%20-240%20-30%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20%CF%84%20%3D%20R%20%C3%97%20C%20%3D%2010k%20%C3%97%20100%20%C2%B5F%20%3D%201%20s.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-6%20-240%20-6%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20Em%201%20%CF%84%3A%2063%25%20%283%2C2%20V%29.%20Em%205%20%CF%84%3A%20cheio.%22%2F%3E%0A%3Cx%20x%3D%22-440%2018%20-240%2018%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20veja%20a%20curva%20no%20gr%C3%A1fico.%22%2F%3E%0A%3Cx%20x%3D%22-440%2042%20-240%2042%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22Mova%20o%20controle%20R%20para%20a%20direita%3A%22%2F%3E%0A%3Cx%20x%3D%22-440%2066%20-240%2066%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22cano%20mais%20fino%2C%20curva%20mais%20lenta.%22%2F%3E%0A%3Co%20en%3D%228%22%20sp%3D%2264%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22N%C3%ADvel%20do%20balde%20C%20%28volts%29%22%3E%3Cp%20v%3D%220%22%20sc%3D%225%22%2F%3E%3C%2Fo%3E%0A%3Cadj%20e%3D%226%22%20ei%3D%220%22%20en%3D%22Resistance%20%28ohms%29%22%20mn%3D%221000%22%20mx%3D%22100000%22%20st%3D%22R%3A%20grossura%20do%20cano%20%28ohms%29%22%2F%3E%0A%3C%2Fcir%3E%0A", "serie-paralelo": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%225%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%2096%2096%2064%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%225%22%2F%3E%0A%3Cw%20x%3D%2296%2096%2096%20144%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20144%20160%20144%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20176%20128%20176%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22128%20176%20128%20192%22%20f%3D%220%22%2F%3E%0A%3CS%20x%3D%22224%20160%20160%20160%22%20f%3D%220%22%20p%3D%220%22%20lab%3D%22S%22%20key%3D%22b%22%20li%3D%220%22%20th%3D%222%22%2F%3E%0A%3Cw%20x%3D%22224%20160%20256%20160%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22256%20160%20256%2096%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22256%2096%20320%2096%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22320%2096%20416%2096%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22416%2096%20576%2096%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22320%2096%20320%20160%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Cc%20x%3D%22320%20160%20320%20224%22%20f%3D%220%22%20c%3D%220.0001%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22320%20224%20320%20240%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22416%2096%20416%20160%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Cc%20x%3D%22416%20160%20416%20224%22%20f%3D%220%22%20c%3D%220.0001%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22416%20224%20416%20240%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22416%20160%20480%20160%22%20f%3D%220%22%2F%3E%0A%3Cc%20x%3D%22480%20160%20480%20224%22%20f%3D%220%22%20c%3D%220.0001%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22480%20224%20480%20240%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22576%2096%20576%20160%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Cc%20x%3D%22576%20160%20576%20224%22%20f%3D%220%22%20c%3D%220.0001%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cc%20x%3D%22576%20224%20576%20288%22%20f%3D%220%22%20c%3D%220.0001%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22576%20288%20576%20304%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22576%20160%20640%20160%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22640%20160%20640%20288%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cg%20x%3D%22640%20288%20640%20304%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22296%20330%20496%20330%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%221%20balde%22%2F%3E%0A%3Cx%20x%3D%22420%20330%20620%20330%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%222%20lado%20a%20lado%22%2F%3E%0A%3Cx%20x%3D%22570%20330%20770%20330%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%222%20em%20s%C3%A9rie%22%2F%3E%0A%3Cx%20x%3D%22-440%20-150%20-240%20-150%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22CAPACITORES%20EM%20S%C3%89RIE%20E%20EM%20PARALELO%22%2F%3E%0A%3Cx%20x%3D%22-440%20-126%20-240%20-126%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Tr%C3%AAs%20baldes%20enchem%20pelo%20mesmo%20cano%22%2F%3E%0A%3Cx%20x%3D%22-440%20-102%20-240%20-102%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20%2810k%29.%20Todos%20os%20C%20s%C3%A3o%20de%20100%20%C2%B5F.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-78%20-240%20-78%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Lado%20a%20lado%20%28paralelo%29%3A%20os%20baldes%22%2F%3E%0A%3Cx%20x%3D%22-440%20-54%20-240%20-54%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20SOMAM%2C%20200%20%C2%B5F.%20Enche%20mais%20devagar.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-30%20-240%20-30%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Em%20s%C3%A9rie%3A%20vale%20MENOS%2C%2050%20%C2%B5F.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-6%20-240%20-6%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20Enche%20mais%20depressa.%22%2F%3E%0A%3Cx%20x%3D%22-440%2018%20-240%2018%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20%28%C3%89%20o%20contr%C3%A1rio%20do%20resistor%21%29%22%2F%3E%0A%3Cx%20x%3D%22-440%2042%20-240%2042%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20TESTAR%3A%20tecle%20B%20e%20compare%20os%22%2F%3E%0A%3Cx%20x%3D%22-440%2066%20-240%2066%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%223%20gr%C3%A1ficos.%20Tecle%20B%20de%20novo%3A%20esvazia.%22%2F%3E%0A%3Co%20en%3D%2212%22%20sp%3D%2264%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%221%20balde%3A%20%CF%84%20%3D%201%20s%22%3E%3Cp%20v%3D%220%22%20sc%3D%225%22%2F%3E%3C%2Fo%3E%0A%3Co%20en%3D%2215%22%20sp%3D%2264%22%20f%3D%22x2%22%20p%3D%221%22%20x%3D%222%20em%20paralelo%3A%202%20s%20%28mais%20lento%29%22%3E%3Cp%20v%3D%220%22%20sc%3D%225%22%2F%3E%3C%2Fo%3E%0A%3Co%20en%3D%2225%22%20sp%3D%2264%22%20f%3D%22x2%22%20p%3D%222%22%20x%3D%222%20em%20s%C3%A9rie%3A%200%2C5%20s%20%28mais%20r%C3%A1pido%29%22%3E%3Cp%20v%3D%220%22%20sc%3D%225%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A", "fonte": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%222e-05%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%225%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%2096%2096%2064%22%20f%3D%220%22%20wf%3D%221%22%20fr%3D%2260%22%20maxv%3D%229%22%20bias%3D%220%22%2F%3E%0A%3Cd%20x%3D%2296%2096%20160%2096%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cw%20x%3D%22160%2096%20224%2096%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22224%2096%20352%2096%22%20f%3D%220%22%2F%3E%0A%3Cs%20x%3D%22224%2096%20224%20160%22%20f%3D%220%22%20p%3D%221%22%20lab%3D%22S%22%20key%3D%22b%22%2F%3E%0A%3Cc%20x%3D%22224%20160%20224%20224%22%20f%3D%220%22%20c%3D%220.00047%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22224%20224%20224%20240%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22352%2096%20352%20224%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cg%20x%3D%22352%20224%20352%20240%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22320%20270%20520%20270%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22aparelho%22%2F%3E%0A%3Cx%20x%3D%22-440%20-150%20-240%20-150%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22FILTRO%20DA%20FONTE%20%28alisamento%29%22%2F%3E%0A%3Cx%20x%3D%22-440%20-126%20-240%20-126%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20A%20tomada%20d%C3%A1%20corrente%20que%20vai%20e%20volta%22%2F%3E%0A%3Cx%20x%3D%22-440%20-102%20-240%20-102%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20%28alternada%29.%20O%20diodo%20deixa%20passar%22%2F%3E%0A%3Cx%20x%3D%22-440%20-78%20-240%20-78%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20s%C3%B3%20a%20metade%20que%20vai.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-54%20-240%20-54%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Sem%20capacitor%2C%20a%20sa%C3%ADda%20fica%20aos%22%2F%3E%0A%3Cx%20x%3D%22-440%20-30%20-240%20-30%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20pulos%3A%20sobe%2C%20desce%2C%20zera.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-6%20-240%20-6%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Com%20o%20balde%20C%3A%20ele%20enche%20nos%20picos%22%2F%3E%0A%3Cx%20x%3D%22-440%2018%20-240%2018%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20e%20d%C3%A1%20%C3%A1gua%20nos%20buracos.%20Fica%20lisa.%22%2F%3E%0A%3Cx%20x%3D%22-440%2042%20-240%2042%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20TESTAR%3A%20tecle%20B%20para%20ligar%20o%20C%22%2F%3E%0A%3Cx%20x%3D%22-440%2066%20-240%2066%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22e%20compare%20o%20gr%C3%A1fico%20de%20SA%C3%8DDA.%22%2F%3E%0A%3Co%20en%3D%220%22%20sp%3D%224%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22ENTRADA%3A%20alternada%2C%20vai%20e%20volta%22%3E%3Cp%20v%3D%220%22%20sc%3D%2210%22%2F%3E%3C%2Fo%3E%0A%3Co%20en%3D%227%22%20sp%3D%224%22%20f%3D%22x2%22%20p%3D%221%22%20x%3D%22SA%C3%8DDA%3A%20o%20que%20chega%20no%20aparelho%22%3E%3Cp%20v%3D%220%22%20sc%3D%2210%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A", "passa-baixa": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%221e-05%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%225%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%2096%2096%2064%22%20f%3D%220%22%20wf%3D%221%22%20fr%3D%2250%22%20maxv%3D%222%22%20bias%3D%220%22%2F%3E%0A%3Cv%20x%3D%2296%2096%2096%20160%22%20f%3D%220%22%20wf%3D%221%22%20fr%3D%222000%22%20maxv%3D%220.8%22%20bias%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20160%20128%20160%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22128%20160%20160%20160%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22128%20160%20128%20224%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cg%20x%3D%22128%20224%20128%20240%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22160%20160%20224%20160%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cw%20x%3D%22224%20160%20288%20160%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%20160%20352%20160%22%20f%3D%220%22%2F%3E%0A%3Cc%20x%3D%22288%20160%20288%20224%22%20f%3D%220%22%20c%3D%221e-06%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22288%20224%20288%20240%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22352%20160%20352%20224%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cg%20x%3D%22352%20224%20352%20240%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22-440%20-150%20-240%20-150%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22FILTRO%20PASSA-BAIXA%22%2F%3E%0A%3Cx%20x%3D%22-440%20-126%20-240%20-126%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Entra%20uma%20onda%20lenta%20%2850%20Hz%29%20com%22%2F%3E%0A%3Cx%20x%3D%22-440%20-102%20-240%20-102%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20chiado%20r%C3%A1pido%20%282000%20Hz%29%20por%20cima.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-78%20-240%20-78%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20O%20balde%20C%20n%C3%A3o%20tem%20tempo%20de%20encher%22%2F%3E%0A%3Cx%20x%3D%22-440%20-54%20-240%20-54%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20e%20esvaziar%20no%20ritmo%20do%20chiado%3A%22%2F%3E%0A%3Cx%20x%3D%22-440%20-30%20-240%20-30%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20ele%20some.%20A%20onda%20lenta%20passa.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-6%20-240%20-6%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20%C3%89%20o%20filtro%20do%20bot%C3%A3o%20de%20graves%20e%22%2F%3E%0A%3Cx%20x%3D%22-440%2018%20-240%2018%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20o%20que%20limpa%20sinais%20de%20sensores.%22%2F%3E%0A%3Cx%20x%3D%22-440%2042%20-240%2042%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20a%20entrada%20%C3%A9%20grossa%20e%22%2F%3E%0A%3Cx%20x%3D%22-440%2066%20-240%2066%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22tremida%3B%20a%20sa%C3%ADda%20%C3%A9%20uma%20onda%20lisa.%22%2F%3E%0A%3Co%20en%3D%224%22%20sp%3D%2216%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22ENTRADA%3A%20onda%20lenta%20%2B%20chiado%22%3E%3Cp%20v%3D%220%22%20sc%3D%224%22%2F%3E%3C%2Fo%3E%0A%3Co%20en%3D%2211%22%20sp%3D%2216%22%20f%3D%22x2%22%20p%3D%221%22%20x%3D%22SA%C3%8DDA%3A%20s%C3%B3%20a%20onda%20lenta%22%3E%3Cp%20v%3D%220%22%20sc%3D%224%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A", "passa-alta": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%221e-05%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%225%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%2096%2096%2064%22%20f%3D%220%22%20wf%3D%221%22%20fr%3D%2250%22%20maxv%3D%222%22%20bias%3D%220%22%2F%3E%0A%3Cv%20x%3D%2296%2096%2096%20160%22%20f%3D%220%22%20wf%3D%221%22%20fr%3D%222000%22%20maxv%3D%220.5%22%20bias%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20160%20128%20160%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22128%20160%20160%20160%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22128%20160%20128%20224%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cg%20x%3D%22128%20224%20128%20240%22%20f%3D%220%22%2F%3E%0A%3Cc%20x%3D%22160%20160%20224%20160%22%20f%3D%220%22%20c%3D%221e-07%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cw%20x%3D%22224%20160%20288%20160%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%20160%20352%20160%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22288%20160%20288%20224%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cg%20x%3D%22288%20224%20288%20240%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22352%20160%20352%20224%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cg%20x%3D%22352%20224%20352%20240%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22-440%20-150%20-240%20-150%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22FILTRO%20PASSA-ALTA%22%2F%3E%0A%3Cx%20x%3D%22-440%20-126%20-240%20-126%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Entra%20um%20zumbido%20lento%20%2850%20Hz%29%20com%22%2F%3E%0A%3Cx%20x%3D%22-440%20-102%20-240%20-102%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20um%20apito%20r%C3%A1pido%20%282000%20Hz%29%20junto.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-78%20-240%20-78%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20O%20C%20fica%20no%20caminho.%20A%20onda%20lenta%22%2F%3E%0A%3Cx%20x%3D%22-440%20-54%20-240%20-54%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20enche%20o%20balde%20e%20%C3%A9%20barrada%3B%20a%20r%C3%A1pida%22%2F%3E%0A%3Cx%20x%3D%22-440%20-30%20-240%20-30%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20vai%20e%20volta%20antes%20e%20passa.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-6%20-240%20-6%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20%C3%89%20o%20filtro%20do%20agudo%20das%20caixas%22%2F%3E%0A%3Cx%20x%3D%22-440%2018%20-240%2018%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20de%20som%20%28o%20tweeter%29.%22%2F%3E%0A%3Cx%20x%3D%22-440%2042%20-240%2042%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20na%20sa%C3%ADda%20sobra%20s%C3%B3%20o%22%2F%3E%0A%3Cx%20x%3D%22-440%2066%20-240%2066%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22apito%2C%20em%20volta%20do%20zero.%22%2F%3E%0A%3Co%20en%3D%224%22%20sp%3D%2216%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22ENTRADA%3A%20zumbido%20%2B%20apito%22%3E%3Cp%20v%3D%220%22%20sc%3D%224%22%2F%3E%3C%2Fo%3E%0A%3Co%20en%3D%2211%22%20sp%3D%2216%22%20f%3D%22x2%22%20p%3D%221%22%20x%3D%22SA%C3%8DDA%3A%20s%C3%B3%20o%20apito%22%3E%3Cp%20v%3D%220%22%20sc%3D%224%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A", "acoplamento": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%225e-05%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%225%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%2096%2096%2064%22%20f%3D%220%22%20wf%3D%221%22%20fr%3D%22100%22%20maxv%3D%221%22%20bias%3D%223%22%2F%3E%0A%3Cw%20x%3D%2296%2096%2096%20160%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20160%20160%20160%22%20f%3D%220%22%2F%3E%0A%3Cc%20x%3D%22160%20160%20224%20160%22%20f%3D%220%22%20c%3D%221e-05%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cw%20x%3D%22224%20160%20288%20160%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%20160%20352%20160%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22288%20160%20288%20224%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Cg%20x%3D%22288%20224%20288%20240%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22352%20160%20352%20224%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cg%20x%3D%22352%20224%20352%20240%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22-440%20-150%20-240%20-150%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22ACOPLAMENTO%22%2F%3E%0A%3Cx%20x%3D%22-440%20-126%20-240%20-126%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20A%20entrada%20%C3%A9%20uma%20onda%20que%20balan%C3%A7a%22%2F%3E%0A%3Cx%20x%3D%22-440%20-102%20-240%20-102%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20em%20volta%20de%203%20V%20%28n%C3%A3o%20do%20zero%29.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-78%20-240%20-78%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20O%20C%20deixa%20passar%20o%20BALAN%C3%87O%20e%20segura%22%2F%3E%0A%3Cx%20x%3D%22-440%20-54%20-240%20-54%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20o%20n%C3%ADvel%20fixo%20%28os%203%20V%20ficam%20nele%29.%22%2F%3E%0A%3Cx%20x%3D%22-440%20-30%20-240%20-30%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Assim%20um%20bloco%20passa%20o%20som%20para%22%2F%3E%0A%3Cx%20x%3D%22-440%20-6%20-240%20-6%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20o%20pr%C3%B3ximo%20sem%20mexer%20no%20n%C3%ADvel%20dele.%22%2F%3E%0A%3Cx%20x%3D%22-440%2018%20-240%2018%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20%28Ex.%3A%20entrada%20do%20amplificador.%29%22%2F%3E%0A%3Cx%20x%3D%22-440%2042%20-240%2042%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20espere%20~0%2C5%20s%20%28o%20C%20enche%22%2F%3E%0A%3Cx%20x%3D%22-440%2066%20-240%2066%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22no%20come%C3%A7o%29%20e%20compare%20Max%20e%20Min%20nos%22%2F%3E%0A%3Cx%20x%3D%22-440%2090%20-240%2090%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22cantos%20dos%202%20gr%C3%A1ficos.%22%2F%3E%0A%3Co%20en%3D%220%22%20sp%3D%224%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22ENTRADA%3A%20onda%20em%20cima%20de%203%20V%22%3E%3Cp%20v%3D%220%22%20sc%3D%225%22%2F%3E%3C%2Fo%3E%0A%3Co%20en%3D%228%22%20sp%3D%224%22%20f%3D%22x2%22%20p%3D%221%22%20x%3D%22SA%C3%8DDA%3A%20a%20mesma%20onda%2C%20em%20volta%20do%200%22%3E%3Cp%20v%3D%220%22%20sc%3D%225%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A", "temporizador": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%2096%2096%2064%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cs%20x%3D%2296%2096%20160%2096%22%20f%3D%220%22%20p%3D%221%22%20lab%3D%22chave%22%20key%3D%22b%22%2F%3E%0A%3Cr%20x%3D%22160%2096%20224%2096%22%20f%3D%220%22%20r%3D%22100%22%2F%3E%0A%3Cw%20x%3D%22224%2096%20288%2096%22%20f%3D%220%22%2F%3E%0A%3Cc%20x%3D%22224%2096%20224%20160%22%20f%3D%220%22%20c%3D%220.0022%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22224%20160%20224%20176%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22288%2096%20288%20160%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3CLED%20x%3D%22288%20160%20288%20208%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22288%20208%20288%20224%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22-420%20-160%20-220%20-160%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22CAPACITOR%22%2F%3E%0A%3Cx%20x%3D%22-420%20-136%20-220%20-136%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20%C3%89%20um%20balde%20de%20eletricidade.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-112%20-220%20-112%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Chave%20fechada%3A%20o%20balde%20enche%20na%20hora.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-88%20-220%20-88%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Chave%20aberta%3A%20o%20balde%20esvazia%20pelo%20LED%2C%22%2F%3E%0A%3Cx%20x%3D%22-420%20-64%20-220%20-64%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20que%20fica%20aceso%20um%20tempo%20e%20vai%20apagando.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-40%20-220%20-40%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20TESTAR%3A%20tecle%20B%20%28enche%29%2C%20espere%2C%22%2F%3E%0A%3Cx%20x%3D%22-420%20-16%20-220%20-16%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22tecle%20B%20de%20novo%20%28esvazia%29.%20Veja%20o%20gr%C3%A1fico.%22%2F%3E%0A%3Co%20en%3D%224%22%20sp%3D%2264%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22N%C3%ADvel%20do%20balde%20%28capacitor%29%22%3E%3Cp%20v%3D%220%22%20sc%3D%222%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A", "dado-relogio": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%225e-05%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3CTimer%20x%3D%22192%2096%20208%2096%22%20f%3D%226%22%2F%3E%0A%3CR%20x%3D%22256%2064%20256%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3CR%20x%3D%22320%20128%20320%2096%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cg%20x%3D%22288%20256%20288%20272%22%20f%3D%220%22%2F%3E%0A%3CR%20x%3D%2296%2064%2096%2032%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%2296%2064%2096%20128%22%20f%3D%220%22%20r%3D%2210000%22%2F%3E%0A%3Cw%20x%3D%2296%20128%20144%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22144%20128%20192%20128%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22144%20128%20144%20192%22%20f%3D%220%22%20r%3D%22100%22%2F%3E%0A%3Cw%20x%3D%22144%20192%20192%20192%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22144%20192%20144%20224%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22144%20224%20192%20224%22%20f%3D%220%22%2F%3E%0A%3Cc%20x%3D%22144%20224%20144%20288%22%20f%3D%220%22%20c%3D%221e-05%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22144%20288%20144%20304%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22320%20160%20384%20160%22%20f%3D%220%22%2F%3E%0A%3CDFlipFlop%20x%3D%22384%20128%20400%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22480%20128%20544%20128%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22544%20128%20544%20192%22%20f%3D%220%22%20r%3D%22470%22%2F%3E%0A%3CLED%20x%3D%22544%20192%20544%20240%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22544%20240%20544%20256%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22480%20192%20496%20192%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22496%20192%20496%20272%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22496%20272%20368%20272%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22368%20272%20368%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22368%20128%20384%20128%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%2250%20100%20250%20100%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22R2%22%2F%3E%0A%3Cx%20x%3D%22108%20166%20308%20166%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22R8%22%2F%3E%0A%3Cx%20x%3D%22108%20262%20308%20262%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22C1%22%2F%3E%0A%3Cx%20x%3D%22-420%20-160%20-220%20-160%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20REL%C3%93GIO%20%28555%29%22%2F%3E%0A%3Cx%20x%3D%22-420%20-136%20-220%20-136%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20C1%20enche%20pelo%20R2%20e%20pelo%20R8.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-112%20-220%20-112%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Em%202%2F3%2C%20o%20555%20abre%20o%20ralo%20%28dis%29%20e%22%2F%3E%0A%3Cx%20x%3D%22-420%20-88%20-220%20-88%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20C1%20esvazia%20r%C3%A1pido%20pelo%20R8%3A%201%20pulso%2C%22%2F%3E%0A%3Cx%20x%3D%22-420%20-64%20-220%20-64%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20que%20sai%20em%20out.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-40%20-220%20-40%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Cada%20pulso%20faz%20o%20dado%20avan%C3%A7ar%201%20n%C3%BAmero.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-16%20-220%20-16%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20Os%20pulsos%20s%C3%A3o%20curtinhos%20demais%20para%20ver%22%2F%3E%0A%3Cx%20x%3D%22-420%208%20-220%208%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20num%20LED.%20Por%20isso%20o%20LED%20passa%20por%20uma%22%2F%3E%0A%3Cx%20x%3D%22-420%2032%20-220%2032%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20mem%C3%B3ria%20%28D%2C%20Q%29%20que%20troca%20a%20cada%20pulso%22%2F%3E%0A%3Cx%20x%3D%22-420%2056%20-220%2056%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20%28ajudante%2C%20n%C3%A3o%20existe%20no%20dado%29.%22%2F%3E%0A%3Co%20en%3D%2212%22%20sp%3D%2216%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22C1%3A%20enche%20e%20esvazia%22%3E%3Cp%20v%3D%220%22%20sc%3D%225%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A", "dado-freio": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%2096%2096%2064%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cs%20x%3D%2296%2096%20160%2096%22%20f%3D%220%22%20p%3D%221%22%20lab%3D%22S1%22%20key%3D%22j%22%2F%3E%0A%3Cw%20x%3D%22160%2096%20224%2096%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22224%2096%20288%2096%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%2096%20352%2096%22%20f%3D%220%22%2F%3E%0A%3Cc%20x%3D%22224%2096%20224%20160%22%20f%3D%220%22%20c%3D%224.7e-05%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22224%20160%20224%20176%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22288%2096%20288%20160%22%20f%3D%220%22%20r%3D%22470000%22%2F%3E%0A%3Cg%20x%3D%22288%20160%20288%20176%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22352%2096%20416%2096%22%20f%3D%220%22%20r%3D%22470000%22%2F%3E%0A%3Cw%20x%3D%22416%2096%20416%20160%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22416%20160%20448%20160%22%20f%3D%220%22%2F%3E%0A%3Ct%20x%3D%22448%20160%20480%20160%22%20f%3D%220%22%20pn%3D%221%22%20be%3D%22100%22%20mo%3D%22default%22%20vBE%3D%220%22%20vBC%3D%220%22%2F%3E%0A%3CR%20x%3D%22480%2096%20480%2064%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cw%20x%3D%22480%2096%20480%20144%22%20f%3D%220%22%2F%3E%0A%3CAmmeter%20x%3D%22480%20176%20480%20240%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cr%20x%3D%22480%20240%20480%20304%22%20f%3D%220%22%20r%3D%22100%22%2F%3E%0A%3CLED%20x%3D%22480%20304%20480%20352%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.0008%22%2F%3E%0A%3Cg%20x%3D%22480%20352%20480%20368%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22188%20134%20388%20134%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22C2%22%2F%3E%0A%3Cx%20x%3D%22252%20134%20452%20134%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22R3%22%2F%3E%0A%3Cx%20x%3D%22372%20124%20572%20124%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22R1%22%2F%3E%0A%3Cx%20x%3D%22500%20130%20700%20130%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22Q1%22%2F%3E%0A%3Cx%20x%3D%22-420%20-160%20-220%20-160%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20BOT%C3%83O%20E%20FREIO%22%2F%3E%0A%3Cx%20x%3D%22-420%20-136%20-220%20-136%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Tecle%20J%3A%20S1%20fecha%20e%20enche%20o%20balde%20C2.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-112%20-220%20-112%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Tecle%20J%20de%20novo%3A%20S1%20abre%20e%20o%20balde%22%2F%3E%0A%3Cx%20x%3D%22-420%20-88%20-220%20-88%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20vaza%20devagar%20pelo%20furinho%20R3.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-64%20-220%20-64%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Q1%20%C3%A9%20a%20torneira%3A%20a%20base%20olha%20o%20balde%22%2F%3E%0A%3Cx%20x%3D%22-420%20-40%20-220%20-40%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20%28por%20R1%29%20e%20solta%20corrente%20pelo%20emissor.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-16%20-220%20-16%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20No%20dado%2C%20essa%20corrente%20alimenta%20o%22%2F%3E%0A%3Cx%20x%3D%22-420%208%20-220%208%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20rel%C3%B3gio.%20Aqui%2C%20um%20LED%20no%20lugar%20dele%3A%22%2F%3E%0A%3Cx%20x%3D%22-420%2032%20-220%2032%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20ele%20vai%20apagando%20junto%20com%20o%20balde.%22%2F%3E%0A%3Cx%20x%3D%22-420%2056%20-220%2056%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%28Aumente%20a%20Velocidade%20de%20Simula%C3%A7%C3%A3o.%29%22%2F%3E%0A%3Co%20en%3D%225%22%20sp%3D%22256%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22C2%3A%20o%20balde%20do%20freio%22%3E%3Cp%20v%3D%220%22%20sc%3D%222%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A"}/*SIM*/;
+document.querySelectorAll('[data-sim]').forEach(a=>{if(SIM[a.dataset.sim])a.href=SIM[a.dataset.sim];else a.remove()});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const br=v=>v.toFixed(1).replace('.',',');
+
+/* ---- balde: cargas nas placas + água + LED ---- */
+{let lv=0,target=0,last=0,run=false;const N=8;
+ $('qp').innerHTML=Array.from({length:N},(_,i)=>`<text x="32" y="${54+i*16}">+</text>`).join('');
+ $('qn').innerHTML=Array.from({length:N},(_,i)=>`<text x="128" y="${56+i*16}">−</text>`).join('');
+ const qp=[...$('qp').children],qn=[...$('qn').children];
+ function draw(){const k=Math.round(lv*N);qp.forEach((t,i)=>t.style.opacity=i<k?1:.08);qn.forEach((t,i)=>t.style.opacity=i<k?1:.08);
+  const h=lv*118;$('wat').setAttribute('y',180-h);$('wat').setAttribute('height',h);
+  $('glow').setAttribute('opacity',target===0&&lv>.35?Math.min(.8,(lv-.35)*1.6):0);
+  $('lvl').textContent=br(lv*5)+' V de 5 V'}
+ function step(t){if(!last)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;
+  lv+=(target-lv)*(1-Math.exp(-dt/0.9));draw();
+  if(Math.abs(target-lv)>.003)requestAnimationFrame(step);else{lv=target;draw();run=false}}
+ function go(v){target=v;if(RM){lv=v;draw();return}if(!run){run=true;last=0;requestAnimationFrame(step)}}
+ $('fill').onclick=()=>go(1);$('drain').onclick=()=>go(0);draw();}
+
+/* ---- curva de carga com R e C ---- */
+{const RS=[1e3,2.2e3,4.7e3,1e4,2.2e4,4.7e4,1e5],CS=[1e-6,1e-5,4.7e-5,1e-4,4.7e-4,1e-3];
+ const fR=r=>(r/1e3).toString().replace('.',',')+' kΩ';
+ const fC=c=>(Math.round(c*1e7)/10).toString().replace('.',',')+' µF';
+ const fT=t=>t<1?Math.round(t*1000).toLocaleString('pt-BR')+' ms':(Math.round(t*100)/100).toString().replace('.',',')+' s';
+ const X0=46,Y0=160,W=280,H=130,TM=10;
+ const px=t=>X0+t/TM*W,py=v=>Y0-v/5*H;
+ let dot=null,anim=0;
+ function draw(){const r=RS[$('sr').value],c=CS[$('sc').value],tau=r*c;
+  $('or').textContent=fR(r);$('oc').textContent=fC(c);
+  $('tau').textContent=`τ = ${fR(r)} × ${fC(c)} = ${fT(tau)}`+(5*tau>TM?` · cheio só depois de ${fT(5*tau)}`:` · cheio em ${fT(5*tau)}`);
+  let d='';for(let i=0;i<=200;i++){const t=i/200*TM;d+=(i?'L':'M')+px(t).toFixed(1)+' '+py(5*(1-Math.exp(-t/tau))).toFixed(1)}
+  let g='';for(let s=0;s<=TM;s+=2)g+=`<path class="gr" d="M${px(s)} ${Y0}V${Y0-H}"/><text class="t" x="${px(s)}" y="${Y0+16}" text-anchor="middle">${s} s</text>`;
+  for(let v=0;v<=5;v++)g+=`<text class="t" x="${X0-8}" y="${py(v)+4}" text-anchor="end">${v} V</text>`;
+  const mk=tau<=TM*0.7?`<path class="mk" d="M${px(tau)} ${Y0}V${py(3.16)}H${X0}"/><text class="t" x="${px(tau)+6}" y="${py(3.16)+16}" fill="var(--b6)">1 τ: 63%</text>`:'';
+  $('plot').innerHTML=g+`<path class="ax" d="M${X0} ${Y0-H-4}V${Y0}H${X0+W+4}"/>`+mk+`<path class="cv" d="${d}"/><circle id="pd" r="7" fill="var(--b6)" stroke="currentColor" stroke-width="2" cx="${px(0)}" cy="${py(0)}" opacity="0"/>`+
+   `<text class="t" x="${X0+W}" y="${Y0-H-8}" text-anchor="end">nível do balde (volts) × tempo</text>`;
+  dot=$('pd');cancelAnimationFrame(anim);return tau}
+ $('sr').oninput=draw;$('sc').oninput=draw;draw();
+ $('go').onclick=()=>{const tau=draw(),end=Math.min(TM,5*tau),t0=performance.now();dot.setAttribute('opacity',1);
+  const f=now=>{const t=RM?end:Math.min((now-t0)/1000,end);
+   dot.setAttribute('cx',px(t));dot.setAttribute('cy',py(5*(1-Math.exp(-t/tau))));
+   if(t<end)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};}
+
+/* ---- código de 3 números ---- */
+{const nf=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:3});
+ function show(){const s=$('cin').value.replace(/\D/g,'').slice(0,3);$('ctext').textContent=s||'?';
+  if(s.length<3){$('cout').textContent='…';$('cexp').textContent='São 3 números.';return}
+  const a=+s.slice(0,2),z=+s[2];
+  if(z===7){$('cout').textContent='?';$('cexp').textContent='O 3º número vai de 0 a 6 (8 e 9 são raros).';return}
+  const pf=a*Math.pow(10,z===8?-2:z===9?-1:z);
+  $('cout').textContent=pf<1000?nf(pf)+' pF':pf<1e6?nf(pf/1000)+' nF':nf(pf/1e6)+' µF';
+  $('cexp').textContent=(z<=6?`${a} e mais ${z} zero${z==1?'':'s'}`:`${a} × ${z===8?'0,01':'0,1'}`)+` = ${nf(pf)} pF = ${nf(pf/1000)} nF = ${nf(pf/1e6)} µF`}
+ $('cin').oninput=show;
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{$('cin').value=b.dataset.c;show()});show();}
+</script>
+<!--KIT:foot--><footer class="k-foot"><div class="k-in2"><h2>Continue explorando</h2><div class="k-tiles"><a class="k-tile" href="index.html" style="--kc:#ff6b5e"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="33" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="15" cy="33" r="4.2" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#fff"/></svg><span><b>Peças e blocos</b><small>As 9 peças e os 6 blocos do dado.</small></span></a><a class="k-tile" href="resistor.html" style="--kc:#ffbf00"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h9M37 24h9" stroke="#9a9aa8" stroke-width="4" stroke-linecap="round"/><rect x="10" y="16" width="28" height="16" rx="7" fill="#e9c98f" stroke="#1d1d27" stroke-width="3"/><path d="M17 16v16M23 16v16" stroke="#7b4a2a" stroke-width="3.5"/><path d="M29 16v16" stroke="#d7261e" stroke-width="3.5"/><path d="M34 16v16" stroke="#c9a227" stroke-width="3"/></svg><span><b>O resistor de perto</b><small>Cores, série, paralelo e divisor.</small></span></a><a class="k-tile" href="diodo.html" style="--kc:#ff8fc8"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h44" stroke="#9a9aa8" stroke-width="4" stroke-linecap="round"/><rect x="11" y="15" width="26" height="18" rx="5" fill="#2b2b36"/><rect x="29" y="15" width="5" height="18" fill="#e8e4dc"/></svg><span><b>O diodo de perto</b><small>A porta de mão única.</small></span></a><a class="k-tile" href="transistor.html" style="--kc:#8f7bff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 22a12 12 0 0 1 24 0v8H12z" fill="#2b2b36"/><path d="M17 30v14M24 30v14M31 30v14" stroke="#9a9aa8" stroke-width="3.5" stroke-linecap="round"/><text x="24" y="27" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">NPN</text></svg><span><b>O transistor</b><small>A torneira que virou cérebro.</small></span></a><a class="k-tile" href="portinhas.html" style="--kc:#2fd08a"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24h42" stroke="#1d1d27" stroke-width="3.5"/><path d="M15 12v24l18-12z" fill="#10a866" stroke="#1d1d27" stroke-width="3"/><path d="M33 12v24" stroke="#1d1d27" stroke-width="4"/></svg><span><b>As portinhas</b><small>Como o dado escolhe as bolinhas.</small></span></a></div><a class="k-back" href="index.html">← Voltar para o início</a></div></footer><!--/KIT:foot--><!--KIT:js--><script>/* KIT: no site (GitHub Pages ou servidor local) cada link do Falstad ganha "Simular aqui", que abre o
+   simulador dentro da página; o link original vira "Tela cheia". Na claude.ai não faz nada (iframe bloqueado). */
+{const site=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+ let open=null;
+ function close(){if(!open)return;open.panel.remove();open.btn.setAttribute('aria-expanded','false');open.btn.lastChild.textContent=open.label;open=null}
+ function toggle(a,btn,label){if(open&&open.btn===btn){close();return}close();
+  let box=a.parentElement;   // ancestral mais de fora que está numa grade: o painel entra depois dele, na linha toda
+  for(let e=a;e&&e.parentElement&&e.parentElement!==document.body;e=e.parentElement)if(getComputedStyle(e.parentElement).display==='grid')box=e;
+  const panel=document.createElement('div');panel.className='k-emb';
+  panel.innerHTML='<p>Clique no desenho antes de usar as teclas do teclado.</p>';
+  const f=document.createElement('iframe');f.src=a.href;f.title='Simulador: '+label;f.allow='autoplay';panel.appendChild(f);
+  box.after(panel);btn.setAttribute('aria-expanded','true');btn.lastChild.textContent='Fechar simulador';open={btn,panel,label};
+  panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
+ function deco(){document.querySelectorAll('a[href*="falstad.com/circuit/circuitjs.html?"]:not([data-k])').forEach(a=>{
+  a.dataset.k=1;const label=a.textContent.trim()||'Simular';
+  const b=document.createElement('button');b.type='button';b.className='sbtn';b.setAttribute('aria-expanded','false');
+  if(a.style.cssText)b.style.cssText=a.style.cssText;b.append(document.createTextNode(label));
+  b.addEventListener('click',()=>toggle(a,b,label));
+  a.before(b);a.textContent='';a.className='sbtn k-ghost k-icon';a.title='Abrir em tela cheia (nova aba)';a.setAttribute('aria-label',label+': abrir em tela cheia')})}
+ if(site){deco();const mo=new MutationObserver(deco);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}}
+</script><!--/KIT:js--></body>
+</html>

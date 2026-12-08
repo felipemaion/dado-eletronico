@@ -1,0 +1,43 @@
+<cir f="1" ts="5e-05" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
+<v x="96 288 96 224" f="0" wf="1" fr="50" maxv="6"/>
+<w x="96 224 160 224" f="0"/>
+<w x="160 224 160 256" f="0"/>
+<w x="160 256 224 256" f="0"/>
+<w x="96 288 272 288" f="0"/>
+<w x="272 288 272 256" f="0"/>
+<w x="272 256 320 256" f="0"/>
+<d x="224 256 224 192" f="2" mo="default"/>
+<w x="224 192 224 128" f="0"/>
+<d x="320 256 320 192" f="2" mo="default"/>
+<w x="320 192 320 128" f="0"/>
+<d x="224 384 224 320" f="2" mo="default"/>
+<w x="224 320 224 256" f="0"/>
+<d x="320 384 320 320" f="2" mo="default"/>
+<w x="320 320 320 256" f="0"/>
+<w x="224 128 320 128" f="0"/>
+<w x="320 128 448 128" f="0"/>
+<w x="448 128 448 224" f="0"/>
+<r x="448 224 448 288" f="0" r="1000"/>
+<w x="448 288 448 384" f="0"/>
+<w x="448 384 320 384" f="0"/>
+<w x="320 384 224 384" f="0"/>
+<g x="448 384 448 400" f="0"/>
+<w x="448 128 544 128" f="0"/>
+<s x="544 128 544 192" f="0" p="1" lab="F" key="f"/>
+<c x="544 192 544 256" f="0" c="0.0001" iv="0" sr="0"/>
+<w x="544 256 544 384" f="0"/>
+<w x="544 384 448 384" f="0"/>
+<x x="-420 -200 -220 -200" f="4" si="18" te="PONTE DE 4 DIODOS (onda completa)"/>
+<x x="-420 -176 -220 -176" f="4" si="18" te="① Quando a entrada é +, dois diodos"/>
+<x x="-420 -152 -220 -152" f="4" si="18" te="   abrem caminho. Quando é -, abrem"/>
+<x x="-420 -128 -220 -128" f="4" si="18" te="   os outros dois."/>
+<x x="-420 -104 -220 -104" f="4" si="18" te="② Nos dois casos a corrente passa no"/>
+<x x="-420 -80 -220 -80" f="4" si="18" te="   resistor NO MESMO SENTIDO."/>
+<x x="-420 -56 -220 -56" f="4" si="18" te="③ A metade - é virada para cima: nada"/>
+<x x="-420 -32 -220 -32" f="4" si="18" te="   se perde (só ~1 V: 2 diodos)."/>
+<x x="-420 -8 -220 -8" f="4" si="18" te="④ Tecla F: capacitor (balde) alisa."/>
+<x x="-420 400 -220 400" f="4" si="18" te="COMO OLHAR: a saída tem o dobro de"/>
+<x x="-420 424 -220 424" f="4" si="18" te="pulinhos da meia onda. Tecle F."/>
+<o en="0" sp="8" f="x2" p="0" x="ENTRADA: sobe e desce (AC)"><p v="0" sc="1"/></o>
+<o en="18" sp="8" f="x2" p="1" x="SAÍDA: todas as metades para cima"><p v="0" sc="1"/></o>
+</cir>

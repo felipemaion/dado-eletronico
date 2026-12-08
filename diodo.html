@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Diodo de Perto</title>
+<meta name="claude:search" content="Página didática sobre o diodo para crianças e leigos: a porta de mão única, como funciona a junção PN com animação interativa (elétrons, buracos e a zona de depleção), o LED, aplicações (proteção contra pilha invertida, retificador de meia onda e ponte, porta OU das portinhas do dado, LED com resistor, zener) com simulações no Falstad, e um pouco de história.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  crianças e leigos, alegre, frases curtas, analogias (catraca, muro, buracos)
+   IDEA   o diodo é uma porta de mão única; por dentro, um "muro" que a pilha afina ou engorda
+   PICTURE junção PN animada com bolinhas e controle de tensão; esquemas pequenos por aplicação
+   COLOUR rosa (#ff8fc8) do diodo; azul = elétrons; branco/oco = buracos
+   TYPE   Baloo 2 + Nunito (mesma família das outras páginas) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161c);--ink:light-dark(#1d1d27,#f3f1ec);--soft:light-dark(#f4f2ee,#22232c);--line:light-dark(#c9c6c0,#4a4b57);--card:light-dark(#ffffff,#1d1e26);--pink:#ff8fc8;--pinkd:light-dark(#c2307a,#ff8fc8);--nside:light-dark(#dbe7ff,#1c2a4a);--pside:light-dark(#ffe1f0,#4a1f36);--zone:light-dark(#d9d6d0,#3a3b46);--b3:#ffbf00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);color:#1d1d27;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+h3{font-size:22px;margin-bottom:4px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.dtop{background:var(--pink);color:#1d1d27}
+.dtop p{font-size:19px;margin-top:10px;max-width:60ch}
+.hwrap{position:relative}
+.hdio{position:absolute;right:0;top:50%;width:clamp(170px,24vw,280px);transform:translateY(-50%) rotate(-8deg);animation:hd 5s ease-in-out infinite}
+@keyframes hd{50%{transform:translateY(-58%) rotate(-3deg)}}
+.hdio .flow,.valve .wd{animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-24}}
+.dtop .wrap>h1,.dtop .wrap>p{max-width:calc(100% - 300px)}
+@media(max-width:760px){.hdio{display:none}.dtop .wrap>h1,.dtop .wrap>p{max-width:none}}
+.card{background:var(--soft);border-radius:18px;padding:16px}
+.card p{font-size:15px;margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:clamp(28px,4vw,44px)}
+.intro svg{width:100%;height:auto}
+.sec{margin-top:clamp(32px,5vw,52px)}
+.note{font-size:15px;opacity:.85}
+.sbtn{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 16px;min-height:44px;border-radius:14px;border:3px solid var(--ink);background:var(--c,var(--pink));color:#1d1d27;font:800 18px "Baloo 2",sans-serif;text-decoration:none;box-shadow:0 4px 0 var(--ink)}
+.sbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.sch{width:100%;max-width:300px;height:auto;display:block;margin:0 auto 8px;color:var(--ink)}
+.sch text{font:800 12px Nunito,sans-serif;fill:currentColor}
+.sch .w{stroke:currentColor;stroke-width:2.5;fill:none}
+.dot{fill:currentColor}
+/* junção */
+.jx{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:clamp(14px,2.4vw,22px);box-shadow:0 8px 0 color-mix(in srgb,var(--pink) 70%,#000)}
+.jx svg{width:100%;height:auto;display:block}
+.jx svg text{font-family:"Baloo 2",Nunito,sans-serif;fill:var(--ink)}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:10px}
+.jrow input{width:100%;accent-color:var(--pinkd);height:34px}
+.jv{font:800 34px "Baloo 2",sans-serif;min-width:5ch;text-align:right}
+.jbtns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.jbtns button{font:800 15px Nunito,sans-serif;padding:7px 12px;min-height:40px;border-radius:999px;border:2px solid var(--ink);background:var(--soft);color:var(--ink);cursor:pointer}
+.jbtns .tg[aria-pressed="true"]{background:var(--pink);color:#1d1d27}
+.jmsg{font:800 20px "Baloo 2",sans-serif;margin:12px 0 4px;min-height:2.2em}
+.meter{height:18px;border-radius:999px;border:2px solid var(--ink);background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f6bff,var(--pink));transition:width .2s}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+.steps .card{border-top:6px solid var(--pink)}
+.steps b{font-family:"Baloo 2",sans-serif;font-size:18px;display:block;line-height:1.1;margin-bottom:4px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:800;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.jx .legend svg{width:18px;height:18px;flex:none}
+/* história */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tl li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:start}
+.tl .yr{font:800 24px "Baloo 2",sans-serif;background:var(--pink);color:#1d1d27;border:3px solid var(--ink);border-radius:14px;text-align:center;padding:4px 0}
+.tl p{font-size:15px;margin:0}
+.dado{border:3px dashed var(--pinkd);background:color-mix(in srgb,var(--pink) 12%,var(--soft))}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cards3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.intro,.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps,.cards3{grid-template-columns:minmax(0,1fr)}.jrow{grid-template-columns:minmax(0,1fr)}.jv{text-align:left}}
+@media (prefers-reduced-motion:reduce){.hdio,.hdio .flow,.valve .wd{animation:none}}
+</style>
+<!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
+.k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
+.k-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px)}
+.k-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px/1 "Baloo 2",Nunito,sans-serif;flex:none}
+.k-logo svg{width:38px;height:38px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.k-logo:hover svg{transform:rotate(-24deg) scale(1.08)}
+.k-links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none;padding:2px}
+.k-links::-webkit-scrollbar{display:none}
+.k-links a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font:800 16px/1 "Baloo 2",Nunito,sans-serif;border:2px solid transparent}
+.k-links a i{width:12px;height:12px;border-radius:50%;background:var(--kc);flex:none}
+.k-links a:hover{border-color:var(--ink)}
+.k-links a[aria-current]{background:var(--ink);color:var(--bg)}
+.k-links a:focus-visible,.k-logo:focus-visible{outline:3px solid var(--b4,#1f6bff);outline-offset:2px}
+@media(max-width:640px){.k-logo span{display:none}.k-links a{padding:6px 11px;font-size:15px}}
+
+/* botões: "bala" colorida com círculo de play, sombra que afunda ao apertar */
+.sbtn{display:inline-flex;align-items:center;gap:10px;min-height:54px;margin:12px 10px 0 0;padding:7px 22px 7px 7px;border:0;border-radius:999px;background:var(--c,var(--b3,#ffbf00));color:#1d1d27;font:800 18px/1.1 "Baloo 2",Nunito,sans-serif;text-decoration:none;text-align:left;cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 8px 18px -8px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+.sbtn::before{content:"";width:40px;height:40px;flex:none;border-radius:50%;background:#1d1d27 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1.5l5.5 3.5-5.5 3.5z' fill='%23fff'/%3E%3C/svg%3E") 55% 50%/16px no-repeat}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 7px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 12px 22px -8px rgba(0,0,0,.5)}
+.sbtn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000)}
+.sbtn:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost{min-height:46px;padding:6px 18px;background:transparent;color:var(--ink);font-size:16px;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.sbtn.k-ghost::before{display:none}
+.sbtn.k-ghost::after{content:"↗";font-size:18px}
+.sbtn.k-go::after{content:"→"}
+.sbtn.k-icon{width:48px;min-height:48px;padding:0;justify-content:center}.sbtn.k-icon::after{font-size:20px}
+.k-page{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:14px;min-height:52px;padding:8px 18px;border-radius:16px;background:color-mix(in srgb,var(--c,#ffbf00) 20%,transparent);border:2.5px dashed var(--c,#ffbf00);color:var(--ink);font:800 17px/1.15 "Baloo 2",Nunito,sans-serif;text-decoration:none;transition:background .15s}
+.k-page::after{content:"→";font-size:22px;transition:transform .15s}
+.k-page:hover{background:color-mix(in srgb,var(--c,#ffbf00) 38%,transparent)}.k-page:hover::after{transform:translateX(4px)}
+.k-page:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost:hover{background:var(--ink);color:var(--bg)}
+.sbtn[aria-expanded="true"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5h5v5h-5z' fill='%23fff'/%3E%3C/svg%3E")}
+
+/* simulador embutido (só no site; na claude.ai iframe de outro site é bloqueado) */
+.k-emb{grid-column:1/-1;width:100%;margin:16px 0 6px;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 0 0 3px var(--ink),0 18px 40px -18px rgba(0,0,0,.6)}
+.k-emb iframe{display:block;width:100%;height:min(78vh,640px);border:0;background:#000}
+.k-emb p{margin:0;padding:10px 16px;font-size:15px;background:var(--b3,#ffbf00);color:#1d1d27;font-weight:700}
+
+/* rodapé: continue explorando */
+.k-foot{background:var(--soft);padding:clamp(32px,5vw,64px) max(5vw,16px);margin-top:clamp(40px,6vw,72px)}
+.k-in2{max-width:1080px;margin:0 auto}
+.k-foot h2{font:800 clamp(28px,3.6vw,38px)/1.05 "Baloo 2",Nunito,sans-serif;margin:0 0 18px;color:var(--ink)}
+.k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.k-tile{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:var(--kc);color:#1d1d27;text-decoration:none;box-shadow:0 6px 0 color-mix(in srgb,var(--kc) 50%,#000);transition:transform .15s}
+.k-tile:hover{transform:translateY(-4px) rotate(-1deg)}
+.k-tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.k-tile svg{width:60px;height:60px;flex:none;background:#fff;border-radius:16px;padding:6px;color:#1d1d27}
+.k-tile b{display:block;font:800 22px/1.1 "Baloo 2",Nunito,sans-serif}
+.k-tile small{font-size:14px;line-height:1.3;display:block;margin-top:2px}
+.k-back{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:54px;padding:8px 24px;border-radius:999px;background:var(--ink);color:var(--bg);font:800 19px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none}
+.k-back:hover{transform:translateX(-4px)}
+.k-back:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sbtn,.k-tile,.k-logo svg,.k-back{transition:none}.sbtn:hover,.k-tile:hover,.k-back:hover,.k-logo:hover svg{transform:none}}
+</style><!--/KIT:css--></head>
+<body><!--KIT:nav--><nav class="k-nav" aria-label="Páginas do dado"><div class="k-in"><a class="k-logo" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="33" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="15" cy="33" r="4.2" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#fff"/></svg><span>Dado eletrônico</span></a><div class="k-links"><a href="index.html" style="--kc:#ff6b5e"><i></i>Início</a><a href="resistor.html" style="--kc:#ffbf00"><i></i>Resistor</a><a href="capacitor.html" style="--kc:#4fa3ff"><i></i>Capacitor</a><a href="diodo.html" style="--kc:#ff8fc8" aria-current="page"><i></i>Diodo</a><a href="transistor.html" style="--kc:#8f7bff"><i></i>Transistor</a><a href="portinhas.html" style="--kc:#2fd08a"><i></i>Portinhas</a></div></div></nav><!--/KIT:nav-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="s-dio"><path d="M-20 0H-8M8 0H20M8 -9V9" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M-8 -9L8 0L-8 9Z" fill="#ff8fc8" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="s-zen"><path d="M-20 0H-8M8 0H20M4 -12L8 -9V9L12 12" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M-8 -9L8 0L-8 9Z" fill="#ff8fc8" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="s-led"><path d="M-20 0H-8M8 0H20M8 -9V9" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M-8 -9L8 0L-8 9Z" fill="#ff4d4d" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M-2 -12l5 -8M4 -12l5 -8" stroke="#ff4d4d" stroke-width="2.5" fill="none"/><path d="M3 -20h-4M3 -20v4M9 -20h-4M9 -20v4" stroke="#ff4d4d" stroke-width="2" fill="none"/></g>
+<g id="s-res"><path d="M-20 0H-13M13 0H20" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="-13" y="-6" width="26" height="12" rx="3" fill="#e9c98f" stroke="currentColor" stroke-width="2.5"/></g>
+<g id="s-bat"><path d="M-20 0H-4M4 0H20M4 -6V6" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M-4 -13V13" stroke="currentColor" stroke-width="2.5"/></g>
+<g id="s-ac"><path d="M-20 0H-13M13 0H20" stroke="currentColor" stroke-width="2.5" fill="none"/><circle r="13" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path d="M-7 0q3.5 -9 7 0t7 0" stroke="currentColor" stroke-width="2.2" fill="none"/></g>
+<g id="s-gnd"><path d="M0 0V8M-10 8H10M-6 13H6M-2 18H2" stroke="currentColor" stroke-width="2.5" fill="none"/></g>
+</defs></svg>
+
+<header class="band top dtop"><div class="wrap hwrap">
+<svg class="hdio" viewBox="0 0 240 90" aria-hidden="true"><path d="M0 45h60M180 45h60" stroke="#e8e4dc" stroke-width="8" stroke-linecap="round"/><path class="flow" d="M4 45h52M184 45h52" stroke="#1f6bff" stroke-width="4" stroke-dasharray="6 18" stroke-linecap="round"/><rect x="56" y="22" width="128" height="46" rx="10" fill="#2b2b36" stroke="#1d1d27" stroke-width="5"/><rect x="146" y="22" width="18" height="46" fill="#e8e4dc"/><path d="M92 33L118 45L92 57Z" fill="#ff8fc8"/><path d="M120 33V57" stroke="#ff8fc8" stroke-width="4"/></svg>
+<h1>O diodo de perto</h1>
+<p>A porta de mão única da eletrônica. No dado, o D11 protege o circuito e os diodos das portinhas escolhem as bolinhas. Aqui você vê o que tem dentro dele: um muro que a pilha afina ou engorda.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section class="intro">
+<div class="card">
+<h2>Uma porta de mão única</h2>
+<p>O diodo deixa a corrente passar <b>só para um lado</b>, como a catraca do ônibus ou uma válvula de água que só abre empurrando para a frente.</p>
+<p>A <b>faixa</b> pintada no corpo marca o lado por onde a corrente <b>sai</b>. No desenho do circuito, o triângulo é uma seta: aponta para onde a corrente vai, e a barra é a parede do outro lado.</p>
+<p>Para abrir a porta, ele cobra um "pedágio" pequeno: cerca de <b>0,7 V</b> (diodo comum, de silício). O LED, que é um diodo que brilha, cobra uns <b>2 V</b>.</p>
+<a class="sbtn" data-sim="d-protecao" target="_blank" rel="noopener">Simular a porta (pilha certa e invertida)</a>
+</div>
+<div class="card valve">
+<svg viewBox="0 0 320 210" role="img" aria-label="Diodo de verdade, símbolo e o sentido da corrente">
+<path d="M10 40h70M210 40h100" stroke="#9a9aa8" stroke-width="6" stroke-linecap="round"/>
+<rect x="80" y="20" width="130" height="40" rx="9" fill="#2b2b36"/><rect x="176" y="20" width="16" height="40" fill="#e8e4dc"/>
+<text x="184" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">faixa = saída</text>
+<path d="M30 120H130M170 120H290" stroke="currentColor" stroke-width="3"/><path d="M130 102L170 120L130 138Z" fill="#ff8fc8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M170 100V140" stroke="currentColor" stroke-width="4"/>
+<text x="150" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">o símbolo: seta e parede</text>
+<path class="wd" d="M34 112H124M176 112H286" stroke="#1f6bff" stroke-width="4" stroke-dasharray="6 18" stroke-linecap="round"/>
+<text x="20" y="196" font-size="14" font-weight="800" fill="currentColor">→ passa</text><text x="300" y="196" text-anchor="end" font-size="14" font-weight="800" fill="currentColor">← barrada</text>
+</svg>
+</div>
+</section>
+
+<h2 class="sec">1. Por dentro: a junção PN</h2>
+<p>O diodo é um pedacinho de <b>silício</b> (o mesmo material da areia, só que bem puro) com dois lados "temperados" de jeitos diferentes. O encontro dos dois lados se chama <b>junção</b>. Arraste a tensão e veja o que acontece lá dentro.</p>
+
+<div class="jx" id="jx">
+<svg id="jsvg" viewBox="0 0 600 270" role="img" aria-label="Animação da junção PN: lado P com buracos à esquerda, lado N com elétrons à direita, zona de depleção no meio">
+<rect x="40" y="40" width="260" height="160" fill="var(--pside)"/><rect x="300" y="40" width="260" height="160" fill="var(--nside)"/>
+<rect id="jzone" x="260" y="40" width="80" height="160" fill="var(--zone)" opacity=".9"/>
+<g id="jions"></g><g id="jparts"></g><g id="jfx"></g>
+<rect x="40" y="40" width="520" height="160" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<path d="M300 40V200" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="170" y="30" text-anchor="middle" font-size="20" font-weight="800">lado P (buracos)</text>
+<text x="430" y="30" text-anchor="middle" font-size="20" font-weight="800">lado N (elétrons)</text>
+<text id="jzlabel" x="300" y="222" text-anchor="middle" font-size="16" font-weight="800">muro</text>
+<path d="M40 120H12V250H250M350 250H588V120H560" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<rect x="250" y="236" width="100" height="28" rx="6" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/><text id="jbl" x="262" y="256" font-size="18" font-weight="800">+</text><text id="jbr" x="338" y="256" text-anchor="end" font-size="18" font-weight="800">−</text><text id="jbv" x="300" y="256" text-anchor="middle" font-size="15" font-weight="800">pilha</text>
+</svg>
+<div class="jrow">
+<label for="jr"><b>Tensão da pilha:</b> arraste de −5 V (ao contrário) até +5 V (a favor)
+<input id="jr" type="range" min="-5" max="5" step="0.1" value="0"></label>
+<output class="jv" id="jv" for="jr">0 V</output>
+</div>
+<div class="jbtns"><button data-v="-5">−5 V</button><button data-v="0">0 V</button><button data-v="0.4">+0,4 V</button><button data-v="1">+1 V</button><button data-v="5">+5 V</button>
+<button class="tg" id="jled" aria-pressed="false">Modo LED (solta luz)</button></div>
+<p class="jmsg" id="jmsg" aria-live="polite"></p>
+<div class="meter" aria-hidden="true"><i id="jmeter"></i></div>
+<p class="note" id="jcur" style="margin-top:6px"></p>
+<div class="legend"><span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="#1f6bff"/></svg> elétron (sobrando)</span><span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> buraco (lugar vazio)</span><span><svg width="18" height="18"><rect x="1" y="1" width="16" height="16" fill="var(--zone)"/></svg> muro (terra de ninguém)</span></div>
+</div>
+
+<div class="steps">
+<div class="card"><b>① Silício puro</b><p>Cada átomo segura seus elétrons de mãos dadas com os vizinhos. Ninguém sobra, ninguém falta: quase não conduz.</p></div>
+<div class="card"><b>② Lado N</b><p>Um tempero (fósforo) deixa <b>elétrons sobrando</b>. Eles ficam soltos, prontos para andar. N de <b>negativo</b>.</p></div>
+<div class="card"><b>③ Lado P</b><p>Outro tempero (boro) deixa <b>buracos</b>: lugares vazios onde cabe um elétron. P de <b>positivo</b>.</p></div>
+<div class="card"><b>④ O muro</b><p>Ao juntar os dois, elétrons da fronteira pulam e tapam os buracos do vizinho. Sobra uma faixa sem ninguém livre: a <b>terra de ninguém</b>. Ela empurra de volta quem tenta passar (uns 0,7 V).</p></div>
+<div class="card"><b>⑤ A pilha decide</b><p><b>A favor</b> (+ no P): empurra todos para o meio, o muro encolhe e some, a corrente corre. <b>Ao contrário</b>: puxa todos para as pontas, o muro engorda, nada passa.</p></div>
+</div>
+
+<h2 class="sec">2. O LED: um diodo que acende</h2>
+<div class="cards">
+<div class="card">
+<p>No LED, quando o elétron atravessa o muro e <b>cai num buraco</b>, ele perde energia, e essa energia sai como um <b>pinguinho de luz</b>. Ligue o <b>Modo LED</b> na animação de cima e veja.</p>
+<p>A cor depende do material: quanto maior o "tombo" do elétron, mais azulada a luz e maior o pedágio. Vermelho cobra ~1,8 V; verde ~2,2 V; azul e branco ~3 V.</p>
+<p>A perna <b>mais comprida</b> do LED é o + (anodo); o lado <b>chanfrado</b> é o − (catodo).</p>
+</div>
+<div class="card">
+<svg class="sch" viewBox="0 0 220 120" role="img" aria-label="Esquema: pilha de 6 V, resistor de 330 ohms e LED">
+<use href="#s-bat" transform="translate(30,60) rotate(90)"/><path class="w" d="M30 40V20H80M120 20H180V40M180 80V100H30V80"/>
+<use href="#s-res" transform="translate(100,20)"/><use href="#s-led" transform="translate(180,60) rotate(90)"/>
+<text x="48" y="64">6 V</text><text x="84" y="44">330 Ω</text><text x="140" y="64">~2 V</text></svg>
+<p>Sempre com um <b>resistor</b> na frente: ele limita a corrente. Sem ele, o LED puxa corrente demais e queima.</p>
+<a class="sbtn" data-sim="d-led" target="_blank" rel="noopener">Simular o LED com resistor</a>
+</div>
+</div>
+
+<h2 class="sec">3. Para que serve</h2>
+<p>Cada uso tem sua simulação no Falstad. Abra, leia as notas ①②③ e o "COMO OLHAR".</p>
+<div class="cards3">
+<div class="card"><h3>Proteção contra pilha invertida</h3>
+<svg class="sch" viewBox="0 0 260 115" role="img" aria-label="Esquema: pilha, diodo D11 em série e o resto do circuito">
+<use href="#s-bat" transform="translate(30,60) rotate(90)"/><path class="w" d="M30 40V20H90M130 20H200V40M200 80V100H30V80"/>
+<use href="#s-dio" transform="translate(110,20)"/><use href="#s-res" transform="translate(200,60) rotate(90)"/>
+<text x="98" y="8">D11</text><text x="48" y="64">pilhas</text><text x="212" y="58">resto</text><text x="212" y="72">do dado</text></svg>
+<p>Pilha certa: passa (o dado recebe ~5,4 V). Pilha ao contrário: a porta fecha e nada estraga. É o <b>D11</b> do dado.</p>
+<a class="sbtn" data-sim="d-protecao" target="_blank" rel="noopener">Simular</a></div>
+
+<div class="card"><h3>Retificador de meia onda</h3>
+<svg class="sch" viewBox="0 0 260 115" role="img" aria-label="Esquema: fonte alternada, diodo e carga; a saída só tem as metades de cima">
+<use href="#s-ac" transform="translate(30,60) rotate(90)"/><path class="w" d="M30 40V20H90M130 20H200V40M200 80V100H30V80"/>
+<use href="#s-dio" transform="translate(110,20)"/><use href="#s-res" transform="translate(200,60) rotate(90)"/>
+<path d="M216 66q6 -18 12 0h12q6 -18 12 0" stroke="var(--pinkd)" stroke-width="2.5" fill="none"/><text x="48" y="64">AC</text></svg>
+<p>A tomada é <b>AC</b>: a corrente vai e volta. O diodo deixa passar só a ida. É o primeiro passo dos carregadores.</p>
+<a class="sbtn" data-sim="d-meia" target="_blank" rel="noopener">Simular</a></div>
+
+<div class="card"><h3>Ponte de 4 diodos</h3>
+<svg class="sch" viewBox="0 0 260 160" role="img" aria-label="Esquema: ponte de quatro diodos ligando uma fonte alternada a uma carga">
+<use href="#s-ac" transform="translate(30,75) rotate(90)"/>
+<use href="#s-dio" transform="translate(110,45) rotate(-90)"/><use href="#s-dio" transform="translate(170,45) rotate(-90)"/>
+<use href="#s-dio" transform="translate(110,105) rotate(-90)"/><use href="#s-dio" transform="translate(170,105) rotate(-90)"/>
+<use href="#s-res" transform="translate(230,75) rotate(90)"/>
+<path class="w" d="M110 65V85M170 65V85M110 25V15H230V55M170 25V15M110 125V135H230V95M170 125V135M30 55V45H80V75H110M30 95V150H200V75H170"/>
+<circle class="dot" cx="110" cy="75" r="3.5"/><circle class="dot" cx="170" cy="75" r="3.5"/><circle class="dot" cx="170" cy="15" r="3.5"/><circle class="dot" cx="170" cy="135" r="3.5"/>
+<text x="240" y="14">+</text><text x="240" y="140">−</text></svg>
+<p>Com 4 diodos, a volta também é aproveitada: ela é virada para o mesmo lado. Nada se perde.</p>
+<a class="sbtn" data-sim="d-ponte" target="_blank" rel="noopener">Simular</a></div>
+
+<div class="card"><h3>As portinhas do dado (porta OU)</h3>
+<svg class="sch" viewBox="0 0 280 130" role="img" aria-label="Esquema: duas entradas A e B, cada uma com um diodo, juntas num LED">
+<path class="w" d="M30 30H90M130 30H170V100M30 100H90M130 100H170M170 65H200M240 65H255V80"/>
+<use href="#s-dio" transform="translate(110,30)"/><use href="#s-dio" transform="translate(110,100)"/>
+<use href="#s-res" transform="translate(220,65)"/><use href="#s-led" transform="translate(255,100) rotate(90)"/><use href="#s-gnd" transform="translate(255,120)"/>
+<circle class="dot" cx="170" cy="65" r="3.5"/><text x="12" y="34">A</text><text x="12" y="104">B</text></svg>
+<p>A <b>ou</b> B acende o LED. E o diodo não deixa a energia de A voltar para B: sem ele, seria um cabo de guerra. É assim que o dado escolhe as bolinhas.</p>
+<a class="sbtn" data-sim="d-ou" target="_blank" rel="noopener">Simular</a>
+<a class="sbtn" style="--c:#2fd08a" href="portinhas.html" target="_blank" rel="noopener">Ver as portinhas</a></div>
+
+<div class="card"><h3>LED com resistor</h3>
+<svg class="sch" viewBox="0 0 220 120" role="img" aria-label="Esquema: pilha, resistor e LED">
+<use href="#s-bat" transform="translate(30,60) rotate(90)"/><path class="w" d="M30 40V20H80M120 20H180V40M180 80V100H30V80"/>
+<use href="#s-res" transform="translate(100,20)"/><use href="#s-led" transform="translate(180,60) rotate(90)"/>
+<text x="48" y="64">6 V</text></svg>
+<p>O LED fica com ~2 V; o resto fica no resistor. Resistor menor, mais luz. LED virado: não acende.</p>
+<a class="sbtn" data-sim="d-led" target="_blank" rel="noopener">Simular</a></div>
+
+<div class="card"><h3>Zener: segura a tensão</h3>
+<svg class="sch" viewBox="0 0 300 120" role="img" aria-label="Esquema: fonte variável, resistor, diodo zener ao contrário e o aparelho">
+<use href="#s-bat" transform="translate(30,60) rotate(90)"/><path class="w" d="M30 40V20H70M110 20H230V40M160 20V40M160 80V100M230 80V100H30V80"/>
+<use href="#s-res" transform="translate(90,20)"/><use href="#s-zen" transform="translate(160,60) rotate(-90)"/><use href="#s-res" transform="translate(230,60) rotate(90)"/>
+<circle class="dot" cx="160" cy="20" r="3.5"/><circle class="dot" cx="160" cy="100" r="3.5"/>
+<text x="48" y="64">8–12 V</text><text x="170" y="64">5,6 V</text><text x="242" y="64">aparelho</text></svg>
+<p>Um diodo especial, ligado <b>ao contrário</b>. Acima de 5,6 V ele abre e joga o excesso fora: a saída fica parada, mesmo com a entrada balançando.</p>
+<a class="sbtn" data-sim="d-zener" target="_blank" rel="noopener">Simular</a></div>
+</div>
+
+<div class="card dado sec">
+<h3>No dado eletrônico</h3>
+<p><b>D11</b> fica logo depois das pilhas: se alguém colocar as pilhas ao contrário, ele fecha a porta e salva os chips.</p>
+<p>Os diodos das <b>portinhas</b> ligam as saídas do contador aos grupos de LEDs da face. Cada saída pode acender vários grupos, mas a energia nunca volta por onde não deve.</p>
+</div>
+
+<h2 class="sec">4. Um pouco de história</h2>
+<ol class="tl">
+<li><span class="yr">1874</span><p><b>Ferdinand Braun</b> percebe que alguns cristais deixam a corrente passar melhor para um lado do que para o outro.</p></li>
+<li><span class="yr">1904</span><p><b>John Ambrose Fleming</b> inventa a <b>válvula diodo</b>: uma lâmpada com um fio quente e uma placa. Os elétrons saem do fio quente e só vão para a placa, nunca o contrário. Servia para captar rádio.</p></li>
+<li><span class="yr">1906</span><p>O <b>rádio de cristal</b>: uma pedrinha de galena tocada por um fio fininho, o "<b>bigode de gato</b>". Era preciso caçar o ponto certo do cristal, mas o rádio funcionava sem pilha! (Greenleaf Pickard patenteia o detector de cristal de silício.)</p></li>
+<li><span class="yr">1940</span><p><b>Russell Ohl</b>, nos Laboratórios Bell, descobre a <b>junção PN</b> num pedaço de silício rachado: de um lado da rachadura havia um tempero, do outro lado outro. É o diodo moderno, e o caminho para o transistor (1947).</p></li>
+<li><span class="yr">1962</span><p><b>Nick Holonyak</b> cria o primeiro <b>LED de luz visível</b> (vermelho). Depois vieram o amarelo e o verde.</p></li>
+<li><span class="yr">1993</span><p><b>Shuji Nakamura</b> (depois do trabalho de Akasaki e Amano) faz o <b>LED azul</b> brilhante. Com ele veio o LED branco das lâmpadas de casa. Os três ganharam o <b>Prêmio Nobel de Física de 2014</b>.</p></li>
+</ol>
+
+</div></main>
+
+<script>
+const SIM=/*SIM*/{"d-protecao": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3Cv%20x%3D%220%20320%200%20192%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%226%22%2F%3E%0A%3Cw%20x%3D%220%20192%200%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%220%20128%2064%20128%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%2264%20128%20128%20128%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cw%20x%3D%22128%20128%20160%20128%22%20f%3D%220%22%2F%3E%0A%3CAmmeter%20x%3D%22160%20128%20160%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cr%20x%3D%22160%20192%20160%20256%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cw%20x%3D%22160%20256%20160%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20320%200%20320%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%220%20320%200%20336%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20192%20224%20192%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22224%20192%20224%20256%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%22224%20256%20160%20256%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%220%2060%20200%2060%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22PILHA%20CERTA%22%2F%3E%0A%3Cv%20x%3D%22320%20192%20320%20320%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%226%22%2F%3E%0A%3Cw%20x%3D%22320%20192%20320%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22320%20128%20384%20128%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22384%20128%20448%20128%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cw%20x%3D%22448%20128%20480%20128%22%20f%3D%220%22%2F%3E%0A%3CAmmeter%20x%3D%22480%20128%20480%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cr%20x%3D%22480%20192%20480%20256%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cw%20x%3D%22480%20256%20480%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22480%20320%20320%20320%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22320%20320%20320%20336%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22480%20192%20544%20192%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22544%20192%20544%20256%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20256%20480%20256%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22320%2060%20520%2060%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22INVERTIDA%20%2B%20DIODO%22%2F%3E%0A%3Cv%20x%3D%22640%20192%20640%20320%22%20f%3D%220%22%20wf%3D%220%22%20fr%3D%2250%22%20maxv%3D%226%22%2F%3E%0A%3Cw%20x%3D%22640%20192%20640%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22640%20128%20704%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22704%20128%20768%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22768%20128%20800%20128%22%20f%3D%220%22%2F%3E%0A%3CAmmeter%20x%3D%22800%20128%20800%20192%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3Cr%20x%3D%22800%20192%20800%20256%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cw%20x%3D%22800%20256%20800%20320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22800%20320%20640%20320%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22640%20320%20640%20336%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22800%20192%20864%20192%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22864%20192%20864%20256%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%22864%20256%20800%20256%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22640%2060%20840%2060%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22INVERTIDA%20SEM%20DIODO%22%2F%3E%0A%3Cx%20x%3D%22-420%20-200%20-220%20-200%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22PROTE%C3%87%C3%83O%20%28o%20D11%20do%20dado%29%22%2F%3E%0A%3Cx%20x%3D%22-420%20-176%20-220%20-176%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20O%20resistor%20faz%20o%20papel%20do%20resto%20do%22%2F%3E%0A%3Cx%20x%3D%22-420%20-152%20-220%20-152%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20dado%20%28os%20chips%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-128%20-220%20-128%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Pilha%20certa%3A%20o%20diodo%20deixa%20passar.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-104%20-220%20-104%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20O%20circuito%20recebe%20~5%2C4%20V%20%280%2C6%20V%22%2F%3E%0A%3Cx%20x%3D%22-420%20-80%20-220%20-80%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20ficam%20no%20diodo%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-56%20-220%20-56%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Pilha%20invertida%3A%20o%20diodo%20fecha%20a%22%2F%3E%0A%3Cx%20x%3D%22-420%20-32%20-220%20-32%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20porta.%20Nada%20passa%3A%200%20V%2C%20nada%20estraga.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-8%20-220%20-8%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20Sem%20o%20diodo%2C%20a%20corrente%20vai%20AO%22%2F%3E%0A%3Cx%20x%3D%22-420%2016%20-220%2016%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20CONTR%C3%81RIO%20%28-6%20V%29%3A%20isso%20queima%20chips.%22%2F%3E%0A%3Cx%20x%3D%22-420%20380%20-220%20380%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20compare%20os%20amper%C3%ADmetros%22%2F%3E%0A%3Cx%20x%3D%22-420%20404%20-220%20404%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22e%20os%20volt%C3%ADmetros%20das%20tr%C3%AAs%20colunas.%22%2F%3E%0A%3C%2Fcir%3E%0A", "d-meia": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%225e-05%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%20192%2096%20128%22%20f%3D%220%22%20wf%3D%221%22%20fr%3D%2250%22%20maxv%3D%226%22%20bias%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20192%20160%20192%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22160%20192%20224%20192%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cw%20x%3D%22224%20192%20288%20192%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22288%20192%20288%20256%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cg%20x%3D%22288%20256%20288%20272%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%20192%20384%20192%22%20f%3D%220%22%2F%3E%0A%3Cs%20x%3D%22384%20192%20384%20256%22%20f%3D%220%22%20p%3D%221%22%20lab%3D%22F%22%20key%3D%22f%22%2F%3E%0A%3Cc%20x%3D%22384%20256%20384%20320%22%20f%3D%220%22%20c%3D%220.0001%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cg%20x%3D%22384%20320%20384%20336%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22-420%20-200%20-220%20-200%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22MEIA%20ONDA%22%2F%3E%0A%3Cx%20x%3D%22-420%20-176%20-220%20-176%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20A%20tomada%20%C3%A9%20AC%3A%20a%20tens%C3%A3o%20sobe%20e%22%2F%3E%0A%3Cx%20x%3D%22-420%20-152%20-220%20-152%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20desce%2C%20vira%20%2B%20e%20vira%20-.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-128%20-220%20-128%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20O%20diodo%20s%C3%B3%20deixa%20passar%20a%20metade%20%2B.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-104%20-220%20-104%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20A%20metade%20-%20%C3%A9%20barrada.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-80%20-220%20-80%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20A%20sa%C3%ADda%20fica%20aos%20pulinhos%2C%20s%C3%B3%20para%22%2F%3E%0A%3Cx%20x%3D%22-420%20-56%20-220%20-56%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20um%20lado%20%28e%20~0%2C6%20V%20mais%20baixa%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-32%20-220%20-32%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20Tecla%20F%20liga%20o%20capacitor%20%28balde%29%3A%22%2F%3E%0A%3Cx%20x%3D%22-420%20-8%20-220%20-8%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20ele%20enche%20nos%20pulos%20e%20segura%20o%22%2F%3E%0A%3Cx%20x%3D%22-420%2016%20-220%2016%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20n%C3%ADvel%20no%20meio.%20A%20sa%C3%ADda%20fica%20quase%20lisa.%22%2F%3E%0A%3Cx%20x%3D%22-420%20400%20-220%20400%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20compare%20os%20dois%20gr%C3%A1ficos.%22%2F%3E%0A%3Cx%20x%3D%22-420%20424%20-220%20424%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22Depois%20tecle%20F%20e%20veja%20a%20sa%C3%ADda%20alisar.%22%2F%3E%0A%3Co%20en%3D%220%22%20sp%3D%228%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22ENTRADA%3A%20sobe%20e%20desce%20%28AC%29%22%3E%3Cp%20v%3D%220%22%20sc%3D%221%22%2F%3E%3C%2Fo%3E%0A%3Co%20en%3D%224%22%20sp%3D%228%22%20f%3D%22x2%22%20p%3D%221%22%20x%3D%22SA%C3%8DDA%3A%20s%C3%B3%20as%20metades%20de%20cima%22%3E%3Cp%20v%3D%220%22%20sc%3D%221%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A", "d-ponte": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%225e-05%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3Cv%20x%3D%2296%20288%2096%20224%22%20f%3D%220%22%20wf%3D%221%22%20fr%3D%2250%22%20maxv%3D%226%22%2F%3E%0A%3Cw%20x%3D%2296%20224%20160%20224%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20224%20160%20256%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20256%20224%20256%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20288%20272%20288%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22272%20288%20272%20256%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22272%20256%20320%20256%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22224%20256%20224%20192%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cw%20x%3D%22224%20192%20224%20128%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22320%20256%20320%20192%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cw%20x%3D%22320%20192%20320%20128%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22224%20384%20224%20320%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cw%20x%3D%22224%20320%20224%20256%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22320%20384%20320%20320%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cw%20x%3D%22320%20320%20320%20256%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22224%20128%20320%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22320%20128%20448%20128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22448%20128%20448%20224%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22448%20224%20448%20288%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cw%20x%3D%22448%20288%20448%20384%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22448%20384%20320%20384%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22320%20384%20224%20384%22%20f%3D%220%22%2F%3E%0A%3Cg%20x%3D%22448%20384%20448%20400%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22448%20128%20544%20128%22%20f%3D%220%22%2F%3E%0A%3Cs%20x%3D%22544%20128%20544%20192%22%20f%3D%220%22%20p%3D%221%22%20lab%3D%22F%22%20key%3D%22f%22%2F%3E%0A%3Cc%20x%3D%22544%20192%20544%20256%22%20f%3D%220%22%20c%3D%220.0001%22%20iv%3D%220%22%20sr%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20256%20544%20384%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22544%20384%20448%20384%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22-420%20-200%20-220%20-200%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22PONTE%20DE%204%20DIODOS%20%28onda%20completa%29%22%2F%3E%0A%3Cx%20x%3D%22-420%20-176%20-220%20-176%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Quando%20a%20entrada%20%C3%A9%20%2B%2C%20dois%20diodos%22%2F%3E%0A%3Cx%20x%3D%22-420%20-152%20-220%20-152%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20abrem%20caminho.%20Quando%20%C3%A9%20-%2C%20abrem%22%2F%3E%0A%3Cx%20x%3D%22-420%20-128%20-220%20-128%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20os%20outros%20dois.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-104%20-220%20-104%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Nos%20dois%20casos%20a%20corrente%20passa%20no%22%2F%3E%0A%3Cx%20x%3D%22-420%20-80%20-220%20-80%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20resistor%20NO%20MESMO%20SENTIDO.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-56%20-220%20-56%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20A%20metade%20-%20%C3%A9%20virada%20para%20cima%3A%20nada%22%2F%3E%0A%3Cx%20x%3D%22-420%20-32%20-220%20-32%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20se%20perde%20%28s%C3%B3%20~1%20V%3A%202%20diodos%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-8%20-220%20-8%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20Tecla%20F%3A%20capacitor%20%28balde%29%20alisa.%22%2F%3E%0A%3Cx%20x%3D%22-420%20400%20-220%20400%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20a%20sa%C3%ADda%20tem%20o%20dobro%20de%22%2F%3E%0A%3Cx%20x%3D%22-420%20424%20-220%20424%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22pulinhos%20da%20meia%20onda.%20Tecle%20F.%22%2F%3E%0A%3Co%20en%3D%220%22%20sp%3D%228%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22ENTRADA%3A%20sobe%20e%20desce%20%28AC%29%22%3E%3Cp%20v%3D%220%22%20sc%3D%221%22%2F%3E%3C%2Fo%3E%0A%3Co%20en%3D%2218%22%20sp%3D%228%22%20f%3D%22x2%22%20p%3D%221%22%20x%3D%22SA%C3%8DDA%3A%20todas%20as%20metades%20para%20cima%22%3E%3Cp%20v%3D%220%22%20sc%3D%221%22%2F%3E%3C%2Fo%3E%0A%3C%2Fcir%3E%0A", "d-ou": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%225%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%2096%2096%2064%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%225%22%2F%3E%0A%3Cs%20x%3D%2296%2096%20160%2096%22%20f%3D%220%22%20p%3D%221%22%20lab%3D%22A%22%20key%3D%22a%22%2F%3E%0A%3Cw%20x%3D%22160%2096%20224%2096%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22224%2096%20224%20160%22%20f%3D%220%22%20r%3D%22330%22%2F%3E%0A%3CLED%20x%3D%22224%20160%20224%20208%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22224%20208%20224%20224%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22224%2096%20288%2096%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22288%2096%20352%2096%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cw%20x%3D%22352%2096%20416%2096%22%20f%3D%220%22%2F%3E%0A%3CR%20x%3D%2296%20288%2096%20256%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%225%22%2F%3E%0A%3Cs%20x%3D%2296%20288%20160%20288%22%20f%3D%220%22%20p%3D%221%22%20lab%3D%22B%22%20key%3D%22b%22%2F%3E%0A%3Cw%20x%3D%22160%20288%20224%20288%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22224%20288%20224%20352%22%20f%3D%220%22%20r%3D%22330%22%2F%3E%0A%3CLED%20x%3D%22224%20352%20224%20400%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22224%20400%20224%20416%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22224%20288%20288%20288%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22288%20288%20352%20288%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cw%20x%3D%22352%20288%20416%20288%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22416%20288%20416%2096%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22416%2096%20480%2096%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22480%2096%20480%20160%22%20f%3D%220%22%20r%3D%22330%22%2F%3E%0A%3CLED%20x%3D%22480%20160%20480%20208%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22480%20208%20480%20224%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%2224%2040%20224%2040%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22LED%20A%22%2F%3E%0A%3Cx%20x%3D%2224%20232%20224%20232%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22LED%20B%22%2F%3E%0A%3Cx%20x%3D%22448%2040%20648%2040%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22SA%C3%8DDA%22%2F%3E%0A%3Cx%20x%3D%22-420%20-200%20-220%20-200%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22PORTA%20OU%20%28as%20portinhas%20do%20dado%29%22%2F%3E%0A%3Cx%20x%3D%22-420%20-176%20-220%20-176%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20Cada%20chave%20acende%20o%20seu%20LED%20e%2C%22%2F%3E%0A%3Cx%20x%3D%22-420%20-152%20-220%20-152%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20pelo%20diodo%2C%20o%20LED%20da%20SA%C3%8DDA.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-128%20-220%20-128%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20A%20OU%20B%20ligada%3A%20a%20sa%C3%ADda%20acende.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-104%20-220%20-104%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20O%20diodo%20%C3%A9%20uma%20catraca%3A%20a%20energia%22%2F%3E%0A%3Cx%20x%3D%22-420%20-80%20-220%20-80%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20vai%20de%20A%20para%20a%20sa%C3%ADda%2C%20mas%20n%C3%A3o%22%2F%3E%0A%3Cx%20x%3D%22-420%20-56%20-220%20-56%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20volta%20para%20o%20lado%20do%20B.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-32%20-220%20-32%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20Sem%20os%20diodos%2C%20ligar%20A%20acenderia%22%2F%3E%0A%3Cx%20x%3D%22-420%20-8%20-220%20-8%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20tamb%C3%A9m%20o%20LED%20B%20%28cabo%20de%20guerra%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20400%20-220%20400%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20TESTAR%3A%20teclas%20A%20e%20B%20ligam%20e%22%2F%3E%0A%3Cx%20x%3D%22-420%20424%20-220%20424%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22desligam%20as%20chaves.%20Repare%20que%20o%20LED%20B%22%2F%3E%0A%3Cx%20x%3D%22-420%20448%20-220%20448%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22fica%20apagado%20quando%20s%C3%B3%20A%20est%C3%A1%20ligada.%22%2F%3E%0A%3C%2Fcir%3E%0A", "d-led": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.0001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%226%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%2096%2096%2064%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%2296%2096%2096%20160%22%20f%3D%220%22%20r%3D%22330%22%2F%3E%0A%3CAmmeter%20x%3D%2296%20160%2096%20224%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%2F%3E%0A%3CLED%20x%3D%2296%20224%2096%20288%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%2296%20288%2096%20304%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%2296%20224%20160%20224%22%20f%3D%220%22%2F%3E%0A%3Cp%20x%3D%22160%20224%20160%20288%22%20f%3D%221%22%20me%3D%220%22%20sc%3D%220%22%20re%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20288%2096%20288%22%20f%3D%220%22%2F%3E%0A%3CR%20x%3D%22320%2096%20320%2064%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%226%22%2F%3E%0A%3Cr%20x%3D%22320%2096%20320%20160%22%20f%3D%220%22%20r%3D%22330%22%2F%3E%0A%3CLED%20x%3D%22320%20224%20320%20160%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%22320%20224%20320%20240%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%2220%2040%20220%2040%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22LED%20certo%22%2F%3E%0A%3Cx%20x%3D%22280%2040%20480%2040%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22LED%20virado%22%2F%3E%0A%3Cx%20x%3D%22-420%20-200%20-220%20-200%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22LED%20COM%20RESISTOR%22%2F%3E%0A%3Cx%20x%3D%22-420%20-176%20-220%20-176%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20O%20LED%20%C3%A9%20um%20diodo%20que%20solta%20luz.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-152%20-220%20-152%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20Ele%20%27come%27%20~2%20V%20%28volt%C3%ADmetro%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-128%20-220%20-128%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20O%20resto%20%286%20-%202%20%3D%204%20V%29%20fica%20no%22%2F%3E%0A%3Cx%20x%3D%22-420%20-104%20-220%20-104%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20resistor%2C%20que%20limita%20a%20corrente.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-80%20-220%20-80%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Resistor%20menor%20%3D%20mais%20corrente%20%3D%22%2F%3E%0A%3Cx%20x%3D%22-420%20-56%20-220%20-56%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20mais%20brilho%20%28e%20mais%20calor%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-32%20-220%20-32%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20LED%20virado%20ao%20contr%C3%A1rio%3A%20porta%22%2F%3E%0A%3Cx%20x%3D%22-420%20-8%20-220%20-8%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20fechada%2C%20n%C3%A3o%20acende.%22%2F%3E%0A%3Cx%20x%3D%22-420%20400%20-220%20400%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20TESTAR%3A%20mova%20%27Resistor%20do%20LED%27%22%2F%3E%0A%3Cx%20x%3D%22-420%20424%20-220%20424%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%28%C3%A0%20direita%29.%20Veja%20o%20amper%C3%ADmetro%20e%20o%22%2F%3E%0A%3Cx%20x%3D%22-420%20448%20-220%20448%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22brilho%20mudarem%3B%20o%20volt%C3%ADmetro%20quase%20n%C3%A3o.%22%2F%3E%0A%3Cadj%20e%3D%221%22%20ei%3D%220%22%20en%3D%22Resistance%20%28ohms%29%22%20mn%3D%22100%22%20mx%3D%222200%22%20st%3D%22Resistor%20do%20LED%22%2F%3E%0A%3C%2Fcir%3E%0A", "d-zener": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%2212%22%20mts%3D%225e-11%22%3E%0A%3CR%20x%3D%2296%20192%2096%20128%22%20f%3D%220%22%20wf%3D%221%22%20fr%3D%221%22%20maxv%3D%222%22%20bias%3D%2210%22%2F%3E%0A%3Cw%20x%3D%2296%20192%20160%20192%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22160%20192%20224%20192%22%20f%3D%220%22%20r%3D%22220%22%2F%3E%0A%3Cw%20x%3D%22224%20192%20288%20192%22%20f%3D%220%22%2F%3E%0A%3Cz%20x%3D%22288%20256%20288%20192%22%20f%3D%222%22%20mo%3D%22default-zener%22%2F%3E%0A%3Cg%20x%3D%22288%20256%20288%20272%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%20192%20384%20192%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22384%20192%20384%20256%22%20f%3D%220%22%20r%3D%221000%22%2F%3E%0A%3Cg%20x%3D%22384%20256%20384%20272%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22-420%20-200%20-220%20-200%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22ZENER%20%28segura%20a%20tens%C3%A3o%29%22%2F%3E%0A%3Cx%20x%3D%22-420%20-176%20-220%20-176%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A0%20O%20zener%20fica%20ao%20contr%C3%A1rio.%20At%C3%A9%205%2C6%20V%22%2F%3E%0A%3Cx%20x%3D%22-420%20-152%20-220%20-152%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20ele%20n%C3%A3o%20deixa%20passar%20nada.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-128%20-220%20-128%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A1%20Acima%20de%205%2C6%20V%20ele%20abre%20e%20escoa%22%2F%3E%0A%3Cx%20x%3D%22-420%20-104%20-220%20-104%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20o%20excesso%20para%20o%20terra.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-80%20-220%20-80%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A2%20Por%20isso%20a%20sa%C3%ADda%20fica%20em%20~5%2C6%20V%2C%22%2F%3E%0A%3Cx%20x%3D%22-420%20-56%20-220%20-56%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20mesmo%20com%20a%20entrada%20balan%C3%A7ando.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-32%20-220%20-32%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%E2%91%A3%20O%20resistor%20de%20220%20%27gasta%27%20a%22%2F%3E%0A%3Cx%20x%3D%22-420%20-8%20-220%20-8%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22%20%20%20diferen%C3%A7a.%22%2F%3E%0A%3Cx%20x%3D%22-420%20400%20-220%20400%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22COMO%20OLHAR%3A%20a%20entrada%20sobe%20e%20desce%3B%22%2F%3E%0A%3Cx%20x%3D%22-420%20424%20-220%20424%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22a%20sa%C3%ADda%20fica%20reta.%20Mova%20%27Aparelho%27.%22%2F%3E%0A%3Co%20en%3D%220%22%20sp%3D%2264%22%20f%3D%22x2%22%20p%3D%220%22%20x%3D%22ENTRADA%3A%20balan%C3%A7a%20de%208%20a%2012%20V%22%3E%3Cp%20v%3D%220%22%20sc%3D%222%22%2F%3E%3C%2Fo%3E%0A%3Co%20en%3D%227%22%20sp%3D%2264%22%20f%3D%22x2%22%20p%3D%221%22%20x%3D%22SA%C3%8DDA%3A%20fica%20parada%20em%20~5%2C6%20V%22%3E%3Cp%20v%3D%220%22%20sc%3D%222%22%2F%3E%3C%2Fo%3E%0A%3Cadj%20e%3D%227%22%20ei%3D%220%22%20en%3D%22Resistance%20%28ohms%29%22%20mn%3D%22680%22%20mx%3D%2210000%22%20st%3D%22Aparelho%20%28carga%29%22%2F%3E%0A%3C%2Fcir%3E%0A"}/*SIM*/;
+document.querySelectorAll('[data-sim]').forEach(a=>{if(SIM[a.dataset.sim])a.href=SIM[a.dataset.sim];else a.remove()});
+
+/* ---------- junção PN animada ---------- */
+{const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+ const L=40,R=560,J=300,T=48,B=192,N=34;
+ const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e};
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ let V=0,led=false;
+ const ions=[];for(let x=J-114;x<J+120;x+=12)for(let y=58;y<190;y+=22){if(x===J)continue;const g=mk('g',{opacity:0},$('jions'));
+   mk('circle',{cx:x,cy:y,r:7,fill:x<J?'#e0569a':'#5d8cff',opacity:.35},g);mk('path',{d:x<J?`M${x-4} ${y}h8`:`M${x-4} ${y}h8M${x} ${y-4}v8`,stroke:'var(--ink)','stroke-width':2},g);ions.push({x,g})}
+ const holes=[],els=[];
+ for(let i=0;i<N;i++){holes.push({x:rnd(L+8,J-40),y:rnd(T,B),e:mk('circle',{r:6.5,fill:'none',stroke:'var(--ink)','stroke-width':2.4},$('jparts'))});
+   els.push({x:rnd(J+40,R-8),y:rnd(T,B),e:mk('circle',{r:6.5,fill:'#1f6bff'},$('jparts'))})}
+ const fx=[];
+ const Vb=()=>led?1.9:0.7;
+ const width=()=>V>=Vb()?2:Math.min(118,40*Math.sqrt((Vb()-V)/Vb()));
+ const cur=()=>V<=Vb()-0.3?0:Math.min(1,(V-(Vb()-0.3))/1.6);
+ const fmt=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',').replace(',0','')+' V';
+ function ui(){const d=width(),I=cur();
+  $('jv').textContent=fmt(V);$('jzone').setAttribute('x',J-d);$('jzone').setAttribute('width',2*d);
+  $('jzlabel').textContent=d<6?'muro: sumiu!':d>70?'muro: largo':d>34?'muro':'muro: fino';
+  ions.forEach(o=>o.g.setAttribute('opacity',Math.abs(o.x-J)<d?1:0));
+  $('jbl').textContent=V<0?'−':'+';$('jbr').textContent=V<0?'+':'−';$('jbv').textContent=fmt(V);
+  $('jmeter').style.width=(I*100)+'%';
+  const vb=led?'2 V':'0,7 V';
+  $('jmsg').textContent=V<-0.05?'Ao contrário: a pilha puxa todos para as pontas. O muro engorda e ninguém passa.'
+   :V<Vb()-0.3?'Empurrando pouco: o muro afina, mas ainda segura. Nada passa.'
+   :V<Vb()?'Quase! O muro está fininho, passa um tiquinho de corrente.'
+   :`Passou de ${vb}: o muro sumiu e a corrente corre!`+(led?' Cada elétron que cai num buraco solta luz.':'');
+  $('jcur').textContent='Corrente: '+(I===0?'zero (porta fechada)':I<0.25?'pouquinha':I<0.7?'boa':'forte')+'. Os elétrons andam do N para o P; os buracos, do P para o N.'}
+ function boom(x,y){const c=mk('circle',{cx:x,cy:y,r:4,fill:led?'#ff3b6b':'#ffd400',opacity:.9},$('jfx'));fx.push({c,x,y,t:0,ph:led})}
+ let last=performance.now();
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function step(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const d=width(),I=cur(),sp=I*170,jit=still?0:0.6;
+  for(const h of holes){h.x+=sp*dt+rnd(-jit,jit);h.y+=rnd(-jit,jit);const max=I>0.05?J+14:J-d-8;if(h.x>max)h.x+=(max-h.x)*0.25;if(h.x<L+8)h.x=L+8}
+  for(const e of els){e.x-=sp*dt+rnd(-jit,jit);e.y+=rnd(-jit,jit);const min=I>0.05?J-14:J+d+8;if(e.x<min)e.x+=(min-e.x)*0.25;if(e.x>R-8)e.x=R-8}
+  if(I>0.05){for(const e of els){if(e.x<J+6){let bi=-1,bx=-1;holes.forEach((h,i)=>{if(h.x>bx){bx=h.x;bi=i}});const h=holes[bi];
+     if(h.x>J-30){boom((e.x+h.x)/2,(e.y+h.y)/2);e.x=R-8;e.y=rnd(T,B);h.x=L+8;h.y=rnd(T,B)}}}
+   for(const h of holes){if(h.x>J-6){let bi=-1,bx=1e9;els.forEach((e,i)=>{if(e.x<bx){bx=e.x;bi=i}});const e=els[bi];
+     if(e.x<J+30){boom((e.x+h.x)/2,(e.y+h.y)/2);e.x=R-8;e.y=rnd(T,B);h.x=L+8;h.y=rnd(T,B)}}}}
+  for(const p of [...holes,...els]){p.y=Math.max(T,Math.min(B,p.y));p.e.setAttribute('cx',p.x.toFixed(1));p.e.setAttribute('cy',p.y.toFixed(1))}
+  for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.t+=dt;
+   if(f.ph){f.c.setAttribute('cy',(f.y-f.t*160).toFixed(1));f.c.setAttribute('r',5);f.c.setAttribute('opacity',Math.max(0,1-f.t/0.9))}
+   else{f.c.setAttribute('r',(4+f.t*40).toFixed(1));f.c.setAttribute('opacity',Math.max(0,.8-f.t*2.4))}
+   if(f.t>0.9){f.c.remove();fx.splice(i,1)}}
+  requestAnimationFrame(step)}
+ $('jr').addEventListener('input',e=>{V=+e.target.value;ui()});
+ document.querySelectorAll('#jx [data-v]').forEach(b=>b.addEventListener('click',()=>{V=+b.dataset.v;$('jr').value=V;ui()}));
+ $('jled').addEventListener('click',()=>{led=!led;$('jled').setAttribute('aria-pressed',led);ui()});
+ ui();requestAnimationFrame(step);}
+</script>
+<!--KIT:foot--><footer class="k-foot"><div class="k-in2"><h2>Continue explorando</h2><div class="k-tiles"><a class="k-tile" href="index.html" style="--kc:#ff6b5e"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="33" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="15" cy="33" r="4.2" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#fff"/></svg><span><b>Peças e blocos</b><small>As 9 peças e os 6 blocos do dado.</small></span></a><a class="k-tile" href="resistor.html" style="--kc:#ffbf00"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h9M37 24h9" stroke="#9a9aa8" stroke-width="4" stroke-linecap="round"/><rect x="10" y="16" width="28" height="16" rx="7" fill="#e9c98f" stroke="#1d1d27" stroke-width="3"/><path d="M17 16v16M23 16v16" stroke="#7b4a2a" stroke-width="3.5"/><path d="M29 16v16" stroke="#d7261e" stroke-width="3.5"/><path d="M34 16v16" stroke="#c9a227" stroke-width="3"/></svg><span><b>O resistor de perto</b><small>Cores, série, paralelo e divisor.</small></span></a><a class="k-tile" href="capacitor.html" style="--kc:#4fa3ff"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="30" rx="6" fill="#2f6fde" stroke="#1d1d27" stroke-width="3"/><path d="M18 8v22" stroke="#cfe0ff" stroke-width="3"/><path d="M20 34v11M28 34v8" stroke="#9a9aa8" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>O capacitor de perto</b><small>O balde que enche e esvazia.</small></span></a><a class="k-tile" href="transistor.html" style="--kc:#8f7bff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 22a12 12 0 0 1 24 0v8H12z" fill="#2b2b36"/><path d="M17 30v14M24 30v14M31 30v14" stroke="#9a9aa8" stroke-width="3.5" stroke-linecap="round"/><text x="24" y="27" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">NPN</text></svg><span><b>O transistor</b><small>A torneira que virou cérebro.</small></span></a><a class="k-tile" href="portinhas.html" style="--kc:#2fd08a"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24h42" stroke="#1d1d27" stroke-width="3.5"/><path d="M15 12v24l18-12z" fill="#10a866" stroke="#1d1d27" stroke-width="3"/><path d="M33 12v24" stroke="#1d1d27" stroke-width="4"/></svg><span><b>As portinhas</b><small>Como o dado escolhe as bolinhas.</small></span></a></div><a class="k-back" href="index.html">← Voltar para o início</a></div></footer><!--/KIT:foot--><!--KIT:js--><script>/* KIT: no site (GitHub Pages ou servidor local) cada link do Falstad ganha "Simular aqui", que abre o
+   simulador dentro da página; o link original vira "Tela cheia". Na claude.ai não faz nada (iframe bloqueado). */
+{const site=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+ let open=null;
+ function close(){if(!open)return;open.panel.remove();open.btn.setAttribute('aria-expanded','false');open.btn.lastChild.textContent=open.label;open=null}
+ function toggle(a,btn,label){if(open&&open.btn===btn){close();return}close();
+  let box=a.parentElement;   // ancestral mais de fora que está numa grade: o painel entra depois dele, na linha toda
+  for(let e=a;e&&e.parentElement&&e.parentElement!==document.body;e=e.parentElement)if(getComputedStyle(e.parentElement).display==='grid')box=e;
+  const panel=document.createElement('div');panel.className='k-emb';
+  panel.innerHTML='<p>Clique no desenho antes de usar as teclas do teclado.</p>';
+  const f=document.createElement('iframe');f.src=a.href;f.title='Simulador: '+label;f.allow='autoplay';panel.appendChild(f);
+  box.after(panel);btn.setAttribute('aria-expanded','true');btn.lastChild.textContent='Fechar simulador';open={btn,panel,label};
+  panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
+ function deco(){document.querySelectorAll('a[href*="falstad.com/circuit/circuitjs.html?"]:not([data-k])').forEach(a=>{
+  a.dataset.k=1;const label=a.textContent.trim()||'Simular';
+  const b=document.createElement('button');b.type='button';b.className='sbtn';b.setAttribute('aria-expanded','false');
+  if(a.style.cssText)b.style.cssText=a.style.cssText;b.append(document.createTextNode(label));
+  b.addEventListener('click',()=>toggle(a,b,label));
+  a.before(b);a.textContent='';a.className='sbtn k-ghost k-icon';a.title='Abrir em tela cheia (nova aba)';a.setAttribute('aria-label',label+': abrir em tela cheia')})}
+ if(site){deco();const mo=new MutationObserver(deco);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}}
+</script><!--/KIT:js--></body>
+</html>

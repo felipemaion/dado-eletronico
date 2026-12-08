@@ -1,0 +1,40 @@
+<cir f="1" ts="0.0001" ic="10.2" cb="50" pb="50" vr="5" mts="5e-11">
+<R x="96 96 96 64" f="0" wf="0" maxv="5"/>
+<s x="96 96 160 96" f="0" p="1" lab="A" key="a"/>
+<w x="160 96 224 96" f="0"/>
+<r x="224 96 224 160" f="0" r="330"/>
+<LED x="224 160 224 208" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="224 208 224 224" f="0"/>
+<w x="224 96 288 96" f="0"/>
+<d x="288 96 352 96" f="2" mo="default"/>
+<w x="352 96 416 96" f="0"/>
+<R x="96 288 96 256" f="0" wf="0" maxv="5"/>
+<s x="96 288 160 288" f="0" p="1" lab="B" key="b"/>
+<w x="160 288 224 288" f="0"/>
+<r x="224 288 224 352" f="0" r="330"/>
+<LED x="224 352 224 400" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="224 400 224 416" f="0"/>
+<w x="224 288 288 288" f="0"/>
+<d x="288 288 352 288" f="2" mo="default"/>
+<w x="352 288 416 288" f="0"/>
+<w x="416 288 416 96" f="0"/>
+<w x="416 96 480 96" f="0"/>
+<r x="480 96 480 160" f="0" r="330"/>
+<LED x="480 160 480 208" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
+<g x="480 208 480 224" f="0"/>
+<x x="24 40 224 40" f="4" si="16" te="LED A"/>
+<x x="24 232 224 232" f="4" si="16" te="LED B"/>
+<x x="448 40 648 40" f="4" si="16" te="SAÍDA"/>
+<x x="-420 -200 -220 -200" f="4" si="18" te="PORTA OU (as portinhas do dado)"/>
+<x x="-420 -176 -220 -176" f="4" si="18" te="① Cada chave acende o seu LED e,"/>
+<x x="-420 -152 -220 -152" f="4" si="18" te="   pelo diodo, o LED da SAÍDA."/>
+<x x="-420 -128 -220 -128" f="4" si="18" te="② A OU B ligada: a saída acende."/>
+<x x="-420 -104 -220 -104" f="4" si="18" te="③ O diodo é uma catraca: a energia"/>
+<x x="-420 -80 -220 -80" f="4" si="18" te="   vai de A para a saída, mas não"/>
+<x x="-420 -56 -220 -56" f="4" si="18" te="   volta para o lado do B."/>
+<x x="-420 -32 -220 -32" f="4" si="18" te="④ Sem os diodos, ligar A acenderia"/>
+<x x="-420 -8 -220 -8" f="4" si="18" te="   também o LED B (cabo de guerra)."/>
+<x x="-420 400 -220 400" f="4" si="18" te="COMO TESTAR: teclas A e B ligam e"/>
+<x x="-420 424 -220 424" f="4" si="18" te="desligam as chaves. Repare que o LED B"/>
+<x x="-420 448 -220 448" f="4" si="18" te="fica apagado quando só A está ligada."/>
+</cir>
