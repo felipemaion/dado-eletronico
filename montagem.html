@@ -68,11 +68,12 @@ a{color:inherit}
 .bd b{font:800 19px "Baloo 2",sans-serif;display:block;margin:6px 0 2px}.bd p{font-size:14.5px;margin:0 0 4px}.fix i{font-style:normal;font-weight:800}
 .tip{margin-top:14px;border-left:6px solid #ffbf00;background:color-mix(in srgb,#ffbf00 16%,var(--card));padding:10px 14px;border-radius:0 14px 14px 0}
 .mont{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:22px;align-items:start;margin-top:14px}
-.map{position:sticky;top:12px;background:var(--soft);border-radius:20px;padding:12px}
+.map{position:sticky;top:calc(var(--navh,64px) + 16px);background:var(--soft);border-radius:20px;padding:12px}
 .map .bw{position:relative;border-radius:10px;overflow:hidden}.map img{display:block;width:100%;height:auto}
 .reg{position:absolute;border:3px solid transparent;border-radius:6px;transition:background .2s,border-color .2s}
 .reg.done{border-color:#2fd08a;background:rgba(47,208,138,.35)}
 .reg.on{border-color:#ffe14a;background:rgba(255,225,74,.4);animation:pu 1.2s ease-in-out infinite}
+.reg.on.done{border-color:#2fd08a;background:rgba(47,208,138,.55);animation:none}
 @keyframes pu{50%{background:rgba(255,225,74,.12)}}
 .map p{font-size:13.5px;margin:8px 0 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .prog{height:12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden;margin-top:8px}.prog b{display:block;height:100%;width:0;background:#10a866;transition:width .3s}
@@ -288,12 +289,14 @@ let S={};try{S=JSON.parse(localStorage.getItem('montagem-dado-v1')||'{}')}catch(
 const save=()=>{try{localStorage.setItem('montagem-dado-v1',JSON.stringify(S))}catch(e){}};
 const regs=$$('.reg'),boxes=$$('input[data-k]');
 boxes.forEach(b=>{b.checked=!!S[b.dataset.k];b.addEventListener('change',()=>{if(b.checked)S[b.dataset.k]=1;else delete S[b.dataset.k];save();upd()})});
+boxes.forEach(b=>{const t=b.nextElementSibling?b.nextElementSibling.textContent:'',x=t.match(/\b([RDCJQSU]\d{1,2})\b/);b.dataset.r=x?x[1]:/NE555/.test(t)?'U1':/4017/.test(t)?'U2':''});
+{const n=document.querySelector('nav');if(n)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')}
 let active=null;
 function upd(){
   const m=boxes.filter(b=>b.dataset.k.startsWith('m-')),d=m.filter(b=>b.checked).length;
   $('#prog b').style.width=(100*d/m.length)+'%';$('#progt').textContent=d+' de '+m.length+' itens soldados';
   const done=new Set();
-  $$('.st').forEach(st=>{const c=$$('input',st);if(c.length&&c.every(x=>x.checked))st.dataset.regs.split(',').forEach(r=>done.add(r))});
+  m.forEach(b=>{if(b.checked&&b.dataset.r)done.add(b.dataset.r)});
   const on=new Set(active?active.dataset.regs.split(','):[]);
   regs.forEach(r=>{r.classList.toggle('done',done.has(r.dataset.r));r.classList.toggle('on',on.has(r.dataset.r))});
   $$('.st').forEach(s=>s.classList.toggle('on',s===active));
