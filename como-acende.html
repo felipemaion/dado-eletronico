@@ -79,7 +79,8 @@ details{background:var(--soft);border-radius:16px;padding:14px 18px;margin-botto
 summary{font-weight:800;cursor:pointer;font-size:18px}
 .note{font-size:15px;opacity:.85}
 @media(max-width:860px){.board{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.die{width:190px}.led{width:38px;height:38px}.teams{grid-template-columns:minmax(0,1fr)}th,td{padding:6px 3px}}
+@media(max-width:600px){.die{width:190px}.led{width:38px;height:38px}
+.die.die-mini{width:130px;padding:12px;gap:4px;border-radius:24px;margin:16px auto 0}.die-mini .led{width:26px;height:26px}.teams{grid-template-columns:minmax(0,1fr)}th,td{padding:6px 3px}}
 </style>
 <!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
 .k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
@@ -306,8 +307,9 @@ svg.k-dado{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select
  let h='<tr><th>número</th>'+[1,2,3,4,5,6].map(n=>`<th data-n="${n}" style="cursor:pointer;font-size:1.1rem">${n}</th>`).join('')+'</tr>';
  G.forEach(g=>h+=`<tr><td style="text-align:left"><span class="lmtag" style="background:${COL[g]}">${GN[g]}</span></td>`+[1,2,3,4,5,6].map(n=>`<td data-n="${n}" style="color:${COL[g]};font-size:1.2rem">${on(g,n)?'●':''}</td>`).join('')+'</tr>');
  t.innerHTML=h;
- ['mouseover','click'].forEach(ev=>t.addEventListener(ev,e=>{const c=e.target.closest('[data-n]');if(!c)return;const n=+c.dataset.n;set(n);
-  t.querySelectorAll('[data-n]').forEach(x=>x.style.background=+x.dataset.n===n?'var(--lmhl)':'')}));
+ const pick=n=>{set(n);t.querySelectorAll('[data-n]').forEach(x=>x.style.background=+x.dataset.n===n?'var(--lmhl)':'')};window.lmPick=pick;
+ t.addEventListener('mouseover',e=>{const c=e.target.closest('[data-n]');if(c)pick(+c.dataset.n)});
+ t.addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(!c)return;const n=+c.dataset.n;window.ccShow?window.ccShow(n):pick(n)});
  set(6)})();
 </script>
 <script>
@@ -351,7 +353,9 @@ function drawMap(){
   if(!aOn)s+=cross(dx+24,ROWY(5)-17);
   $('map').innerHTML=s;
 }
-function show(n){num=n;const on=new Set(FACE[n]);
+window.ccShow=n=>show(n);
+setTimeout(()=>{const d=$('die').cloneNode(true);d.id='die3';d.removeAttribute('aria-label');d.setAttribute('aria-hidden','true');d.classList.add('die-mini');$('tt').closest('.pic').appendChild(d);show(num)},0);
+function show(n){num=n;window.lmPick&&window.lmPick(n);const on=new Set(FACE[n]);
   document.querySelectorAll('.led').forEach(l=>{const o=on.has(l.dataset.t),c=colors?T[l.dataset.t].c:'#ff2a1f';l.classList.toggle('on',o);l.style.background=o?c:'';l.style.boxShadow=o?`0 0 18px ${c}`:''});
   document.querySelectorAll('#nums button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
   document.querySelectorAll('#tt tr').forEach(r=>r.classList.toggle('sel',+r.dataset.n===n));
