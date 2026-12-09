@@ -183,7 +183,7 @@ a{color:inherit}
 /* simulador embutido (só no site; na claude.ai iframe de outro site é bloqueado) */
 .k-emb{grid-column:1/-1;width:100%;margin:16px 0 6px;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 0 0 3px var(--ink),0 18px 40px -18px rgba(0,0,0,.6)}
 .k-emb iframe{display:block;width:100%;height:min(86vh,900px);border:0;background:#000}
-.k-emb p{margin:0;padding:10px 16px;font-size:15px;background:var(--b3,#ffbf00);color:#1d1d27;font-weight:700}
+.k-embh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 10px 8px 16px;background:var(--b3,#ffbf00);color:#1d1d27}.k-emb .k-embh p{margin:0;padding:0;font-size:15px;font-weight:700;background:none}.k-embh span{display:flex;gap:8px;flex-wrap:wrap}.k-emb .k-embh .k-embb{all:unset;box-sizing:border-box;font:800 14px/1 Nunito,sans-serif;min-height:38px;padding:8px 14px;border-radius:999px;border:2px solid #1d1d27;background:#fff;color:#1d1d27;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}.k-emb .k-embh .k-embb::before,.k-emb .k-embh .k-embb::after{content:none!important;display:none!important}.k-emb .k-embh .k-embb:hover,.k-emb .k-embh .k-embb:focus-visible{background:#1d1d27;color:#fff}
 
 /* rodapé: continue explorando */
 .k-foot{background:var(--soft);padding:clamp(32px,5vw,64px) max(5vw,16px);margin-top:clamp(40px,6vw,72px)}
@@ -392,7 +392,8 @@ lvl.addEventListener('input',tick);tick();
  function toggle(a,btn,label){if(open&&open.btn===btn){close();return}close();
   const box=spot(a);
   const panel=document.createElement('div');panel.className='k-emb';
-  panel.innerHTML='<p>Clique no desenho antes de usar as teclas do teclado.</p>';
+  panel.innerHTML='<div class="k-embh"><p>Clique no desenho antes de usar as teclas do teclado.</p><span><a class="k-embb" target="_blank" rel="noopener">Abrir em outra janela ↗</a><button type="button" class="k-embb" aria-label="Fechar simulador">Fechar ✕</button></span></div>';
+  panel.querySelector('a.k-embb').href=a.href;panel.querySelector('button.k-embb').addEventListener('click',()=>{close();btn.focus()});
   const f=document.createElement('iframe');f.src=a.href;f.title='Simulador: '+label;f.allow='autoplay';panel.appendChild(f);
   box.after(panel);btn.setAttribute('aria-expanded','true');btn.lastChild.textContent='Fechar simulador';open={btn,panel,label,html:a.dataset.kh};
   panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
@@ -401,7 +402,7 @@ lvl.addEventListener('input',tick);tick();
   const b=document.createElement('button');b.type='button';b.className=['sbtn',...[...a.classList].filter(c=>c!=='sbtn')].join(' ');b.setAttribute('aria-expanded','false');
   if(a.style.cssText)b.style.cssText=a.style.cssText;const sp=document.createElement('span');sp.innerHTML=a.innerHTML.trim()||label;a.dataset.kh=sp.innerHTML;b.append(sp);
   b.addEventListener('click',()=>toggle(a,b,label));
-  a.before(b);a.textContent='';a.className='sbtn k-ghost k-icon';a.title='Abrir em tela cheia (nova aba)';a.setAttribute('aria-label',label+': abrir em tela cheia')})}
+  a.before(b);a.textContent='';a.hidden=true;a.style.setProperty('display','none','important');a.setAttribute('aria-hidden','true');a.tabIndex=-1})}
  if(site){deco();const mo=new MutationObserver(deco);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}}
 
 /* menu de peças: fecha ao clicar fora ou com Esc */
