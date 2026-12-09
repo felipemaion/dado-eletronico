@@ -195,6 +195,14 @@ svg.k-dado{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select
 <section>
 <h2><span class="num">1</span>O jeito inicial: o primeiro dado que montamos</h2>
 <p>O nosso primeiro dado usava <b>9 diodos</b> e o contador contava na ordem normal: <b>1, 2, 3, 4, 5, 6</b>. No desenho, cada linha é uma saída do contador (só uma fica ligada por vez) e cada coluna é um time de bolinhas. Cada diodo é uma portinha que deixa a energia descer da linha para a coluna.</p>
+<div class="note"><p><b>Uma história de verdade:</b> este dado foi feito <b>antes de o kit chegar</b>. Nós o desenhamos no computador do jeito que <i>achávamos</i> que era, e testamos nos simuladores. Funcionou! Mas quando o kit chegou e olhamos o desenho da placa, surpresa: <b>o kit faz diferente</b>. Então mudamos o site para seguir o kit, e aprendemos coisas novas:</p>
+<ul>
+<li><b>O diodo virado.</b> No kit, o D1 vai <b>ao contrário</b> dos outros. Em vez de levar energia para a diagonal 1 nos números em que ela acende, ele <b>puxa a energia embora</b> no único número em que ela apaga: o 1. Um diodo só faz o trabalho de vários! (Veja o <a href="#truque">truque do kit</a>.)</li>
+<li><b>8 diodos em vez de 9</b>, por causa desse truque.</li>
+<li><b>3 pilhas (4,5 V) em vez de 4 (6 V).</b></li>
+<li><b>Outra ordem:</b> no kit, a primeira saída do contador acende o 5, não o 1.</li>
+</ul>
+<p>Errar, comparar e consertar faz parte: é assim que engenheiros trabalham.</p></div>
 <ul class="ideas">
  <li><b class="n">①</b><span><b>Centro e diagonal 2:</b> um diodo para cada número em que acendem. O <span class="tag tC">centro</span> acende no 1, 3 e 5. A <span class="tag tD2">diagonal 2</span> acende no 4, 5 e 6.</span></li>
  <li><b class="n">②</b><span><b>O meio acende só no 6:</b> nem precisa de diodo! É um <b>fio direto</b> da saída do 6.</span></li>
@@ -252,7 +260,7 @@ svg.k-dado{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select
 </table>
 </section>
 
-<section>
+<section id="truque">
 <h2><span class="num">3</span>O truque do kit: ligar pelo número em que a luz APAGA</h2>
 <p>A <span class="tag tD1">diagonal 1</span> acende em 5 dos 6 números (2, 3, 4, 5 e 6). Ligando pelos números em que acende, gastaríamos 5 diodos. Mas ela só <b>apaga</b> em <b>um</b> número: o 1!</p>
 <p>Então o kit faz ao contrário. Liga o <b>+</b> da pilha, passando pelos LEDs, até a saída do "1", com o diodo virado. A energia é como a água de uma pia: só escorre se um lado estiver mais alto que o outro. Quando a saída do 1 está desligada (0 V), ela "engole" a energia e a diagonal acende. Quando a saída do 1 liga, os dois lados ficam iguais e a diagonal apaga.</p>
