@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outros jeitos de acender o dado</title>
+<meta name="claude:search" content="Página para crianças: além do jeito do kit, outros jeitos de ligar os diodos do dado eletrônico (12, 9, 8, 7 e 6 diodos), o truque de ligar pelo número em que a luz apaga e, de bônus, o dado de 3 bits com mapa de Karnaugh. Animações interativas e simulações no Falstad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  crianças curiosas: frases curtas, coisas do dia a dia, termo novo = explicado
+   IDEA   o mesmo dado, vários jeitos de ligar: cada versão mostra o que muda, por que funciona e o que piora
+   COLOUR vermelho de dado na faixa, 4 times de bolinhas (laranja, azul, roxo, verde)
+   TYPE   Baloo 2 (títulos) + Nunito (texto) */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1d27;--soft:#f4f2ee;--line:#c9c6c0;--red:#e3312a;--card:#ffffff;--mut:#5d5f6b;--hi:#f59f00;
+ --C:#e8590c;--D1:#1c7ed6;--D2:#9c36b5;--M:#2b8a3e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);color:#fff;text-wrap:balance}
+h2{font-size:clamp(25px,3.3vw,34px);margin-bottom:10px}
+h3{font-size:21px;margin:16px 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.top{background:var(--red)}
+.top p{color:#fff;font-size:19px;margin-top:10px}
+.top a{color:#fff;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto}
+main.wrap{padding:22px max(4vw,16px) 70px}
+section{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:22px 24px;margin:20px 0;box-shadow:0 7px 0 var(--ink)}
+.num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font:800 20px "Baloo 2",sans-serif;margin-right:10px;vertical-align:middle}
+.row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.grow{flex:1 1 380px;min-width:min(300px,100%)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+button{font:800 15px Nunito,sans-serif;border:3px solid var(--ink);background:var(--soft);color:var(--ink);border-radius:14px;padding:7px 14px;min-height:44px;cursor:pointer}
+button.on{background:var(--ink);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid #1f6bff;outline-offset:2px}
+.tag{display:inline-block;padding:1px 10px;border-radius:999px;color:#fff;font-weight:800;font-size:.88rem}
+.tC{background:var(--C)}.tD1{background:var(--D1)}.tD2{background:var(--D2)}.tM{background:var(--M)}
+.note{background:#fff6dc;border-left:6px solid var(--hi);padding:10px 14px;border-radius:10px;margin:12px 0;max-width:none}
+.note.dark{background:var(--soft);border-left-color:var(--ink)}
+.big{font:800 1.5rem "Baloo 2",sans-serif}
+table{border-collapse:collapse}
+td,th{padding:6px 10px;text-align:center;border-bottom:2px solid var(--line)}
+th{font-size:.9rem;color:var(--mut);font-weight:800}
+svg text{font-family:Nunito,system-ui,sans-serif;font-weight:700}
+.die{background:#fdfcf8;border:4px solid var(--ink);border-radius:18%}
+.pip{transition:fill .15s}
+.flow{stroke-dasharray:6 8;animation:fl .6s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-14}}
+#tb tr.cur td{background:#fff3bf}
+#tb tr.never td{color:#b0aca3}
+#tb td.hb{background:#d0ebff!important}#tb td.hc{background:#eebefa!important}#tb td.hbc{background:#b2f2bb!important}
+#tb td.ha{background:#ffe8cc!important}
+.mono{font-family:ui-monospace,monospace}
+.bit{width:64px;height:64px;border-radius:14px;border:3px solid var(--ink);font:800 1.7rem ui-monospace,monospace;display:grid;place-items:center;cursor:pointer;user-select:none;background:#fff}
+.bit.one{background:var(--ink);color:#fff}
+.kcell{transition:fill .3s}
+iframe{width:100%;height:min(80vh,760px);border:3px solid var(--ink);border-radius:14px;background:#fff}
+.small{font-size:.92rem;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.card{border:3px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.card.on{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.card .f{font:800 1.3rem ui-monospace,monospace;margin:4px 0}
+.ideas{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
+.ideas li{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:10px 14px}
+.ideas b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 17px "Baloo 2",sans-serif}
+.ver td:first-child{font:800 1.3rem "Baloo 2",sans-serif;white-space:nowrap}
+.ver td{text-align:left;vertical-align:top}
+.svgs{max-width:100%;height:auto}
+.bonus{margin-top:44px;border:4px dashed #b36bff;border-radius:28px;padding:0 clamp(8px,2vw,22px) 8px;background:linear-gradient(#fbf7ff,#fff 320px)}
+.party{position:relative;overflow:hidden;text-align:center;padding:30px 12px 22px;border-radius:22px 22px 0 0}
+.party h2{font-size:clamp(30px,4.6vw,48px);color:#7a2fd0;position:relative}
+.party p{margin:6px auto 0;position:relative;font-size:19px}
+.party i{position:absolute;top:-24px;display:block;animation:fall linear infinite;opacity:.9}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(300px) rotate(540deg)}}
+.stars{display:flex;justify-content:center;gap:14px;position:relative;margin-bottom:4px}
+.stars svg{width:54px;height:54px;animation:spin 5s ease-in-out infinite}
+.stars svg:nth-child(2){width:74px;height:74px;animation-delay:-1.2s}
+.stars svg:nth-child(3){animation-delay:-2.4s}
+@keyframes spin{0%,100%{transform:rotate(-14deg) scale(1)}50%{transform:rotate(14deg) scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.flow,.party i,.stars svg{animation:none}.party i{display:none}}
+@media(max-width:600px){section{padding:16px 14px}.bit{width:54px;height:54px}}
+</style>
+<!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
+.k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
+.k-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px)}
+.k-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px/1 "Baloo 2",Nunito,sans-serif;flex:none}
+.k-logo svg{width:38px;height:38px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.k-logo:hover svg{transform:rotate(-24deg) scale(1.08)}
+.k-links{display:flex;gap:6px;margin-left:auto;padding:2px;align-items:center}
+.k-links::-webkit-scrollbar{display:none}
+.k-links a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font:800 16px/1 "Baloo 2",Nunito,sans-serif;border:2px solid transparent}
+.k-links a i{width:12px;height:12px;border-radius:50%;background:var(--kc);flex:none}
+.k-links a:hover{border-color:var(--ink)}
+.k-links a[aria-current]{background:var(--ink);color:var(--bg)}
+.k-links a:focus-visible,.k-logo:focus-visible{outline:3px solid var(--b4,#1f6bff);outline-offset:2px}
+.k-nav .k-menu{position:relative;background:none;padding:0;margin:0;border-radius:0}
+.k-nav .k-menu summary{margin:0}
+.k-menu summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 16px;border-radius:999px;cursor:pointer;font:800 16px/1 "Baloo 2",Nunito,sans-serif;color:var(--ink);border:2px solid var(--ink)}
+.k-menu summary::-webkit-details-marker{display:none}
+.k-menu summary::after{content:"";width:8px;height:8px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.k-menu[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.k-menu[data-cur] summary,.k-menu[open] summary{background:var(--ink);color:var(--bg)}
+.k-menu summary:focus-visible{outline:3px solid var(--b4,#1f6bff);outline-offset:2px}
+.k-mp{position:absolute;right:0;top:calc(100% + 10px);width:min(560px,calc(100vw - 24px));background:var(--bg);border:3px solid var(--ink);border-radius:22px;padding:14px;box-shadow:0 22px 50px -18px rgba(0,0,0,.6);z-index:60}
+.k-mp p{margin:2px 4px 10px;font-weight:700;font-size:15px;opacity:.8}
+.k-mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.k-mi{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;text-decoration:none;color:var(--ink);border:2px solid transparent;background:color-mix(in srgb,var(--kc) 14%,transparent)}
+.k-mi:hover{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 30%,transparent)}
+.k-mi[aria-current]{border-color:var(--ink)}
+.k-mi:focus-visible{outline:3px solid var(--b4,#1f6bff);outline-offset:2px}
+.k-mi svg{width:44px;height:44px;flex:none;background:#fff;border-radius:12px;padding:4px}
+.k-mi b{display:block;font:800 17px/1.1 "Baloo 2",Nunito,sans-serif}
+.k-mi small{display:block;font-size:13px;line-height:1.25;opacity:.85}
+@media(max-width:640px){.k-logo span{display:none}.k-links a,.k-menu summary{padding:6px 11px;font-size:15px}.k-mg{grid-template-columns:minmax(0,1fr)}.k-mp{position:fixed;left:12px;right:12px;top:62px;width:auto;max-height:calc(100vh - 80px);overflow:auto}}
+
+/* botões: "bala" colorida com círculo de play, sombra que afunda ao apertar */
+.sbtn{display:inline-flex;align-items:center;gap:10px;min-height:54px;margin:12px 10px 0 0;padding:7px 22px 7px 7px;border:0;border-radius:999px;background:var(--c,var(--b3,#ffbf00));color:#1d1d27;font:800 18px/1.1 "Baloo 2",Nunito,sans-serif;text-decoration:none;text-align:left;cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 8px 18px -8px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+.sbtn::before{content:"";width:40px;height:40px;flex:none;border-radius:50%;background:#1d1d27 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1.5l5.5 3.5-5.5 3.5z' fill='%23fff'/%3E%3C/svg%3E") 55% 50%/16px no-repeat}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 7px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000),0 12px 22px -8px rgba(0,0,0,.5)}
+.sbtn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c,#ffbf00) 50%,#000)}
+.sbtn:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost{min-height:46px;padding:6px 18px;background:transparent;color:var(--ink);font-size:16px;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.sbtn.k-ghost::before{display:none}
+.sbtn.k-ghost::after{content:"↗";font-size:18px}
+.sbtn.k-go::after{content:"→"}
+.sbtn.k-icon{width:48px;min-height:48px;padding:0;justify-content:center}.sbtn.k-icon::after{font-size:20px}
+.k-page{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:14px;min-height:52px;padding:8px 18px;border-radius:16px;background:color-mix(in srgb,var(--c,#ffbf00) 20%,transparent);border:2.5px dashed var(--c,#ffbf00);color:var(--ink);font:800 17px/1.15 "Baloo 2",Nunito,sans-serif;text-decoration:none;transition:background .15s}
+.k-page::after{content:"→";font-size:22px;transition:transform .15s}
+.k-page:hover{background:color-mix(in srgb,var(--c,#ffbf00) 38%,transparent)}.k-page:hover::after{transform:translateX(4px)}
+.k-page:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.sbtn.k-ghost:hover{background:var(--ink);color:var(--bg)}
+.sbtn[aria-expanded="true"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5h5v5h-5z' fill='%23fff'/%3E%3C/svg%3E")}
+
+/* simulador embutido (só no site; na claude.ai iframe de outro site é bloqueado) */
+.k-emb{grid-column:1/-1;width:100%;margin:16px 0 6px;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 0 0 3px var(--ink),0 18px 40px -18px rgba(0,0,0,.6)}
+.k-emb iframe{display:block;width:100%;height:min(86vh,900px);border:0;background:#000}
+.k-emb p{margin:0;padding:10px 16px;font-size:15px;background:var(--b3,#ffbf00);color:#1d1d27;font-weight:700}
+
+/* rodapé: continue explorando */
+.k-foot{background:var(--soft);padding:clamp(32px,5vw,64px) max(5vw,16px);margin-top:clamp(40px,6vw,72px)}
+.k-in2{max-width:1080px;margin:0 auto}
+.k-foot h2{font:800 clamp(28px,3.6vw,38px)/1.05 "Baloo 2",Nunito,sans-serif;margin:0 0 18px;color:var(--ink)}
+.k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.k-tile{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:var(--kc);color:#1d1d27;text-decoration:none;box-shadow:0 6px 0 color-mix(in srgb,var(--kc) 50%,#000);transition:transform .15s}
+.k-tile:hover{transform:translateY(-4px) rotate(-1deg)}
+.k-tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.k-tile svg{width:60px;height:60px;flex:none;background:#fff;border-radius:16px;padding:6px;color:#1d1d27}
+.k-tile b{display:block;font:800 22px/1.1 "Baloo 2",Nunito,sans-serif}
+.k-tile small{font-size:14px;line-height:1.3;display:block;margin-top:2px}
+.k-back{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:54px;padding:8px 24px;border-radius:999px;background:var(--ink);color:var(--bg);font:800 19px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none}
+.k-back:hover{transform:translateX(-4px)}
+.k-back:focus-visible{outline:4px solid var(--b4,#1f6bff);outline-offset:3px}
+.k-copy{margin:28px 0 0;padding-top:16px;border-top:2px solid color-mix(in srgb,var(--ink) 18%,transparent);font-size:15px;color:var(--ink);opacity:.8}
+.k-copy a{color:inherit;font-weight:700;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sbtn,.k-tile,.k-logo svg,.k-back{transition:none}.sbtn:hover,.k-tile:hover,.k-back:hover,.k-logo:hover svg{transform:none}}
+/* Largura útil: o conteúdo ocupa quase toda a tela (até 1760px); simulador mais alto */
+:root{--k-w:1760px}
+.wrap,.flowcard,.hero,.board,.k-in,.k-in2{max-width:var(--k-w)}
+.k-emb iframe{height:min(86vh,900px)}
+/* dados que rolam (kit.js) */
+svg.k-dado [data-p]{transition:opacity .06s}
+svg.k-dado{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+</style><!--/KIT:css--><!--KIT:head--><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate%280%2032.0%2032.0%29%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2258%22%20height%3D%2258%22%20rx%3D%2211.600000000000001%22%20fill%3D%22%23ff4a3d%22%20stroke%3D%22%231d1d27%22%20stroke-width%3D%223.5%22/%3E%3Ccircle%20cx%3D%2218.7%22%20cy%3D%2218.7%22%20r%3D%225.8%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2245.3%22%20cy%3D%2218.7%22%20r%3D%225.8%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2232.0%22%20cy%3D%2232.0%22%20r%3D%225.8%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2218.7%22%20cy%3D%2245.3%22%20r%3D%225.8%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2245.3%22%20cy%3D%2245.3%22%20r%3D%225.8%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3C/svg%3E"><link rel="apple-touch-icon" href="https://felipemaion.github.io/dado-eletronico/og/dado-180.png"><meta name="description" content="De 12 a 6 diodos, e o dado de 3 bits. Dado eletrônico explicado para crianças e curiosos, com simulações."><meta name="theme-color" content="#1d1d27"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Dado eletrônico"><meta property="og:title" content="Outros jeitos de acender o dado"><meta property="og:description" content="De 12 a 6 diodos, e o dado de 3 bits. Dado eletrônico explicado para crianças e curiosos, com simulações."><meta property="og:url" content="https://felipemaion.github.io/dado-eletronico/jeitos.html"><meta property="og:image" content="https://felipemaion.github.io/dado-eletronico/og/jeitos.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Outros jeitos de acender o dado"><meta name="twitter:card" content="summary_large_image"><!--/KIT:head-->
+</head>
+<body><!--KIT:nav--><nav class="k-nav" aria-label="Páginas do dado"><div class="k-in"><a class="k-logo" href="index.html"><svg class="k-dado" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle data-p="0" cx="15" cy="15" r="4.2" fill="#fff"/><circle data-p="1" cx="33" cy="15" r="4.2" fill="#fff"/><circle data-p="2" cx="15" cy="24" r="4.2" fill="#fff"/><circle data-p="3" cx="24" cy="24" r="4.2" fill="#fff"/><circle data-p="4" cx="33" cy="24" r="4.2" fill="#fff"/><circle data-p="5" cx="15" cy="33" r="4.2" fill="#fff"/><circle data-p="6" cx="33" cy="33" r="4.2" fill="#fff"/></svg><span>Dado eletrônico</span></a><div class="k-links"><a href="index.html" style="--kc:#ff6b5e"><i></i>Início</a><details class="k-menu"><summary>Peças</summary><div class="k-mp"><p>As peças do dado, uma página para cada:</p><div class="k-mg"><a class="k-mi" href="pilha.html" style="--kc:#ff8a1f"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="2" width="8" height="5" rx="1.5" fill="#9a9aa8" transform="translate(4 0)"/><rect x="12" y="6" width="24" height="38" rx="5" fill="#ff8a1f" stroke="#1d1d27" stroke-width="3"/><rect x="12" y="30" width="24" height="14" rx="4" fill="#1d1d27"/><path d="M24 12v10M19 17h10" stroke="#1d1d27" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>A pilha de perto</b><small>A bomba que empurra a energia.</small></span></a><a class="k-mi" href="resistor.html" style="--kc:#ffbf00"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h9M37 24h9" stroke="#9a9aa8" stroke-width="4" stroke-linecap="round"/><rect x="10" y="16" width="28" height="16" rx="7" fill="#e9c98f" stroke="#1d1d27" stroke-width="3"/><path d="M17 16v16M23 16v16" stroke="#7b4a2a" stroke-width="3.5"/><path d="M29 16v16" stroke="#d7261e" stroke-width="3.5"/><path d="M34 16v16" stroke="#c9a227" stroke-width="3"/></svg><span><b>O resistor de perto</b><small>Cores, série, paralelo e divisor.</small></span></a><a class="k-mi" href="capacitor.html" style="--kc:#4fa3ff"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="30" rx="6" fill="#2f6fde" stroke="#1d1d27" stroke-width="3"/><path d="M18 8v22" stroke="#cfe0ff" stroke-width="3"/><path d="M20 34v11M28 34v8" stroke="#9a9aa8" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>O capacitor de perto</b><small>O balde que enche e esvazia.</small></span></a><a class="k-mi" href="diodo.html" style="--kc:#ff8fc8"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h44" stroke="#9a9aa8" stroke-width="4" stroke-linecap="round"/><rect x="11" y="15" width="26" height="18" rx="5" fill="#2b2b36"/><rect x="29" y="15" width="5" height="18" fill="#e8e4dc"/></svg><span><b>O diodo de perto</b><small>A porta de mão única.</small></span></a><a class="k-mi" href="transistor.html" style="--kc:#8f7bff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 22a12 12 0 0 1 24 0v8H12z" fill="#2b2b36"/><path d="M17 30v14M24 30v14M31 30v14" stroke="#9a9aa8" stroke-width="3.5" stroke-linecap="round"/><text x="24" y="27" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">NPN</text></svg><span><b>O transistor</b><small>A torneira que virou cérebro.</small></span></a><a class="k-mi" href="chip-555.html" style="--kc:#ffd84d"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8v-5M22 8v-5M30 8v-5M38 8v-5M14 40v5M22 40v5M30 40v5M38 40v5" stroke="#9a9aa8" stroke-width="3" transform="translate(-2 0)"/><rect x="6" y="8" width="36" height="32" rx="4" fill="#2b2b36"/><text x="24" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#ffbf00" font-family="sans-serif">555</text></svg><span><b>O chip 555</b><small>O relógio que faz tique-taque.</small></span></a><a class="k-mi" href="chip-4017.html" style="--kc:#6fd3ff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8v-5M18 8v-5M26 8v-5M34 8v-5M10 40v5M18 40v5M26 40v5M34 40v5" stroke="#9a9aa8" stroke-width="3" transform="translate(2 0)"/><rect x="4" y="8" width="40" height="32" rx="4" fill="#2b2b36"/><text x="24" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#4fa3ff" font-family="sans-serif">4017</text></svg><span><b>O chip 4017</b><small>O contador que passa a vez.</small></span></a></div></div></details><a href="como-acende.html" style="--kc:#2fd08a"><i></i>Como acende</a></div></div></nav><!--/KIT:nav-->
+<header class="band top"><div class="wrap">
+<h1>Outros jeitos de acender o dado</h1>
+<p>Na página <a href="como-acende.html">Como acende</a> você viu o jeito do kit. <b>Mas não é o único!</b> O mesmo dado pode ser ligado de vários jeitos, com mais ou menos peças. Vamos descobrir os outros.</p>
+</div></header>
+
+<main class="wrap">
+
+<section>
+<h2>🎲 Lembrete rápido</h2>
+<div class="row">
+ <div>
+  <svg id="bigdie" class="die" width="190" height="190" viewBox="0 0 100 100"></svg>
+  <div class="small" style="text-align:center;margin-top:6px">toque nos números ➜</div>
+ </div>
+ <div class="grow">
+  <p>O dado tem 7 bolinhas (LEDs), mas elas acendem <b>em pares</b> (menos a do centro). Então não são 7 decisões: são só 4 <b>times</b>:
+  <span class="tag tC">centro</span> <span class="tag tD1">diagonal 1</span> <span class="tag tD2">diagonal 2</span> <span class="tag tM">meio</span>.</p>
+  <table id="t1"></table>
+  <p class="small">● = o time acende nesse número.</p>
+  <p>O chip <b>4017</b> é um contador: ele liga <b>uma saída de cada vez</b>, uma para cada número. Para cada time, ligamos as saídas dos números em que ele acende usando <b>diodos</b>, que são portinhas de mão única (a energia passa para um lado e não volta). Se <i>qualquer</i> saída ligada mandar energia, o time acende. Isso se chama <b>OU</b>.</p>
+ </div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">1</span>O jeito inicial: o primeiro dado que montamos</h2>
+<p>O nosso primeiro dado usava <b>9 diodos</b> e o contador contava na ordem normal: <b>1, 2, 3, 4, 5, 6</b>. No desenho, cada linha é uma saída do contador (só uma fica ligada por vez) e cada coluna é um time de bolinhas. Cada diodo é uma portinha que deixa a energia descer da linha para a coluna.</p>
+<ul class="ideas">
+ <li><b class="n">①</b><span><b>Centro e diagonal 2:</b> um diodo para cada número em que acendem. O <span class="tag tC">centro</span> acende no 1, 3 e 5. A <span class="tag tD2">diagonal 2</span> acende no 4, 5 e 6.</span></li>
+ <li><b class="n">②</b><span><b>O meio acende só no 6:</b> nem precisa de diodo! É um <b>fio direto</b> da saída do 6.</span></li>
+ <li><b class="n">③</b><span><b>A diagonal 1 pega carona:</b> toda vez que a <span class="tag tD2">diagonal 2</span> acende (4, 5 e 6), a <span class="tag tD1">diagonal 1</span> também acende. Então o diodo <b>D18</b> liga a diagonal 2 na diagonal 1: a energia "escorre" de uma para a outra. Só faltam o 2 e o 3, com 2 diodos.</span></li>
+</ul>
+<p class="small">Conta: centro 3 + diagonal 2 três + diagonal 1 dois + D18 um = <b>9 diodos</b>. Por que o D18 é um diodo e não um fio? Porque a energia não pode voltar: com um fio, no 2 e no 3 a diagonal 2 acenderia junto, sem querer.</p>
+<div class="btns">
+ <button id="play2A" class="on">▶ rodando</button>
+ <button id="step2A">próximo número</button>
+</div>
+<div class="row">
+ <svg id="mxA" class="svgs" width="760" height="480" viewBox="0 0 760 480"></svg>
+ <div style="text-align:center">
+  <svg id="die2A" class="die" width="150" height="150" viewBox="0 0 100 100"></svg>
+  <div class="big" id="n2A" style="margin-top:6px"></div>
+  <div class="small" id="cnt2A"></div>
+ </div>
+</div>
+<p id="mode2A" class="note dark"></p>
+<p id="cap2A" class="note"></p>
+<p class="note"><b>COMO TESTAR:</b> aperte "próximo número". No 4, 5 e 6, a linha azul (diagonal 1) acende junto com a roxa (diagonal 2): é a carona. No 2 e no 3, a azul acende sozinha, pelos seus próprios diodos. O que piora: nos números da carona, a energia passa por <b>dois</b> diodos e a diagonal 1 fica mais fraquinha.</p>
+</section>
+
+<section>
+<h2><span class="num">2</span>Mais jeitos: de 12 a 6 diodos</h2>
+<p>Quanto menos diodos, menos peças e menos solda. Mas cada jeito tem um preço! Escolha uma versão e veja <b>o que muda</b>, <b>por que funciona</b> e <b>o que piora</b>.</p>
+<div class="btns" id="modesB">
+ <button data-m="ou" class="on">12 diodos: só OU</button>
+ <button data-m="nosso">9 diodos: o jeito inicial</button>
+ <button data-m="kit">8 diodos: o do kit</button>
+ <button data-m="min">7 diodos: kit sem o D13</button>
+ <button data-m="min6">6 diodos: sem D13 e sem D1</button>
+ <span style="width:14px"></span>
+ <button id="play2B" class="on">▶ rodando</button>
+ <button id="step2B">próximo número</button>
+</div>
+<div class="row">
+ <svg id="mxB" class="svgs" width="760" height="480" viewBox="0 0 760 480"></svg>
+ <div style="text-align:center">
+  <svg id="die2B" class="die" width="150" height="150" viewBox="0 0 100 100"></svg>
+  <div class="big" id="n2B" style="margin-top:6px"></div>
+  <div class="small" id="cnt2B"></div>
+ </div>
+</div>
+<p id="mode2B" class="note dark"></p>
+<p id="cap2B" class="note"></p>
+<p class="small">"Saída do 3" quer dizer: a saída do contador que fica ligada quando o dado mostra 3. No kit de verdade as saídas estão embaralhadas (a primeira vale 5, depois 2, 3, 4, 6 e 1), mas o desenho é igual: só muda o nome de cada fio.</p>
+<table class="ver">
+<tr><th>diodos</th><th>o truque</th><th>o que piora</th></tr>
+<tr><td>12</td><td>só OU, um diodo por número</td><td>gasta muita peça</td></tr>
+<tr><td>9</td><td>diagonal 1 pega carona na diagonal 2 (D18); meio por fio</td><td>diagonal 1 mais fraquinha (2 diodos no caminho)</td></tr>
+<tr><td>8</td><td>diagonal 1 ligada pelo número em que apaga (D1 virado)</td><td>o D13 não faz parte da lógica: só acerta brilho e corrente</td></tr>
+<tr><td>7</td><td>tira o D13 (meio por fio)</td><td>meio mais forte; corrente no pino perto do limite (~25 mA)</td></tr>
+<tr><td>6</td><td>tira também o D1 (diagonal 1 por fio)</td><td>corrente no pino do 1 no limite: trocar o R4 por ~120 Ω</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="num">3</span>O truque do kit: ligar pelo número em que a luz APAGA</h2>
+<p>A <span class="tag tD1">diagonal 1</span> acende em 5 dos 6 números (2, 3, 4, 5 e 6). Ligando pelos números em que acende, gastaríamos 5 diodos. Mas ela só <b>apaga</b> em <b>um</b> número: o 1!</p>
+<p>Então o kit faz ao contrário. Liga o <b>+</b> da pilha, passando pelos LEDs, até a saída do "1", com o diodo virado. A energia é como a água de uma pia: só escorre se um lado estiver mais alto que o outro. Quando a saída do 1 está desligada (0 V), ela "engole" a energia e a diagonal acende. Quando a saída do 1 liga, os dois lados ficam iguais e a diagonal apaga.</p>
+<div class="row">
+ <div class="grow">
+  <svg id="tr1" class="svgs" width="420" height="310" viewBox="0 0 420 310"></svg>
+  <div class="btns"><button id="tr1b"></button></div>
+  <p id="tr1c" class="small"></p>
+ </div>
+ <div class="grow">
+  <p><b>E se a luz apagasse em dois números?</b> Vamos tentar ligar pelo "1" e pelo "2". Escolha o número sorteado:</p>
+  <svg id="tr2" class="svgs" width="420" height="310" viewBox="0 0 420 310"></svg>
+  <div class="btns" id="tr2b"></div>
+  <p id="tr2c" class="small"></p>
+ </div>
+</div>
+<div class="note"><b>A regra do truque:</b> o contador sempre deixa 5 saídas desligadas (0 V) e só 1 ligada. Se o LED tiver caminho para duas saídas, pelo menos uma delas está desligada e deixa a energia passar: <b>ele nunca apaga</b>. Por isso o truque só serve quando a luz apaga em <b>um único</b> número, e a diagonal 1 é o único time assim.</div>
+<h3>Veja o do kit funcionando</h3>
+<div class="btns">
+ <button data-simK="kit">Ligar o simulador: diodos do kit</button>
+ <a id="simopenK" href="#" target="_blank" rel="noopener">abrir em aba nova ↗</a>
+</div>
+<iframe id="simK" title="Simulador Falstad: diodos do kit"></iframe>
+</section>
+
+<div class="bonus">
+<div class="party" id="party">
+ <div class="stars" aria-hidden="true">
+  <svg viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5l-6.5 4 1.7-7.4-5.7-5 7.5-.7z" fill="#ffbf00" stroke="#1d1d27" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5l-6.5 4 1.7-7.4-5.7-5 7.5-.7z" fill="#ff4d6d" stroke="#1d1d27" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5l-6.5 4 1.7-7.4-5.7-5 7.5-.7z" fill="#2fd08a" stroke="#1d1d27" stroke-width="1.4" stroke-linejoin="round"/></svg>
+ </div>
+ <h2>🎉 Parabéns! Você chegou até aqui! 🎉</h2>
+ <p>Você já sabe 6 jeitos de acender o dado. Agora vai o <b>BÔNUS</b>: um jeito totalmente diferente, que conta em <b>binário</b>. É coisa de gente grande, mas dá para entender!</p>
+</div>
+
+<section>
+<h2><span class="num">4</span>Contar em binário: 3 luzes que valem 4, 2 e 1</h2>
+<p>Em vez de 6 saídas (uma por número), um contador binário guarda o número em só <b>3 fios</b>, cada um <b>0</b> (apagado) ou <b>1</b> (ligado). Cada fio tem um "peso", como moedas: o <b>c vale 4</b>, o <b>b vale 2</b> e o <b>a vale 1</b>. O número é a soma dos pesos dos fios ligados. Toque nos quadrados e veja: 4 + 1 = 5!</p>
+<div class="row">
+ <div>
+  <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+   <div style="text-align:center"><div class="small">c (4)</div><div class="bit" data-b="2">0</div></div>
+   <div style="text-align:center"><div class="small">b (2)</div><div class="bit" data-b="1">0</div></div>
+   <div style="text-align:center"><div class="small">a (1)</div><div class="bit" data-b="0">1</div></div>
+   <div class="big" id="sum4" style="margin-left:14px;min-width:170px"></div>
+  </div>
+  <div class="btns"><button id="inc4">+1</button><button id="auto4">▶ contar sozinho</button></div>
+  <svg id="die4" class="die" width="140" height="140" viewBox="0 0 100 100"></svg>
+ </div>
+ <div class="grow">
+  <table id="tb"></table>
+  <p class="small">O 0 e o 7 <b>nunca aparecem</b> num dado: ele conta de 1 a 6 e volta. Então eles são "tanto faz": podemos fingir que valem 0 ou 1, o que for mais fácil.</p>
+ </div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">5</span>Lendo as regras direto na tabela</h2>
+<p>Toque em cada time: a tabela da seção 4 pinta as colunas que explicam a regra dele, e logo abaixo aparece o circuito.</p>
+<div class="cards" id="cards"></div>
+<p id="cap5" class="note">Escolha um time.</p>
+<div id="circ5wrap" style="display:none">
+ <h3>O circuito dessa regra <span class="small">(mude os bits na seção 4 ou aqui: <button id="inc5">+1</button>)</span></h3>
+ <svg id="circ5" class="svgs" width="1000" height="300" viewBox="0 0 1000 300"></svg>
+ <div id="circ5t" class="small"></div>
+</div>
+<div class="note"><b>Precisa de outro chip?</b> Do jeito "de livro", sim: são as <b>portas lógicas</b>. A porta OU vem num chip <b>74HC32</b> e a porta E num <b>74HC08</b>. Mas dá para fazer as duas <b>só com diodos e resistores</b> (lado direito do desenho): o OU é igual ao do 4017, e o E usa os diodos "ao contrário". São 4 diodos e nenhum chip a mais.<br><br>O difícil mesmo é o <b>contador</b>: um contador binário precisa de mais peças para pular do 6 de volta ao 1. No fim, ele não fica mais simples que o 4017. Por isso o kit usa o 4017 com diodos.</div>
+</section>
+
+<section>
+<h2><span class="num">6</span>O mapa de Karnaugh: achando as regras</h2>
+<p>Com 3 fios há 8 combinações. O <b>mapa de Karnaugh</b> (lê-se "carnô") é a mesma tabela, só que <b>dobrada num retângulo</b>, numa ordem especial: casinhas vizinhas diferem em <b>um só</b> bit. Juntando os 1 vizinhos em retângulos de 2, 4 ou 8 casinhas, descobrimos quais bits <b>não importam</b> e podemos jogar fora.</p>
+<h3>Primeiro: a tabela vira o mapa</h3>
+<p class="small" style="margin-top:0">Cada linha da tabela (um número) vai para uma casinha do mapa. A <b>linha</b> do mapa é escolhida pelo <b>c</b>, e a <b>coluna</b> pelo par <b>b, a</b>.</p>
+<div class="btns"><button id="fplay" class="on">▶ animar</button><button id="fstep">um número ▶</button><button id="freset">recomeçar</button></div>
+<svg id="fold" class="svgs" width="900" height="410" viewBox="0 0 900 410"></svg>
+<div id="foldtxt" class="note" style="min-height:52px"></div>
+<h3>Agora: achar as regras com retângulos</h3>
+<div class="btns" id="kgrp"></div>
+<div class="row">
+ <svg id="kmap" class="svgs" width="520" height="390" viewBox="0 0 520 390"></svg>
+ <div class="grow">
+  <div class="btns"><button id="kprev">◀ voltar</button><button id="knext" class="on">próximo passo ▶</button><button id="kauto">▶ animar tudo</button></div>
+  <div id="kexp" class="note" style="min-height:120px"></div>
+ </div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">7</span>O circuito que sai das regras: 1 porta OU e 1 porta E</h2>
+<div class="row">
+ <svg id="gates" class="svgs" width="700" height="335" viewBox="0 0 700 335"></svg>
+ <div style="text-align:center">
+  <div style="display:flex;gap:6px;justify-content:center;margin-bottom:8px">
+   <div class="bit" data-b="2">0</div><div class="bit" data-b="1">0</div><div class="bit" data-b="0">1</div>
+  </div>
+  <svg id="die7" class="die" width="150" height="150" viewBox="0 0 100 100"></svg>
+  <div class="btns" style="justify-content:center"><button id="inc7">+1</button></div>
+ </div>
+</div>
+<table class="ver" style="margin-top:10px">
+<tr><th></th><th>4017: jeito inicial</th><th>4017: do kit</th><th>binário</th></tr>
+<tr><td style="font:700 1rem Nunito,sans-serif">contador</td><td>4017</td><td>4017</td><td>contador de 3 bits + um jeito de pular do 6 ao 1</td></tr>
+<tr><td style="font:700 1rem Nunito,sans-serif">decodificar</td><td>9 diodos</td><td>8 diodos (truque do "apaga")</td><td>1 porta OU + 1 porta E (ou 4 diodos)</td></tr>
+<tr><td style="font:700 1rem Nunito,sans-serif">como pensar</td><td>"em que números acende?"</td><td>"em que número apaga?"</td><td>tabela + mapa de Karnaugh</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="num">8</span>Simular o dado binário</h2>
+<p>Aqui o dado de 3 bits funciona de verdade. Clique nos <b>H</b> e <b>L</b> para mudar os bits e veja as bolinhas acenderem.</p>
+<div class="btns">
+ <button data-simB="binario">Ligar o simulador: dado binário</button>
+ <a id="simopenB" href="#" target="_blank" rel="noopener">abrir em aba nova ↗</a>
+</div>
+<iframe id="simB" title="Simulador Falstad: dado binário"></iframe>
+</section>
+</div>
+
+</main>
+<!--KIT:foot--><footer class="k-foot"><div class="k-in2"><h2>Continue explorando</h2><div class="k-tiles"><a class="k-tile" href="index.html" style="--kc:#ff6b5e"><svg class="k-dado" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#e3312a"/><circle data-p="0" cx="15" cy="15" r="4.2" fill="#fff"/><circle data-p="1" cx="33" cy="15" r="4.2" fill="#fff"/><circle data-p="2" cx="15" cy="24" r="4.2" fill="#fff"/><circle data-p="3" cx="24" cy="24" r="4.2" fill="#fff"/><circle data-p="4" cx="33" cy="24" r="4.2" fill="#fff"/><circle data-p="5" cx="15" cy="33" r="4.2" fill="#fff"/><circle data-p="6" cx="33" cy="33" r="4.2" fill="#fff"/></svg><span><b>Peças e blocos</b><small>As 9 peças e os 6 blocos do dado.</small></span></a><a class="k-tile" href="pilha.html" style="--kc:#ff8a1f"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="2" width="8" height="5" rx="1.5" fill="#9a9aa8" transform="translate(4 0)"/><rect x="12" y="6" width="24" height="38" rx="5" fill="#ff8a1f" stroke="#1d1d27" stroke-width="3"/><rect x="12" y="30" width="24" height="14" rx="4" fill="#1d1d27"/><path d="M24 12v10M19 17h10" stroke="#1d1d27" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>A pilha de perto</b><small>A bomba que empurra a energia.</small></span></a><a class="k-tile" href="resistor.html" style="--kc:#ffbf00"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h9M37 24h9" stroke="#9a9aa8" stroke-width="4" stroke-linecap="round"/><rect x="10" y="16" width="28" height="16" rx="7" fill="#e9c98f" stroke="#1d1d27" stroke-width="3"/><path d="M17 16v16M23 16v16" stroke="#7b4a2a" stroke-width="3.5"/><path d="M29 16v16" stroke="#d7261e" stroke-width="3.5"/><path d="M34 16v16" stroke="#c9a227" stroke-width="3"/></svg><span><b>O resistor de perto</b><small>Cores, série, paralelo e divisor.</small></span></a><a class="k-tile" href="capacitor.html" style="--kc:#4fa3ff"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="30" rx="6" fill="#2f6fde" stroke="#1d1d27" stroke-width="3"/><path d="M18 8v22" stroke="#cfe0ff" stroke-width="3"/><path d="M20 34v11M28 34v8" stroke="#9a9aa8" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>O capacitor de perto</b><small>O balde que enche e esvazia.</small></span></a><a class="k-tile" href="diodo.html" style="--kc:#ff8fc8"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h44" stroke="#9a9aa8" stroke-width="4" stroke-linecap="round"/><rect x="11" y="15" width="26" height="18" rx="5" fill="#2b2b36"/><rect x="29" y="15" width="5" height="18" fill="#e8e4dc"/></svg><span><b>O diodo de perto</b><small>A porta de mão única.</small></span></a><a class="k-tile" href="transistor.html" style="--kc:#8f7bff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 22a12 12 0 0 1 24 0v8H12z" fill="#2b2b36"/><path d="M17 30v14M24 30v14M31 30v14" stroke="#9a9aa8" stroke-width="3.5" stroke-linecap="round"/><text x="24" y="27" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">NPN</text></svg><span><b>O transistor</b><small>A torneira que virou cérebro.</small></span></a><a class="k-tile" href="chip-555.html" style="--kc:#ffd84d"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8v-5M22 8v-5M30 8v-5M38 8v-5M14 40v5M22 40v5M30 40v5M38 40v5" stroke="#9a9aa8" stroke-width="3" transform="translate(-2 0)"/><rect x="6" y="8" width="36" height="32" rx="4" fill="#2b2b36"/><text x="24" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#ffbf00" font-family="sans-serif">555</text></svg><span><b>O chip 555</b><small>O relógio que faz tique-taque.</small></span></a><a class="k-tile" href="chip-4017.html" style="--kc:#6fd3ff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8v-5M18 8v-5M26 8v-5M34 8v-5M10 40v5M18 40v5M26 40v5M34 40v5" stroke="#9a9aa8" stroke-width="3" transform="translate(2 0)"/><rect x="4" y="8" width="40" height="32" rx="4" fill="#2b2b36"/><text x="24" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#4fa3ff" font-family="sans-serif">4017</text></svg><span><b>O chip 4017</b><small>O contador que passa a vez.</small></span></a><a class="k-tile" href="como-acende.html" style="--kc:#2fd08a"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24h42" stroke="#1d1d27" stroke-width="3.5"/><path d="M15 12v24l18-12z" fill="#10a866" stroke="#1d1d27" stroke-width="3"/><path d="M33 12v24" stroke="#1d1d27" stroke-width="4"/></svg><span><b>Como acende</b><small>Como o dado escolhe as bolinhas certas.</small></span></a></div><a class="k-back" href="index.html">← Voltar para o início</a><p class="k-copy">© 2026 Felipe Maion · <a href="mailto:felipe.maion@gmail.com">felipe.maion@gmail.com</a></p></div></footer><!--/KIT:foot--><!--KIT:js--><script>/* KIT: no site (GitHub Pages ou servidor local) cada link do Falstad ganha "Simular aqui", que abre o
+   simulador dentro da página; o link original vira "Tela cheia". Na claude.ai não faz nada (iframe bloqueado). */
+{const site=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+ let open=null;
+ function close(){if(!open)return;open.panel.remove();open.btn.setAttribute('aria-expanded','false');open.btn.lastChild.innerHTML=open.html;open=null}
+ // onde abrir o painel: logo abaixo da LINHA da grade (de várias colunas) mais próxima que contém o botão;
+ // sem grade de colunas, logo abaixo do cartão (filho de grade) mais próximo; senão, depois do parágrafo do botão.
+ function cols(e){const cs=getComputedStyle(e);return cs.display.includes('grid')?cs.gridTemplateColumns.split(' ').filter(Boolean).length:0}
+ function spot(a){let card=null;
+  for(let e=a;e.parentElement&&e.parentElement!==document.body;e=e.parentElement){const P=e.parentElement;
+   if(cols(P)>1){const top=e.getBoundingClientRect().top;let last=e;
+    for(const k of P.children)if(k.getBoundingClientRect().top<=top+2&&k.getBoundingClientRect().height>0)last=k;return last}
+   if(!card&&cols(P)===1&&e!==a&&!getComputedStyle(P).gridTemplateRows.startsWith('subgrid'))card=e}
+  if(card)return card;
+  const par=a.parentElement;if(par.getBoundingClientRect().height<420)return par;
+  let x=a;while(x.nextElementSibling&&getComputedStyle(x.nextElementSibling).display.startsWith('inline'))x=x.nextElementSibling;return x}
+ function toggle(a,btn,label){if(open&&open.btn===btn){close();return}close();
+  const box=spot(a);
+  const panel=document.createElement('div');panel.className='k-emb';
+  panel.innerHTML='<p>Clique no desenho antes de usar as teclas do teclado.</p>';
+  const f=document.createElement('iframe');f.src=a.href;f.title='Simulador: '+label;f.allow='autoplay';panel.appendChild(f);
+  box.after(panel);btn.setAttribute('aria-expanded','true');btn.lastChild.textContent='Fechar simulador';open={btn,panel,label,html:a.dataset.kh};
+  panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
+ function deco(){document.querySelectorAll('a[href*="falstad.com/circuit/circuitjs.html?"]:not([data-k])').forEach(a=>{
+  a.dataset.k=1;const label=a.textContent.trim()||'Simular';
+  const b=document.createElement('button');b.type='button';b.className=['sbtn',...[...a.classList].filter(c=>c!=='sbtn')].join(' ');b.setAttribute('aria-expanded','false');
+  if(a.style.cssText)b.style.cssText=a.style.cssText;const sp=document.createElement('span');sp.innerHTML=a.innerHTML.trim()||label;a.dataset.kh=sp.innerHTML;b.append(sp);
+  b.addEventListener('click',()=>toggle(a,b,label));
+  a.before(b);a.textContent='';a.className='sbtn k-ghost k-icon';a.title='Abrir em tela cheia (nova aba)';a.setAttribute('aria-label',label+': abrir em tela cheia')})}
+ if(site){deco();const mo=new MutationObserver(deco);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}}
+
+/* menu de peças: fecha ao clicar fora ou com Esc */
+document.addEventListener('click',e=>{document.querySelectorAll('.k-menu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.k-menu[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});
+/* KIT: dados que rolam juntos. Todo <svg class="k-dado"> com 7 bolinhas (circle data-p="0".."6":
+   cima-esq, cima-dir, meio-esq, centro, meio-dir, baixo-esq, baixo-dir) mostra o mesmo número.
+   Segurar qualquer dado (mesmo dentro de link: joga em vez de navegar) ou um [data-dado-btn] faz rolar; soltar freia até parar (como o 555 + C2).
+   Passar o mouse no dado do logo dá uma rolada curta. Estado em window.kDado ({held, rolling, n}). */
+{const PIPS={1:[3],2:[0,6],3:[0,3,6],4:[0,1,5,6],5:[0,1,3,5,6],6:[0,1,2,4,5,6]};
+ const K=window.kDado={n:5,held:false,rolling:false};
+ const all=()=>document.querySelectorAll('svg.k-dado');
+ K.show=n=>{K.n=n;all().forEach(s=>s.querySelectorAll('[data-p]').forEach(c=>c.style.opacity=PIPS[n].includes(+c.dataset.p)?1:0))};
+ let delay=60,t=null,stopAt=700;
+ function tick(){let m;do m=1+Math.floor(Math.random()*6);while(m===K.n);K.show(m);
+  if(!K.held){delay*=1.2;if(delay>stopAt){K.rolling=false;t=null;dispatchEvent(new Event('kdado'));return}}
+  t=setTimeout(tick,delay)}
+ K.press=()=>{K.held=true;K.rolling=true;delay=60;stopAt=700;if(!t)tick();dispatchEvent(new Event('kdado'))};
+ K.release=()=>{if(!K.held)return;K.held=false;dispatchEvent(new Event('kdado'))};
+ K.spin=()=>{if(K.rolling)return;K.rolling=true;delay=90;stopAt=400;if(!t)tick()};
+ K.show(K.n);
+ document.addEventListener('pointerdown',e=>{const d=e.target.closest('[data-dado-btn],svg.k-dado');
+  if(!d)return;e.preventDefault();K.press();d.classList.add('k-press')});
+ document.addEventListener('click',e=>{if(e.target.closest('a svg.k-dado'))e.preventDefault()},true);   // dado dentro de link: joga em vez de navegar
+ const up=()=>{K.release();document.querySelectorAll('.k-press').forEach(x=>x.classList.remove('k-press'))};
+ addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ document.querySelectorAll('.k-logo').forEach(l=>l.addEventListener('mouseenter',K.spin));}
+</script><!--/KIT:js-->
+<script>
+const LINKS=/*LINKS*/{"binario": "https://www.falstad.com/circuit/circuitjs.html?cct=%24%201%200.001%2010.2%2050%205%2050%205e-11%0AL%2064%2064%2016%2064%200%200%20false%205%200%0Ax%20-120%2070%20-20%2070%204%2016%20c%5Cs%28vale%5Cs4%29%0AL%2064%20160%2016%20160%200%200%20false%205%200%0Ax%20-120%20166%20-20%20166%204%2016%20b%5Cs%28vale%5Cs2%29%0AL%2064%20256%2016%20256%200%201%20false%205%200%0Ax%20-120%20262%20-20%20262%204%2016%20a%5Cs%28vale%5Cs1%29%0A152%20320%20112%20384%20112%200%202%200%205%0Ax%20300%2084%20400%2084%204%2014%20OU%0A150%20320%20288%20384%20288%200%202%200%205%0Ax%20300%20262%20400%20262%204%2014%20E%0Aw%2064%2064%20240%2064%200%0Aw%20240%2064%20448%2064%200%0Aw%20240%2064%20240%20128%200%0Aw%20240%20128%20320%20128%200%0Aw%20240%20128%20240%20304%200%0Aw%20240%20304%20320%20304%200%0Aw%2064%20160%20208%20160%200%0Aw%20208%20160%20208%2096%200%0Aw%20208%2096%20320%2096%200%0Aw%20208%20160%20208%20272%200%0Aw%20208%20272%20320%20272%200%0Aw%2064%20256%20128%20256%200%0Aw%20128%20256%20128%20368%200%0Aw%20128%20368%20448%20368%200%0Aw%20384%20112%20448%20112%200%0Aw%20384%20288%20448%20288%200%0Ar%20448%2064%20512%2064%200%20220%0Ar%20448%20112%20512%20112%200%20220%0Ar%20448%20288%20512%20288%200%20220%0Ar%20448%20368%20512%20368%200%20220%0Ax%20424%2090%20524%2090%204%2012%20diag.%5Cs2%5Cs%3D%5Csc%0Ax%20424%20138%20524%20138%204%2012%20diag.%5Cs1%5Cs%3D%5Csb%5CsOU%5Csc%0Ax%20424%20314%20524%20314%204%2012%20meio%5Cs%3D%5Csb%5CsE%5Csc%0Ax%20424%20394%20524%20394%204%2012%20centro%5Cs%3D%5Csa%0Aw%20512%2064%20560%2064%200%0Aw%20560%200%20560%2064%200%0Aw%20560%2064%20560%20304%200%0Aw%20512%20112%20592%20112%200%0Aw%20592%2016%20592%20112%200%0Aw%20592%20112%20592%20272%200%0Aw%20512%20288%20624%20288%200%0Aw%20624%20128%20624%20160%200%0Aw%20624%20160%20624%20288%200%0Aw%20512%20368%20656%20368%200%0Aw%20656%20144%20656%20368%200%0Aw%20592%2016%20704%2016%200%0Aw%20704%2016%20704%2048%200%0A162%20704%2048%20704%2096%202%20default-led%201%200%200%200.01%0Ag%20704%2096%20704%20112%200%200%0Ax%20718%2078%20818%2078%204%2012%20diag1%0Aw%20560%200%20960%200%200%0Aw%20960%200%20960%2048%200%0A162%20960%2048%20960%2096%202%20default-led%201%200%200%200.01%0Ag%20960%2096%20960%20112%200%200%0Ax%20974%2078%201074%2078%204%2012%20diag2%0Aw%20624%20160%20704%20160%200%0Aw%20704%20160%20704%20192%200%0A162%20704%20192%20704%20240%202%20default-led%201%200%200%200.01%0Ag%20704%20240%20704%20256%200%200%0Ax%20718%20222%20818%20222%204%2012%20meio%0Aw%20656%20144%20832%20144%200%0Aw%20832%20144%20832%20192%200%0A162%20832%20192%20832%20240%202%20default-led%201%200%200%200.01%0Ag%20832%20240%20832%20256%200%200%0Ax%20846%20222%20946%20222%204%2012%20centro%0Aw%20624%20128%20960%20128%200%0Aw%20960%20128%20960%20192%200%0A162%20960%20192%20960%20240%202%20default-led%201%200%200%200.01%0Ag%20960%20240%20960%20256%200%200%0Ax%20974%20222%201074%20222%204%2012%20meio%0Aw%20560%20304%20704%20304%200%0Aw%20704%20304%20704%20336%200%0A162%20704%20336%20704%20384%202%20default-led%201%200%200%200.01%0Ag%20704%20384%20704%20400%200%200%0Ax%20718%20366%20818%20366%204%2012%20diag2%0Aw%20592%20272%20960%20272%200%0Aw%20960%20272%20960%20336%200%0A162%20960%20336%20960%20384%202%20default-led%201%200%200%200.01%0Ag%20960%20384%20960%20400%200%200%0Ax%20974%20366%201074%20366%204%2012%20diag1%0Ax%20-120%20-260%20-20%20-260%204%2016%20DADO%5CsBIN%C3%81RIO%5Cs%28sem%5Cs4017%2C%5Cssem%5Csdiodos%29%0Ax%20-120%20-238%20-20%20-238%204%2016%20%E2%91%A0%5Cs3%5Csbits%5Csguardam%5Cso%5Csn%C3%BAmero%3A%5Csc%5Csvale%5Cs4%2C%5Csb%5Csvale%5Cs2%2C%0Ax%20-120%20-216%20-20%20-216%204%2016%20%5Cs%5Cs%5Csa%5Csvale%5Cs1.%5CsEx.%3A%5Cs1%5Cs0%5Cs1%5Cs%3D%5Cs4%5Csmais%5Cs1%5Cs%3D%5Cs5.%0Ax%20-120%20-194%20-20%20-194%204%2016%20%E2%91%A1%5Cscentro%5Cs%3D%5Csa%5Cs%28acende%5Csnos%5Cs%C3%ADmpares%29%0Ax%20-120%20-172%20-20%20-172%204%2016%20%E2%91%A2%5Csdiagonal%5Cs1%5Cs%3D%5Csb%5CsOU%5Csc%5Cs%28todos%5Csmenos%5Cso%5Cs1%29%0Ax%20-120%20-150%20-20%20-150%204%2016%20%E2%91%A3%5Csdiagonal%5Cs2%5Cs%3D%5Csc%5Cs%284%2C%5Cs5%5Cse%5Cs6%29%0Ax%20-120%20-128%20-20%20-128%204%2016%20%E2%91%A4%5Csmeio%5Cs%3D%5Csb%5CsE%5Csc%5Cs%28s%C3%B3%5Cso%5Cs6%29%0Ax%20-120%20-106%20-20%20-106%204%2016%20COMO%5CsTESTAR%3A%5Csclique%5Csnos%5Csquadradinhos%5CsH%2FL%5Cs%C3%A0%0Ax%20-120%20-84%20-20%20-84%204%2016%20esquerda%5Cse%5Csmonte%5Cs001%2C%5Cs010%5Cs%E2%80%A6%5Cs110.%0A", "kit": "https://www.falstad.com/circuit/circuitjs.html?cct=%3Ccir%20f%3D%221%22%20ts%3D%220.001%22%20ic%3D%2210.2%22%20cb%3D%2250%22%20pb%3D%2250%22%20vr%3D%224.5%22%20mts%3D%225e-11%22%3E%0A%3CRingCounter%20x%3D%2296%20160%20112%20160%22%20f%3D%224%22%20bi%3D%227%22%2F%3E%0A%3CR%20x%3D%2232%20192%2032%20160%22%20f%3D%220%22%20wf%3D%222%22%20fr%3D%221%22%20maxv%3D%222.25%22%20bias%3D%222.25%22%2F%3E%0A%3Cw%20x%3D%2232%20192%2096%20192%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22320%20128%20320%20112%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22320%20112%20368%20112%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22368%20112%20368%20224%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22368%20224%20320%20224%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22102%20-360%20302%20-360%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22Q0%22%2F%3E%0A%3Cx%20x%3D%22134%20-358%20334%20-358%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22face%205%22%2F%3E%0A%3Cw%20x%3D%22128%20128%20128%20-352%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22128%20-352%20432%20-352%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22432%20-352%20624%20-352%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22432%20-352%20432%20-320%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22432%20-320%20480%20-320%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cx%20x%3D%22436%20-298%20636%20-298%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22D3%22%2F%3E%0A%3Cw%20x%3D%22624%20-352%20624%20-320%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22624%20-320%20672%20-320%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cx%20x%3D%22628%20-298%20828%20-298%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22D5%22%2F%3E%0A%3Cx%20x%3D%22134%20-296%20334%20-296%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22Q1%22%2F%3E%0A%3Cx%20x%3D%22166%20-294%20366%20-294%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22face%202%22%2F%3E%0A%3Cw%20x%3D%22160%20128%20160%20-288%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22160%20-288%20224%20-288%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%22230%20-283%20430%20-283%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22sem%20diodo%22%2F%3E%0A%3Cx%20x%3D%22166%20-232%20366%20-232%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22Q2%22%2F%3E%0A%3Cx%20x%3D%22198%20-230%20398%20-230%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22face%203%22%2F%3E%0A%3Cw%20x%3D%22192%20128%20192%20-224%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22192%20-224%20432%20-224%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22432%20-224%20432%20-192%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22432%20-192%20480%20-192%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cx%20x%3D%22436%20-170%20636%20-170%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22D4%22%2F%3E%0A%3Cx%20x%3D%22198%20-168%20398%20-168%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22Q3%22%2F%3E%0A%3Cx%20x%3D%22230%20-166%20430%20-166%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22face%204%22%2F%3E%0A%3Cw%20x%3D%22224%20128%20224%20-160%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22224%20-160%20624%20-160%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22624%20-160%20624%20-128%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22624%20-128%20672%20-128%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cx%20x%3D%22628%20-106%20828%20-106%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22D6%22%2F%3E%0A%3Cx%20x%3D%22230%20-104%20430%20-104%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22Q4%22%2F%3E%0A%3Cx%20x%3D%22262%20-102%20462%20-102%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22face%206%22%2F%3E%0A%3Cw%20x%3D%22256%20128%20256%20-96%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22256%20-96%20624%20-96%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22624%20-96%20720%20-96%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22624%20-96%20624%20-64%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22624%20-64%20672%20-64%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cx%20x%3D%22628%20-42%20828%20-42%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22D12%22%2F%3E%0A%3Cw%20x%3D%22720%20-96%20720%20-64%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22720%20-64%20768%20-64%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cx%20x%3D%22724%20-42%20924%20-42%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22D13%22%2F%3E%0A%3Cx%20x%3D%22262%20-40%20462%20-40%22%20f%3D%224%22%20si%3D%2214%22%20te%3D%22Q5%22%2F%3E%0A%3Cx%20x%3D%22294%20-38%20494%20-38%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22face%201%22%2F%3E%0A%3Cw%20x%3D%22288%20128%20288%20-32%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22288%20-32%20432%20-32%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22432%20-32%20528%20-32%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22432%20-32%20432%200%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22432%200%20480%200%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cx%20x%3D%22436%2022%20636%2022%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22D2%22%2F%3E%0A%3Cw%20x%3D%22528%20-32%20528%200%22%20f%3D%220%22%2F%3E%0A%3Cd%20x%3D%22576%200%20528%200%22%20f%3D%222%22%20mo%3D%22default%22%2F%3E%0A%3Cx%20x%3D%22532%2022%20732%2022%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22D1%20%28virado%29%22%2F%3E%0A%3Cw%20x%3D%22480%20-608%20480%20-320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22480%20-320%20480%20-192%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22480%20-192%20480%200%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22480%20-608%20928%20-608%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22928%20-608%20992%20-608%22%20f%3D%220%22%20r%3D%22510%22%2F%3E%0A%3Cx%20x%3D%22944%20-620%201144%20-620%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22R5%22%2F%3E%0A%3Cx%20x%3D%22488%20-618%20688%20-618%22%20f%3D%224%22%20si%3D%2213%22%20te%3D%22centro%20%28D8%29%22%2F%3E%0A%3CLED%20x%3D%221248%20-576%201248%20-528%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%221248%20-528%201248%20-512%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%221262%20-546%201462%20-546%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22centro%22%2F%3E%0A%3Cw%20x%3D%22576%20-544%20576%200%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22576%20-544%20928%20-544%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22928%20-544%20992%20-544%22%20f%3D%220%22%20r%3D%22100%22%2F%3E%0A%3Cx%20x%3D%22944%20-556%201144%20-556%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22R4%22%2F%3E%0A%3Cx%20x%3D%22584%20-554%20784%20-554%22%20f%3D%224%22%20si%3D%2213%22%20te%3D%22diagonal%201%20%28D7%2C%20D9%29%22%2F%3E%0A%3CR%20x%3D%221376%20-704%201376%20-736%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%224.5%22%2F%3E%0A%3CLED%20x%3D%221376%20-704%201376%20-656%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cx%20x%3D%221390%20-674%201590%20-674%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22diag.%201%22%2F%3E%0A%3CR%20x%3D%221120%20-448%201120%20-480%22%20f%3D%220%22%20wf%3D%220%22%20maxv%3D%224.5%22%2F%3E%0A%3CLED%20x%3D%221120%20-448%201120%20-400%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cx%20x%3D%221134%20-418%201334%20-418%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22diag.%201%22%2F%3E%0A%3Cw%20x%3D%22672%20-480%20672%20-320%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22672%20-320%20672%20-128%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22672%20-128%20672%20-64%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22672%20-480%20928%20-480%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22928%20-480%20992%20-480%22%20f%3D%220%22%20r%3D%22100%22%2F%3E%0A%3Cx%20x%3D%22944%20-492%201144%20-492%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22R6%22%2F%3E%0A%3Cx%20x%3D%22680%20-490%20880%20-490%22%20f%3D%224%22%20si%3D%2213%22%20te%3D%22diagonal%202%20%28D10%2C%20D14%29%22%2F%3E%0A%3CLED%20x%3D%221120%20-704%201120%20-656%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%221120%20-656%201120%20-640%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%221134%20-674%201334%20-674%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22diag.%202%22%2F%3E%0A%3CLED%20x%3D%221376%20-448%201376%20-400%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%221376%20-400%201376%20-384%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%221390%20-418%201590%20-418%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22diag.%202%22%2F%3E%0A%3Cw%20x%3D%22768%20-416%20768%20-64%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22768%20-416%20928%20-416%22%20f%3D%220%22%2F%3E%0A%3Cr%20x%3D%22928%20-416%20992%20-416%22%20f%3D%220%22%20r%3D%22100%22%2F%3E%0A%3Cx%20x%3D%22944%20-428%201144%20-428%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22R7%22%2F%3E%0A%3Cx%20x%3D%22776%20-426%20976%20-426%22%20f%3D%224%22%20si%3D%2213%22%20te%3D%22meio%20%28D15%2C%20D16%29%22%2F%3E%0A%3CLED%20x%3D%221120%20-576%201120%20-528%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%221120%20-528%201120%20-512%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%221134%20-546%201334%20-546%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22meio%22%2F%3E%0A%3CLED%20x%3D%221376%20-576%201376%20-528%22%20f%3D%221%22%20mo%3D%22old-default-led%22%20cr%3D%221%22%20cg%3D%220%22%20cb%3D%220%22%20mbc%3D%220.01%22%2F%3E%0A%3Cg%20x%3D%221376%20-528%201376%20-512%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%221390%20-546%201590%20-546%22%20f%3D%224%22%20si%3D%2212%22%20te%3D%22meio%22%2F%3E%0A%3Cw%20x%3D%22992%20-608%201248%20-608%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221248%20-608%201248%20-576%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22992%20-544%201040%20-544%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221040%20-544%201040%20-768%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221040%20-768%201440%20-768%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221440%20-768%201440%20-656%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221440%20-656%201376%20-656%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221040%20-544%201040%20-400%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221040%20-400%201120%20-400%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22992%20-480%201024%20-480%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221024%20-480%201024%20-496%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221024%20-496%201088%20-496%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221088%20-496%201088%20-736%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221088%20-736%201120%20-736%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221120%20-736%201120%20-704%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221088%20-496%201312%20-496%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221312%20-496%201312%20-448%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221312%20-448%201376%20-448%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%22992%20-416%201056%20-416%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221056%20-416%201056%20-576%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221056%20-576%201120%20-576%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221056%20-576%201056%20-624%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221056%20-624%201440%20-624%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221440%20-624%201440%20-576%22%20f%3D%220%22%2F%3E%0A%3Cw%20x%3D%221440%20-576%201376%20-576%22%20f%3D%220%22%2F%3E%0A%3Cx%20x%3D%221150%20-820%201350%20-820%22%20f%3D%224%22%20si%3D%2218%22%20te%3D%22A%20FACE%20DO%20DADO%22%2F%3E%0A%3Cx%20x%3D%22-420%20-620%20-220%20-620%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22DIODOS%20DO%20DADO%20DO%20KIT%22%2F%3E%0A%3Cx%20x%3D%22-420%20-599%20-220%20-599%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22%E2%91%A0%20O%204017%20liga%20UMA%20sa%C3%ADda%20por%20vez%22%2F%3E%0A%3Cx%20x%3D%22-420%20-578%20-220%20-578%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22%20%20%20%28o%20rel%C3%B3gio%20de%201%20Hz%20faz%20ele%20andar%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-557%20-220%20-557%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22%E2%91%A1%20Os%20diodos%20levam%20a%20energia%20da%20sa%C3%ADda%22%2F%3E%0A%3Cx%20x%3D%22-420%20-536%20-220%20-536%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22%20%20%20ligada%20at%C3%A9%20os%20LEDs%20certos.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-515%20-220%20-515%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22%E2%91%A2%20A%20diagonal%201%20vem%20do%20%2B%3A%20acende%20quando%22%2F%3E%0A%3Cx%20x%3D%22-420%20-494%20-220%20-494%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22%20%20%20o%20Q5%20est%C3%A1%20DESLIGADO%20%28D1%20virado%29.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-473%20-220%20-473%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22%20%20%20Ou%20seja%3A%20em%20todos%20os%20n%C3%BAmeros%20menos%20o%201.%22%2F%3E%0A%3Cx%20x%3D%22-420%20-452%20-220%20-452%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22%E2%91%A3%20Q0%3D5%20%20Q1%3D2%20%20Q2%3D3%20%20Q3%3D4%20%20Q4%3D6%20%20Q5%3D1%22%2F%3E%0A%3Cx%20x%3D%22-420%20-431%20-220%20-431%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22COMO%20OLHAR%3A%20veja%20qual%20sa%C3%ADda%20est%C3%A1%20verde%22%2F%3E%0A%3Cx%20x%3D%22-420%20-410%20-220%20-410%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22e%20quais%20LEDs%20acendem.%20Aumente%20a%22%2F%3E%0A%3Cx%20x%3D%22-420%20-389%20-220%20-389%22%20f%3D%224%22%20si%3D%2216%22%20te%3D%22velocidade%20se%20estiver%20devagar.%22%2F%3E%0A%3C%2Fcir%3E%0A"}/*FIM*/;
+const G=['C','D1','D2','M'], GN={C:'centro',D1:'diagonal 1',D2:'diagonal 2',M:'meio'};
+const COL={C:'#e8590c',D1:'#1c7ed6',D2:'#9c36b5',M:'#2b8a3e'};
+const PG={C:[3],D1:[0,6],D2:[1,5],M:[2,4]};          // 0 TL,1 TR,2 ML,3 C,4 MR,5 BL,6 BR
+const LIT={C:[1,3,5],D1:[2,3,4,5,6],D2:[4,5,6],M:[6]};
+const XY=[[25,25],[75,25],[25,50],[50,50],[75,50],[25,75],[75,75]];
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o={})=>{const e=el('text',Object.assign({x,y,'font-size':14},o),p);e.textContent=t;return e};
+const on=(g,n)=>LIT[g].includes(n);
+const grp=i=>G.find(g=>PG[g].includes(i));
+function mkDie(svg){svg.innerHTML='';const pips=XY.map((p,i)=>el('circle',{cx:p[0],cy:p[1],r:10,class:'pip',fill:'#e9e6df',stroke:COL[grp(i)],'stroke-width':3},svg));
+ return n=>pips.forEach((c,i)=>c.setAttribute('fill',n&&on(grp(i),n)?COL[grp(i)]:'#e9e6df'))}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* 1 */
+(()=>{const set=mkDie($('#bigdie')),t=$('#t1');
+ let h='<tr><th>número</th>'+[1,2,3,4,5,6].map(n=>`<th data-n="${n}" style="cursor:pointer;font-size:1.1rem;color:#1f2328">${n}</th>`).join('')+'</tr>';
+ G.forEach(g=>h+=`<tr><td style="text-align:left"><span class="tag t${g}">${GN[g]}</span></td>`+[1,2,3,4,5,6].map(n=>`<td data-n="${n}" style="color:${COL[g]};font-size:1.2rem">${on(g,n)?'●':''}</td>`).join('')+'</tr>');
+ t.innerHTML=h;
+ ['mouseover','click'].forEach(ev=>t.addEventListener(ev,e=>{const c=e.target.closest('[data-n]');if(!c)return;const n=+c.dataset.n;set(n);
+  $$('#t1 [data-n]').forEach(x=>x.style.background=+x.dataset.n===n?'#fff3bf':'')}));
+ set(6)})();
+
+/* 2: matriz de diodos */
+function matrix(P,mode0){const svg=$('#mx'+P);let mode=mode0,n=1,play=true;
+ const RY=k=>80+(k-1)*58, CX={C:330,D1:440,D2:550,M:660};
+ const setDie=mkDie($('#die2'+P));
+ const isComp=()=>['kit','min','min6'].includes(mode);
+ const MODE={ou:'<b>Só OU: 12 diodos.</b> Cada time recebe um diodo de cada número em que acende: centro 3, diagonal 1 cinco, diagonal 2 três e meio 1. <b>Por que funciona:</b> é o jeito mais direto, sem truque nenhum. <b>O que piora:</b> gasta muita peça. A diagonal 1 sozinha usa 5 diodos.',
+  nosso:'<b>O jeito inicial: 9 diodos.</b> A diagonal 1 <b>pega carona</b>: ela acende sempre que a diagonal 2 acende (no 4, 5 e 6). Então o <b>D18</b> (embaixo, entre as duas colunas) empresta a energia da diagonal 2 para a diagonal 1, e só faltam os diodos do 2 e do 3. O meio é um fio direto da saída do 6. Conta: 3 + 2 + 1 + 3 = 9. <b>O que piora:</b> no 4, 5 e 6 a energia da diagonal 1 passa por <b>dois</b> diodos (cada um come uns 0,7 V) e ela acende um pouco mais fraquinha.',
+  kit:'<b>O do kit: 8 diodos.</b> A diagonal 1 sai do + da pilha e entra na saída do 1 pelo <b>D1 virado</b> (o truque logo abaixo): acende sempre, menos no 1. O meio ainda tem o <b>D13</b>, que a lógica não precisa. Ele está lá para que todos os caminhos percam os mesmos 0,7 V (as bolinhas ficam com o mesmo brilho) e para a corrente no pino do chip não ficar forte demais (uns 18 mA). Conta: 3 + 1 + 3 + 1 = 8.',
+  min:'<b>Kit sem o D13: 7 diodos.</b> O meio vira um fio direto da saída do 6. <b>Por que funciona:</b> só uma saída alimenta o meio, então não há nada para separar. <b>O que piora:</b> o meio fica mais forte que o resto, e a corrente no pino sobe para uns 25 mA, perto do limite do chip.',
+  min6:'<b>Kit sem D13 e sem D1: 6 diodos.</b> A diagonal 1 vai do + direto para a saída do 1, por um fio. <b>Por que funciona:</b> no 1 a saída liga e a diagonal apaga, igual antes. <b>O que piora:</b> a corrente que <b>entra</b> no pino do 1 chega a uns 25 mA, no limite do chip. Para ficar seguro, troque o R4 por um resistor maior (uns 120 Ω). É o mínimo possível com o 4017.'};
+ function diodes(){const L=[];G.forEach(g=>{
+   if(g==='D1'&&isComp()){L.push([1,g,mode==='min6'?'rw':'r']);return}
+   if(g==='D1'&&mode==='nosso'){L.push([2,g,'d'],[3,g,'d']);return}
+   if(g==='M'&&['nosso','min','min6'].includes(mode)){L.push([6,g,'w']);return}
+   LIT[g].forEach(k=>L.push([k,g,'d']))});return L}
+ function led(x,y,lit,g,gnd){el('circle',{cx:x,cy:y,r:11,fill:lit?COL[g]:'#e9e6df',stroke:COL[g],'stroke-width':2},svg);
+  if(lit)el('circle',{cx:x,cy:y,r:19,fill:'none',stroke:COL[g],'stroke-width':1.5,opacity:.45},svg);
+  if(gnd){el('line',{x1:x,y1:y+11,x2:x,y2:y+22,stroke:'#555','stroke-width':2},svg);
+   el('line',{x1:x-10,y1:y+22,x2:x+10,y2:y+22,stroke:'#555','stroke-width':2},svg);el('line',{x1:x-6,y1:y+27,x2:x+6,y2:y+27,stroke:'#555','stroke-width':2},svg)}}
+ function draw(){svg.innerHTML='';const D=diodes(),comp=isComp();
+  for(let k=1;k<=6;k++){const y=RY(k),act=k===n;
+   el('rect',{x:10,y:y-17,width:150,height:34,rx:8,fill:act?'#fff3bf':'#f1efe9',stroke:act?'#f59f00':'#ccc'},svg);
+   tx(svg,20,y+5,`saída do ${k}`);tx(svg,106,y+5,act?'4,5 V':'0 V',{'font-size':13,'font-weight':700,fill:act?'#e8590c':'#888'});
+   el('line',{x1:160,y1:y,x2:690,y2:y,stroke:act?'#f59f00':'#bbb','stroke-width':act?4:2},svg)}
+  G.forEach(g=>{const x=CX[g],cp=comp&&g==='D1',lit=cp?n!==1:on(g,n);
+   if(cp){tx(svg,x-24,16,'+4,5 V',{'font-size':13,'font-weight':700,fill:'#e03131'});
+    el('line',{x1:x,y1:22,x2:x,y2:RY(1),stroke:lit?COL[g]:'#bbb','stroke-width':lit?4:2,class:lit?'flow':''},svg);led(x,40,lit,g,false);
+    tx(svg,x+16,62,GN[g],{'font-size':12,fill:COL[g],'font-weight':700})}
+   else{el('line',{x1:x,y1:RY(1)-25,x2:x,y2:425,stroke:lit?COL[g]:'#bbb','stroke-width':lit?4:2,class:lit?'flow':''},svg);led(x,425,lit,g,true);
+    tx(svg,x-34,476,GN[g],{'font-size':12,fill:COL[g],'font-weight':700})}});
+  if(mode==='nosso'){const a=on('D2',n),c=a?COL.D2:'#555',y=400;   // D18: diagonal 2 -> diagonal 1
+   el('line',{x1:550,y1:y,x2:440,y2:y,stroke:a?COL.D2:'#bbb','stroke-width':a?4:2,class:a?'flow':''},svg);
+   el('path',{d:`M505 ${y-8} L505 ${y+8} L489 ${y} Z`,fill:a?c:'#fff',stroke:c,'stroke-width':2},svg);
+   el('line',{x1:487,y1:y-9,x2:487,y2:y+9,stroke:c,'stroke-width':2.5},svg);
+   [440,550].forEach(x=>el('circle',{cx:x,cy:y,r:3.5,fill:c},svg));tx(svg,484,y-14,'D18',{'font-size':12,'font-weight':700,fill:c})}
+  D.forEach(([k,g,tp])=>{const x=CX[g],y=RY(k),act=(tp==='r'||tp==='rw')?n!==1:k===n,c=act?COL[g]:'#555';
+   if(tp==='w'||tp==='rw'){el('circle',{cx:x,cy:y,r:6,fill:c},svg);tx(svg,x+8,y-8,tp==='rw'?'fio (sem D1)':'fio',{'font-size':11,fill:'#555'});return}
+   // diodo na diagonal entre a linha (esquerda) e a coluna (acima/abaixo); virado = aponta para a linha
+   const gr=el('g',{transform:`translate(${x-14},${y-14}) rotate(${tp==='r'?-135:-45})`},svg);
+   el('line',{x1:-20,y1:0,x2:0,y2:0,stroke:c,'stroke-width':2},gr);
+   el('path',{d:'M-14 -7 L-14 7 L-2 0 Z',fill:act?c:'#fff',stroke:c,'stroke-width':2},gr);
+   el('line',{x1:-1,y1:-8,x2:-1,y2:8,stroke:c,'stroke-width':2.5},gr);
+   el('circle',{cx:x,cy:y,r:3.5,fill:c},svg)});
+  if(comp&&n!==1)el('line',{x1:440,y1:RY(1),x2:160,y2:RY(1),stroke:COL.D1,'stroke-width':4,class:'flow'},svg);
+  $('#cnt2'+P).textContent=`${D.filter(d=>d[2]==='d'||d[2]==='r').length+(mode==='nosso'?1:0)} diodos`;$('#mode2'+P).innerHTML=MODE[mode];$('#n2'+P).textContent=`número ${n}`;setDie(n);
+  const act=D.filter(([k,g,tp])=>tp!=='r'&&tp!=='rw'&&k===n).map(d=>GN[d[1]]);
+  let s=`<b>Número ${n}:</b> a saída do ${n} está ligada. `+(act.length?`As portinhas dessa linha deixam a energia descer até: ${act.join(', ')}. `:'Nenhuma portinha nessa linha. ');
+  if(comp)s+=n===1?'A diagonal 1 apaga: a saída do 1 está ligada, igual ao +. Sem diferença entre os dois lados, a energia não anda.':'A diagonal 1 acende: a saída do 1 está desligada (0 V) e "engole" a energia que vem do + (a linha azul anda para a esquerda).';
+  if(mode==='nosso'&&on('D2',n))s+=' A diagonal 1 pega carona na diagonal 2, pelo D18.';
+  $('#cap2'+P).innerHTML=s}
+ $$('#modes'+P+' [data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('#modes'+P+' [data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ $('#play2'+P).onclick=()=>{play=!play;$('#play2'+P).classList.toggle('on',play);$('#play2'+P).textContent=play?'▶ rodando':'⏸ parado'};
+ $('#step2'+P).onclick=()=>{n=n%6+1;draw()};
+ setInterval(()=>{if(play){n=n%6+1;draw()}},1600);draw()}
+matrix('A','nosso');matrix('B','ou');
+
+/* 3: o truque */
+(()=>{const W=(s,pts,c,cl)=>el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':3,class:cl||''},s);
+ const R=(s,x,y)=>el('rect',{x:x-8,y,width:16,height:40,fill:'#fff',stroke:'#555','stroke-width':2},s);
+ const LED=(s,x,y,lit)=>{el('path',{d:`M${x-12} ${y} L${x+12} ${y} L${x} ${y+20} Z`,fill:lit?'#fa5252':'#fff',stroke:'#c92a2a','stroke-width':2},s);
+  el('line',{x1:x-12,y1:y+20,x2:x+12,y2:y+20,stroke:'#c92a2a','stroke-width':2.5},s);if(lit)el('circle',{cx:x,cy:y+10,r:24,fill:'#fa5252',opacity:.18},s)};
+ const DI=(s,x,y,a)=>{el('path',{d:`M${x-10} ${y} L${x+10} ${y} L${x} ${y+16} Z`,fill:a?'#1c7ed6':'#fff',stroke:'#1c7ed6','stroke-width':2},s);
+  el('line',{x1:x-10,y1:y+16,x2:x+10,y2:y+16,stroke:'#1c7ed6','stroke-width':2.5},s)};
+ const OUT=(s,x,w,nm,hi)=>{el('rect',{x:x-w/2,y:250,width:w,height:44,rx:8,fill:hi?'#fff3bf':'#f1efe9',stroke:hi?'#f59f00':'#bbb'},s);
+  tx(s,x-w/2+8,268,nm,{'font-size':13});tx(s,x-w/2+8,286,hi?'4,5 V':'0 V',{'font-weight':700,'font-size':13,fill:hi?'#e8590c':'#555'})};
+ const s1=$('#tr1');let hi=false;
+ function d1(){s1.innerHTML='';const lit=!hi,c=lit?'#1c7ed6':'#999',cl=lit?'flow':'';
+  tx(s1,70,22,'+4,5 V',{'font-weight':700,fill:'#e03131'});W(s1,[[100,30],[100,60]],c,cl);R(s1,100,60);tx(s1,116,85,'100 Ω',{fill:'#666','font-size':12});
+  W(s1,[[100,100],[100,130]],c,cl);LED(s1,100,130,lit);tx(s1,126,146,'LEDs (diag. 1)',{fill:'#666','font-size':12});
+  W(s1,[[100,150],[100,190]],c,cl);DI(s1,100,190,lit);tx(s1,118,204,'D1 virado',{fill:'#666','font-size':12});
+  W(s1,[[100,206],[100,250]],c,cl);OUT(s1,100,120,'saída do "1"',hi);
+  tx(s1,240,60,'em cima: 4,5 V',{fill:'#e03131'});tx(s1,240,88,`embaixo: ${hi?'4,5 V':'0 V'}`,{fill:hi?'#e8590c':'#555'});
+  tx(s1,240,124,`diferença: ${hi?'0 V':'4,5 V'}`,{'font-weight':700});
+  tx(s1,240,154,lit?'→ a energia passa':'→ nada passa',{'font-weight':700,fill:lit?'#1c7ed6':'#999'});
+  tx(s1,240,184,lit?'→ diagonal ACESA':'→ diagonal APAGADA',{'font-weight':700,fill:lit?'#c92a2a':'#999'});
+  $('#tr1b').textContent=hi?'clique: sortear outro número':'clique: sortear o número 1';
+  $('#tr1c').innerHTML=hi?'<b>Número 1:</b> a saída do 1 liga e fica em 4,5 V. Os dois lados ficam iguais e a diagonal apaga. Só o centro acende: ⚀.':'<b>Qualquer número de 2 a 6:</b> a saída do 1 está desligada (0 V) e "engole" a energia que vem do +. A diagonal 1 acende. Um diodo faz o trabalho de cinco!'}
+ $('#tr1b').onclick=()=>{hi=!hi;d1()};d1();
+ const s2=$('#tr2');let n=3;
+ function d2(){s2.innerHTML='';const lo1=n!==1,lo2=n!==2;
+  tx(s2,70,22,'+4,5 V',{'font-weight':700,fill:'#e03131'});W(s2,[[100,30],[100,60]],'#1c7ed6','flow');R(s2,100,60);
+  W(s2,[[100,100],[100,130]],'#1c7ed6','flow');LED(s2,100,130,true);W(s2,[[100,150],[100,170]],'#1c7ed6','flow');W(s2,[[55,170],[145,170]],'#1c7ed6');
+  [[55,lo1,'saída "1"',n===1],[145,lo2,'saída "2"',n===2]].forEach(([x,lo,nm,h])=>{const c=lo?'#1c7ed6':'#999';
+   W(s2,[[x,170],[x,190]],c,lo?'flow':'');DI(s2,x,190,lo);W(s2,[[x,206],[x,250]],c,lo?'flow':'');OUT(s2,x,84,nm,h)});
+  tx(s2,220,120,'sorteado: '+n,{'font-weight':700});tx(s2,220,150,'→ diagonal ACESA',{'font-weight':700,fill:'#c92a2a'});
+  tx(s2,220,178,n===1?'(a corrente sai pelo "2")':n===2?'(a corrente sai pelo "1")':'(sai pelos dois)',{fill:'#666','font-size':13});
+  $('#tr2c').innerHTML=`Em <b>todo</b> número a diagonal acende, até no ${n<=2?n:'1 e no 2'}. Quando uma saída liga, a outra continua desligada e a energia escapa por ela. Não tem como apagar!`;
+  $$('#tr2b button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
+ $('#tr2b').innerHTML=[1,2,3,4,5,6].map(k=>`<button data-n="${k}">nº ${k}</button>`).join('');
+ $$('#tr2b button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;d2()});d2()})();
+
+/* 4, 5, 7: binário */
+(()=>{let n=1,auto=null,hl=null;
+ const bits=k=>[(k>>2)&1,(k>>1)&1,k&1];
+ const F={C:k=>k&1,D1:k=>((k>>1)|(k>>2))&1,D2:k=>(k>>2)&1,M:k=>(k>>1)&(k>>2)&1};
+ const d4=mkDie($('#die4')),d7=mkDie($('#die7'));
+ function table(){let h='<tr><th>nº</th><th>c (4)</th><th>b (2)</th><th>a (1)</th>'+G.map(g=>`<th><span class="tag t${g}">${GN[g]}</span></th>`).join('')+'</tr>';
+  for(let k=0;k<8;k++){const [c,b,a]=bits(k),nv=k===0||k===7;
+   h+=`<tr data-k="${k}" class="${nv?'never':''}${k===n?' cur':''}"><td><b>${k}</b></td><td data-c="c">${c}</td><td data-c="b">${b}</td><td data-c="a">${a}</td>`+
+    G.map(g=>`<td data-c="${g}" style="color:${COL[g]};font-size:1.1rem">${nv?'×':(on(g,k)?'●':'')}</td>`).join('')+'</tr>'}
+  $('#tb').innerHTML=h;mark()}
+ function mark(){if(!hl)return;$$('#tb tr[data-k]').forEach(tr=>{const k=+tr.dataset.k,[c,b,a]=bits(k),q=s=>tr.querySelector(`[data-c="${s}"]`).classList;
+  if(hl==='C'&&a){q('a').add('ha');q('C').add('ha')}
+  if(hl==='D1'){if(b)q('b').add('hb');if(c)q('c').add('hc');if(b||c)q('D1').add(b&&c?'hbc':b?'hb':'hc')}
+  if(hl==='D2'&&c){q('c').add('hc');q('D2').add('hc')}
+  if(hl==='M'&&b&&c){q('b').add('hbc');q('c').add('hbc');q('M').add('hbc')}})}
+ function set(k){n=k;$$('.bit').forEach(d=>{const v=(n>>+d.dataset.b)&1;d.textContent=v;d.classList.toggle('one',!!v)});
+  const [c,b,a]=bits(n);$('#sum4').innerHTML=`${c?4:0} + ${b?2:0} + ${a?1:0} = <span style="font-size:1.6rem">${n}</span>`+(n===0||n===7?' <span class="small">(não existe no dado)</span>':'');
+  d4(n);d7(n);table();gates();circ()}
+ function circ(){if(!hl)return;$('#circ5wrap').style.display='';const s=$('#circ5');s.innerHTML='';const [c,b,a]=bits(n),bv={a,b,c};
+  const lit=F[hl](n),col=COL[hl];
+  const W=(pts,v,cl)=>el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:v?col:'#bbb','stroke-width':v?4:2,class:cl?'flow':''},s);
+  const IN=(x,y,k)=>{const v=bv[k];el('rect',{x,y:y-16,width:52,height:32,rx:6,fill:v?'#1f2328':'#fff',stroke:'#1f2328','stroke-width':2},s);
+   tx(s,x+8,y+5,`${k}=${v}`,{fill:v?'#fff':'#1f2328','font-weight':700});tx(s,x+56,y-8,v?'4,5 V':'0 V',{'font-size':11,fill:'#888'})};
+  const RES=(x,y,v,f)=>{W([[x,y],[x+14,y]],v,f);el('rect',{x:x+14,y:y-8,width:40,height:16,fill:'#fff',stroke:'#555','stroke-width':2},s);W([[x+54,y],[x+68,y]],v,f)};
+  const LED=(x,y,v)=>{el('path',{d:`M${x} ${y-12} L${x} ${y+12} L${x+20} ${y} Z`,fill:v?col:'#fff',stroke:col,'stroke-width':2},s);
+   el('line',{x1:x+20,y1:y-12,x2:x+20,y2:y+12,stroke:col,'stroke-width':2.5},s);if(v)el('circle',{cx:x+10,cy:y,r:22,fill:col,opacity:.15},s);
+   W([[x+20,y],[x+40,y],[x+40,y+16]],v,v);el('line',{x1:x+30,y1:y+16,x2:x+50,y2:y+16,stroke:'#555','stroke-width':2},s);el('line',{x1:x+35,y1:y+21,x2:x+45,y2:y+21,stroke:'#555','stroke-width':2},s)};
+  const DI=(x,y,dir,v)=>{const g=el('g',{transform:`translate(${x},${y}) rotate(${dir})`},s);// aponta para +x local
+   el('path',{d:'M-9 -9 L-9 9 L7 0 Z',fill:v?col:'#fff',stroke:col,'stroke-width':2},g);el('line',{x1:8,y1:-10,x2:8,y2:10,stroke:col,'stroke-width':2.5},g)};
+  const head=(x,t,sub)=>{tx(s,x,22,t,{'font-weight':700,'font-size':15});tx(s,x,40,sub,{'font-size':12,fill:'#6b7280'})};
+  el('line',{x1:500,y1:10,x2:500,y2:290,stroke:'#ddd','stroke-width':2,'stroke-dasharray':'4 6'},s);
+  if(hl==='C'||hl==='D2'){const k=hl==='C'?'a':'c';
+   [[0,'com chip?','não precisa: é um fio'],[500,'só com diodos?','também é só um fio']].forEach(([x0,t,st])=>{head(x0+20,t,st);
+    IN(x0+30,150,k);W([[x0+82,150],[x0+200,150]],lit,lit);RES(x0+200,150,lit,lit);W([[x0+268,150],[x0+300,150]],lit,lit);LED(x0+300,150,lit)});
+   $('#circ5t').innerHTML=`O fio <b>${k}</b> vai direto para o resistor e o LED. Quando ${k} = 1 (4,5 V), acende. Nenhuma peça a mais!`;return}
+  const g2=hl==='D1'?'OU':'E';
+  // esquerda: porta
+  head(20,`com chip: porta ${g2}`,hl==='D1'?'1 das 4 portas do 74HC32':'1 das 4 portas do 74HC08');
+  IN(30,110,'b');IN(30,190,'c');W([[82,110],[150,110],[150,135],[190,135]],b);W([[82,190],[150,190],[150,165],[190,165]],c);
+  if(hl==='D1')el('path',{d:'M186 120 Q212 150 186 180 Q262 180 290 150 Q262 120 186 120 Z',fill:lit?col+'33':'#fff',stroke:'#1f2328','stroke-width':2},s);
+  else el('path',{d:'M190 120 L238 120 A30 30 0 0 1 238 180 L190 180 Z',fill:lit?col+'33':'#fff',stroke:'#1f2328','stroke-width':2},s);
+  tx(s,hl==='D1'?218:200,156,g2,{'font-weight':700});
+  W([[290,150],[310,150]],lit,lit);RES(310,150,lit,lit);LED(390,150,lit);
+  tx(s,30,260,hl==='D1'?'sai 1 se b OU c for 1':'sai 1 só se b E c forem 1',{'font-size':13,fill:'#555'});
+  // direita: diodos
+  if(hl==='D1'){head(520,'sem chip: OU de diodos','2 diodos + resistor (igual ao do 4017)');
+   IN(530,110,'b');IN(530,190,'c');
+   W([[582,110],[640,110]],b,b);DI(650,110,0,b);W([[660,110],[700,110],[700,150]],b,b);
+   W([[582,190],[640,190]],c,c);DI(650,190,0,c);W([[660,190],[700,190],[700,150]],c,c);
+   W([[700,150],[720,150]],lit,lit);RES(720,150,lit,lit);LED(800,150,lit);
+   el('circle',{cx:700,cy:150,r:4.5,fill:'#1f2328'},s);
+   $('#circ5t').innerHTML='<b>OU:</b> se qualquer um dos fios estiver ligado, a energia passa pelo diodo dele até o LED. Os diodos não deixam a energia de um fio voltar para o outro.'}
+  else{head(520,'sem chip: E de diodos','2 diodos virados + resistor puxando para o +');
+   const bothHi=b&&c;
+   tx(s,672,66,'+4,5 V',{'font-weight':700,fill:'#e03131','font-size':13});
+   // + -> R (vertical) -> nó
+   W([[690,72],[690,86]],1,1);el('rect',{x:682,y:86,width:16,height:36,fill:'#fff',stroke:'#555','stroke-width':2},s);W([[690,122],[690,150]],1,1);
+   el('circle',{cx:690,cy:150,r:4.5,fill:'#1f2328'},s);
+   // nó -> diodos virados -> b, c (corrente vai PARA a entrada em 0 V)
+   W([[690,150],[660,150],[660,110],[650,110]],!b,!b);DI(640,110,180,!b);W([[630,110],[582,110]],!b,!b);
+   W([[660,150],[660,190],[650,190]],!c,!c);DI(640,190,180,!c);W([[630,190],[582,190]],!c,!c);
+   IN(530,110,'b');IN(530,190,'c');
+   W([[690,150],[800,150]],bothHi,bothHi);LED(800,150,bothHi);
+   tx(s,700,250,bothHi?'b e c ligados: os diodos fecham,':'uma entrada em 0 V "engole" a energia',{'font-size':12,fill:'#555'});
+   tx(s,700,266,bothHi?'a energia só tem o LED para ir':'pelo diodo; o LED apaga',{'font-size':12,fill:'#555'});
+   $('#circ5t').innerHTML='<b>E:</b> o resistor empurra a energia para o LED, mas se b <i>ou</i> c estiver desligado, a energia foge pelo diodo desse fio e o LED fica apagado. Só quando os dois estão ligados os diodos fecham a porta e a energia vai para o LED. É o mesmo truque do kit (a energia <i>entra</i> na saída desligada), usado ao contrário.'}}
+ $$('.bit').forEach(d=>d.onclick=()=>set(n^(1<<+d.dataset.b)));
+ const inc=()=>set(n>=6||n===0?1:n+1);$('#inc4').onclick=inc;$('#inc7').onclick=inc;$('#inc5').onclick=inc;
+ $('#auto4').onclick=()=>{const b=$('#auto4');if(auto){clearInterval(auto);auto=null;b.textContent='▶ contar sozinho';b.classList.remove('on')}
+  else{auto=setInterval(inc,1100);b.textContent='⏸ parar';b.classList.add('on')}};
+ const CARD={C:['a','Olhe: a coluna do <b>a</b> e a coluna do centro são <b>iguais</b>! O centro acende nos números ímpares (1, 3, 5), e todo ímpar tem a = 1. Então o centro liga direto no fio a, sem porta nenhuma.'],
+  D1:['b OU c','A diagonal 1 acende do 2 ao 6. Pinte onde b = 1 (azul) e onde c = 1 (roxo): juntos, eles cobrem do 2 até o 7 (verde = os dois). Só o 1 tem b = 0 <b>e</b> c = 0. Ou seja: "acende se b <b>OU</b> c estiver em 1". (O 7 também acenderia, mas ele nunca aparece no dado.)'],
+  D2:['c','A diagonal 2 acende no 4, 5 e 6: justo os números com c = 1. A coluna do c é igual à da diagonal 2. Fio direto, de novo!'],
+  M:['b E c','O meio só acende no 6. Quem tem b = 1 <b>E</b> c = 1 ao mesmo tempo? O 6 e o 7. Como o 7 nunca aparece, "b E c" é o mesmo que "é o 6".']};
+ $('#cards').innerHTML=G.map(g=>`<div class="card" data-g="${g}"><span class="tag t${g}">${GN[g]}</span><div class="f">= ${CARD[g][0]}</div></div>`).join('');
+ $$('#cards .card').forEach(c=>c.onclick=()=>{hl=c.dataset.g;$$('#cards .card').forEach(x=>x.classList.toggle('on',x===c));$('#cap5').innerHTML=CARD[hl][1];table();circ()});
+ function gates(){const s=$('#gates');s.innerHTML='';const [c,b,a]=bits(n);
+  const W=(pts,v,col)=>el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:v?(col||'#f59f00'):'#bbb','stroke-width':v?4:2},s);
+  const Y={c:60,b:130,a:200};
+  [['c',c],['b',b],['a',a]].forEach(([k,v])=>{el('rect',{x:10,y:Y[k]-18,width:50,height:36,rx:6,fill:v?'#1f2328':'#fff',stroke:'#1f2328','stroke-width':2},s);
+   tx(s,20,Y[k]+5,`${k}=${v}`,{fill:v?'#fff':'#1f2328','font-weight':700})});
+  W([[60,60],[200,60]],c);W([[200,60],[560,60]],c,COL.D2);                 // c -> diagonal 2
+  W([[60,130],[150,130]],b);W([[150,130],[150,100],[300,100]],b);W([[150,130],[150,215],[300,215]],b);
+  W([[200,60],[200,130],[200,245],[300,245]],c);W([[200,130],[300,130]],c);
+  W([[60,200],[120,200],[120,300],[560,300]],a,COL.C);                     // a -> centro
+  el('path',{d:'M296 80 Q326 115 296 150 Q376 150 410 115 Q376 80 296 80 Z',fill:F.D1(n)?'#d0ebff':'#fff',stroke:'#1f2328','stroke-width':2},s);tx(s,332,120,'OU',{'font-weight':700});
+  W([[410,115],[560,115]],F.D1(n),COL.D1);
+  el('path',{d:'M300 195 L345 195 A35 35 0 0 1 345 265 L300 265 Z',fill:F.M(n)?'#b2f2bb':'#fff',stroke:'#1f2328','stroke-width':2},s);tx(s,322,236,'E',{'font-weight':700});
+  W([[380,230],[560,230]],F.M(n),COL.M);
+  [[60,'D2'],[115,'D1'],[230,'M'],[300,'C']].forEach(([y,g])=>{const v=F[g](n);el('circle',{cx:575,cy:y,r:12,fill:v?COL[g]:'#e9e6df',stroke:COL[g],'stroke-width':2},s);tx(s,595,y+5,GN[g],{fill:COL[g],'font-weight':700})});
+  [[150,130],[200,60],[200,130]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:4.5,fill:'#1f2328'},s));
+  tx(s,10,328,'Pontinho preto = fios ligados. Fio que cruza sem pontinho só passa por cima.',{'font-size':12,fill:'#6b7280'})}
+ set(1)})();
+
+/* 6: Karnaugh */
+(()=>{const s=$('#kmap');let g='D1',step=0,timer=null;
+ const COLS=[[0,0],[0,1],[1,1],[1,0]],X0=150,Y0=110,S=80;
+ const cellK=(r,ci)=>r*4+COLS[ci][0]*2+COLS[ci][1];
+ const RECTS={C:[{r:[0,1],c:[1,2],keep:'a',note:'O × do 7 entrou para o retângulo ter 4 casinhas. Sem ele, precisaríamos de dois retângulos pequenos e a regra ficaria maior.'}],
+  D1:[{r:[1,1],c:[0,3],keep:'c',note:'O × do 7 completa a linha de baixo, que vira um retângulo de 4 casas.'},
+      {r:[0,1],c:[2,3],keep:'b',note:'O 6 e o 7 já estavam no retângulo 1, mas pode repetir casinha: o que importa é cada retângulo ser o maior possível.'}],
+  D2:[{r:[1,1],c:[0,3],keep:'c',note:'O × do 7 completa a linha de baixo.'}],
+  M:[{r:[1,1],c:[2,3],keep:'b E c',note:'Sem o × do 7, o 6 ficaria sozinho e nenhum bit sumiria: a fórmula seria "c E b E não-a". Com o 7 junto, o a some.'}]};
+ const cellsOf=R=>{const o=[];for(let r=R.r[0];r<=R.r[1];r++)for(let ci=R.c[0];ci<=R.c[1];ci++)o.push(cellK(r,ci));return o};
+ function ana(R){const A={c:new Set,b:new Set,a:new Set,list:{c:[],b:[],a:[]}};
+  for(let r=R.r[0];r<=R.r[1];r++)for(let ci=R.c[0];ci<=R.c[1];ci++){const [b,a]=COLS[ci];
+   [['c',r],['b',b],['a',a]].forEach(([k,v])=>{A[k].add(v);A.list[k].push(v)})}return A}
+ const FORM={C:'centro = a',D1:'diagonal 1 = c OU b',D2:'diagonal 2 = c',M:'meio = b E c'};
+ const STEPS=g=>['grid','ones','x',...RECTS[g].map((_,i)=>'r'+i),'f'];
+ function draw(){s.innerHTML='';const st=STEPS(g),cur=st[step],upto=k=>st.indexOf(k)<=step;
+  const T=(x,y,t,o={})=>tx(s,x,y,t,Object.assign({'font-size':16,'text-anchor':'middle'},o));
+  // cabeçalho: uma linha para o b, outra para o a, e o c à esquerda; no retângulo atual, verde = bit fixo, vermelho = bit que muda
+  const RC=cur&&cur[0]==='r'?RECTS[g][+cur[1]]:null,inR=(lo,hi,v)=>RC&&v>=lo&&v<=hi;
+  const fixed=RC?ana(RC):null;
+  const HB=(x,y,w,h,ok)=>el('rect',{x,y,width:w,height:h,rx:6,fill:ok?'#b2f2bb':'#ffc9c9'},s);
+  [['b',0,Y0-62],['a',1,Y0-32]].forEach(([nm,j,y])=>{T(X0-34,y+20,nm,{'font-weight':700,'font-size':18});
+   COLS.forEach((bits,i)=>{if(inR(RC&&RC.c[0],RC&&RC.c[1],i))HB(X0+i*S+4,y,S-8,28,fixed[nm].size===1);
+    T(X0+i*S+S/2,y+21,bits[j],{'font-family':'ui-monospace,monospace','font-size':20})})});
+  T(X0-82,Y0+S+6,'c',{'font-weight':700,'font-size':18});
+  [0,1].forEach(r=>{if(inR(RC&&RC.r[0],RC&&RC.r[1],r))HB(X0-44,Y0+r*S+S/2-16,30,30,fixed.c.size===1);
+   T(X0-29,Y0+r*S+S/2+7,`${r}`,{'font-family':'ui-monospace,monospace','font-size':20})});
+  for(let r=0;r<2;r++)for(let ci=0;ci<4;ci++){const k=cellK(r,ci),x=X0+ci*S,y=Y0+r*S,nv=k===0||k===7,one=!nv&&on(g,k);
+   el('rect',{x,y,width:S,height:S,class:'kcell',fill:upto('ones')&&one?COL[g]+'33':(upto('x')&&nv?'#f1efe9':'#fff'),stroke:'#1f2328','stroke-width':1.5},s);
+   T(x+12,y+18,k,{'font-size':12,fill:'#999'});
+   if(upto('ones')&&one)T(x+S/2,y+S/2+10,'1',{'font-size':28,'font-weight':700,fill:COL[g]});
+   else if(upto('x')&&nv)T(x+S/2,y+S/2+10,'×',{'font-size':28,fill:'#999'});
+   else if(upto('ones')&&!nv)T(x+S/2,y+S/2+8,'0',{'font-size':22,fill:'#ccc'})
+   if(RC&&r>=RC.r[0]&&r<=RC.r[1]&&ci>=RC.c[0]&&ci<=RC.c[1])T(x+S/2,y+S/2+25,`c${r} b${COLS[ci][0]} a${COLS[ci][1]}`,{'font-size':10,fill:'#555','font-family':'ui-monospace,monospace'})}
+  RECTS[g].forEach((R,i)=>{if(!upto('r'+i))return;const p=6+i*8;
+   el('rect',{x:X0+R.c[0]*S+p,y:Y0+R.r[0]*S+p,width:(R.c[1]-R.c[0]+1)*S-2*p,height:(R.r[1]-R.r[0]+1)*S-2*p,rx:22,fill:'none',stroke:i?'#f59f00':'#1f2328','stroke-width':4,'stroke-dasharray':cur==='r'+i?'10 6':'none'},s);
+   T(X0+2*S,Y0+2*S+34+i*26,'retângulo '+(i+1)+' → '+R.keep,{'font-weight':700,fill:i?'#e67700':'#1f2328'})});
+  let e='';
+  if(cur==='grid')e='<b>Passo 1: o mapa.</b> São 8 casinhas, uma para cada combinação de c, b e a. A <b>linha</b> diz quanto vale o <b>c</b>. Cada <b>coluna</b> tem dois números em cima: o de cima é o <b>b</b> e o de baixo é o <b>a</b>. As colunas ficam na ordem <b>00, 01, 11, 10</b> (e não 00, 01, 10, 11!). Assim, andar uma casinha para o lado muda <b>só um</b> bit. A última coluna também é vizinha da primeira (10 → 00), como se o mapa fosse enrolado. O número cinza no cantinho é o número da casinha.';
+  if(cur==='ones')e=`<b>Passo 2: os 1.</b> Escreva 1 nas casinhas dos números em que a <span class="tag t${g}">${GN[g]}</span> acende (${LIT[g].join(', ')}).`;
+  if(cur==='x')e='<b>Passo 3: os "tanto faz".</b> O 0 e o 7 nunca aparecem no dado. Marcamos com ×. Eles podem valer 1 se isso ajudar a fazer retângulos maiores.';
+  if(cur&&cur[0]==='r'){const i=+cur[1],R=RECTS[g][i],cells=cellsOf(R),prev=new Set(RECTS[g].slice(0,i).flatMap(cellsOf));
+   const miss=LIT[g].filter(k=>!prev.has(k)),cor=i?'laranja':'preto';
+   const intro=i===0?`Os 1 são <b>${LIT[g].join(', ')}</b>. Desenhe o <b>maior retângulo</b> que conseguir em volta deles: com 1, 2, 4 ou 8 casinhas, só com 1 e × dentro, nunca com um 0.`
+     :`O retângulo 1 não pegou o <b>${miss.join('</b> e o <b>')}</b>. Então falta mais um retângulo para eles, de novo o maior possível.`;
+   const bit=k=>cells.map(n=>k==='c'?n>>2&1:k==='b'?n>>1&1:n&1);
+   const rows=['c','b','a'].map(k=>{const v=bit(k),ok=new Set(v).size===1;
+    return `<tr><td><b>${k}</b></td>${v.map(x=>`<td class="mono">${x}</td>`).join('')}<td style="text-align:left;color:${ok?'#2b8a3e':'#c92a2a'};font-weight:700">${ok?(v[0]?'sempre 1 → fica: <b>'+k+'</b>':'sempre 0 → fica: <b>não-'+k+'</b>'):'tem 0 e tem 1 → não importa, sai'}</td></tr>`}).join('');
+   e=`<b>Passo ${4+i}: retângulo ${i+1}</b> (contorno ${cor}).<br>${intro}<br><br>Ele pega as casinhas <b>${cells.join(', ')}</b>. Veja os bits de cada uma:`+'<div class="small">Todas essas casinhas acendem. Se um bit é 0 numa casinha e 1 em outra, e a luz acende do mesmo jeito, esse bit <b>não decide nada</b> aqui e sai da regra. Só fica o bit que é igual em todas.</div>'+
+    `<table style="margin:6px 0"><tr><th>casinha →</th>${cells.map(n=>`<th>${n}</th>`).join('')}<th></th></tr>${rows}</table>`+
+    `Então este retângulo quer dizer: <b style="font-size:1.1rem">${R.keep}</b>.<div class="small" style="margin-top:4px">${R.note}</div>`}
+  if(cur==='f')e=`<b>Resultado:</b> a luz acende quando o número cai em <b>algum</b> retângulo, por isso juntamos os retângulos com <b>OU</b>.<div style="font:700 1.5rem ui-monospace,monospace;margin-top:8px;color:${COL[g]}">${FORM[g]}</div>`+(g!=='D2'?'<div class="small">Retângulo maior = menos letras = circuito menor. Por isso vale a pena usar o × do 7!</div>':'');
+  $('#kexp').innerHTML=e;$('#kprev').disabled=step===0;$('#knext').disabled=step===st.length-1}
+ $('#kgrp').innerHTML=G.map(k=>`<button data-g="${k}" class="${k===g?'on':''}"><span class="tag t${k}">${GN[k]}</span></button>`).join('');
+ $$('#kgrp button').forEach(b=>b.onclick=()=>{clearInterval(timer);g=b.dataset.g;step=0;$$('#kgrp button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ $('#knext').onclick=()=>{clearInterval(timer);step=Math.min(step+1,STEPS(g).length-1);draw()};
+ $('#kprev').onclick=()=>{clearInterval(timer);step=Math.max(step-1,0);draw()};
+ $('#kauto').onclick=()=>{clearInterval(timer);step=0;draw();timer=setInterval(()=>{if(step>=STEPS(g).length-1)return clearInterval(timer);step++;draw()},2200)};
+ draw()})();
+
+/* 6a: a tabela dobrando no mapa */
+(()=>{const s=$('#fold'),COLS=[[0,0],[0,1],[1,1],[1,0]],X0=470,Y0=120,S=80,LY=k=>62+k*34;
+ let placed=new Set,cur=-1,busy=false,timer=null;
+ const P=k=>{const c=k>>2,b=(k>>1)&1,a=k&1;return{c,b,a,ci:COLS.findIndex(([bb,aa])=>bb===b&&aa===a)}};
+ const T=(x,y,t,o={})=>tx(s,x,y,t,Object.assign({'font-size':18,'text-anchor':'middle'},o));
+ const M={'font-family':'ui-monospace,monospace'};
+ function draw(){s.innerHTML='';const q=cur>=0?P(cur):null;
+  // tabela
+  T(50,34,'nº',{'font-weight':700,'font-size':15});[['c',110],['b',150],['a',190]].forEach(([n,x])=>T(x,34,n,{'font-weight':700,'font-size':15}));
+  for(let k=0;k<8;k++){const p=P(k),y=LY(k),on=k===cur;
+   el('rect',{x:20,y:y-22,width:200,height:30,rx:6,fill:on?'#fff3bf':placed.has(k)?'#f1efe9':'#fff',stroke:on?'#f59f00':'#e5e2da'},s);
+   T(50,y,k,Object.assign({'font-weight':700,fill:placed.has(k)&&!on?'#aaa':'#1f2328'},M));
+   [[p.c,110,'c'],[p.b,150,'b'],[p.a,190,'a']].forEach(([v,x])=>T(x,y,v,Object.assign({fill:placed.has(k)&&!on?'#aaa':'#1f2328'},M)))}
+  // cabeçalho do mapa
+  const HB=(x,y,w,h)=>el('rect',{x,y,width:w,height:h,rx:6,fill:'#ffe066'},s);
+  [['b',0,Y0-66],['a',1,Y0-34]].forEach(([nm,j,y])=>{T(X0-36,y+21,nm,{'font-weight':700});
+   COLS.forEach((bits,i)=>{if(q&&q.ci===i)HB(X0+i*S+6,y,S-12,28);T(X0+i*S+S/2,y+21,bits[j],Object.assign({'font-size':20},M))})});
+  if(q)el('rect',{x:X0+q.ci*S+3,y:Y0-70,width:S-6,height:66,rx:10,fill:'none',stroke:'#f59f00','stroke-width':2.5},s);
+  T(X0-86,Y0+S+6,'c',{'font-weight':700});
+  [0,1].forEach(r=>{if(q&&q.c===r)HB(X0-46,Y0+r*S+S/2-16,32,30);T(X0-30,Y0+r*S+S/2+7,r,Object.assign({'font-size':20},M))});
+  for(let r=0;r<2;r++)for(let i=0;i<4;i++){const k=r*4+COLS[i][0]*2+COLS[i][1],tgt=q&&q.c===r&&q.ci===i;
+   el('rect',{x:X0+i*S,y:Y0+r*S,width:S,height:S,fill:tgt?'#fff3bf':'#fff',stroke:'#1f2328','stroke-width':1.5},s);
+   if(placed.has(k))T(X0+i*S+S/2,Y0+r*S+S/2+10,k,Object.assign({'font-size':30,'font-weight':700},M))}
+  // setas de vizinhança no fim
+  if(placed.size===8&&cur<0){const yb=Y0+2*S;T(X0-40,yb+44,'muda:',{'font-size':13,fill:'#2b8a3e','font-weight':700});
+   [['a'],['b'],['a']].forEach(([ch],i)=>{const x=X0+(i+1)*S;el('path',{d:`M${x-24} ${yb+10} Q${x} ${yb+36} ${x+24} ${yb+10}`,fill:'none',stroke:'#2b8a3e','stroke-width':2},s);
+    T(x,yb+48,'só o '+ch,{'font-size':13,fill:'#2b8a3e','font-weight':700})});
+   el('path',{d:`M${X0+4*S-12} ${yb+10} Q${X0+2*S} ${yb+180} ${X0+12} ${yb+10}`,fill:'none',stroke:'#2b8a3e','stroke-width':1.5,'stroke-dasharray':'5 5'},s);
+   T(X0+2*S,yb+118,'dando a volta (10 → 00): muda só o b',{'font-size':13,fill:'#2b8a3e'})}}
+ function say(){const t=$('#foldtxt');
+  if(cur<0){t.innerHTML=placed.size===8?'<b>Pronto: a tabela virou o mapa!</b> Repare que o <b>2</b> e o <b>3</b> trocaram de lugar, e o <b>6</b> e o <b>7</b> também. É a ordem 00, 01, <b>11</b>, <b>10</b>: entre duas colunas vizinhas (até da última para a primeira), só muda <b>um</b> bit. É isso que deixa a gente juntar vizinhas num retângulo.':'Aperte <b>▶ animar</b> (ou <b>um número ▶</b> para ir devagar).';return}
+  const p=P(cur);t.innerHTML=`<b>Número ${cur}</b> = ${p.c?4:0} + ${p.b?2:0} + ${p.a?1:0} → <b>c = ${p.c}</b>, <b>b = ${p.b}</b>, <b>a = ${p.a}</b>. Vai para a linha c = ${p.c} e para a coluna que tem b = ${p.b} em cima e a = ${p.a} embaixo (a ${p.ci+1}ª coluna).`+
+   (cur===2?' <b>Atenção:</b> o 2 vai para a <b>última</b> coluna, não para a terceira.':'')+(cur===3?' O 3 fica na <b>terceira</b> coluna, antes do 2.':'')}
+ function fly(k,done){const p=P(k),x0=50,y0=LY(k)-6,x1=X0+p.ci*S+S/2,y1=Y0+p.c*S+S/2+4;
+  const g=el('g',{},s);el('rect',{x:-24,y:-17,width:48,height:34,rx:8,fill:'#f59f00'},g);const t=el('text',Object.assign({x:0,y:8,'font-size':22,'font-weight':700,'text-anchor':'middle',fill:'#fff'},M),g);t.textContent=k;
+  const t0=performance.now(),D=900;(function step(now){let u=Math.min(1,(now-t0)/D);u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+   const x=x0+(x1-x0)*u,y=y0+(y1-y0)*u-Math.sin(u*Math.PI)*60;g.setAttribute('transform',`translate(${x},${y})`);
+   if(u<1)requestAnimationFrame(step);else{g.remove();done()}})(t0)}
+ function one(cb){if(busy)return;if(placed.size===8){reset();return}busy=true;let k=0;while(placed.has(k))k++;cur=k;draw();say();
+  setTimeout(()=>fly(k,()=>{placed.add(k);draw();setTimeout(()=>{busy=false;if(placed.size===8){cur=-1;draw();say()}cb&&cb()},500)}),700)}
+ function reset(){clearTimeout(timer);placed=new Set;cur=-1;busy=false;draw();say()}
+ function play(){if(placed.size===8)reset();one(()=>{if(placed.size<8)timer=setTimeout(play,500)})}
+ $('#fplay').onclick=()=>{clearTimeout(timer);play()};$('#fstep').onclick=()=>{clearTimeout(timer);one()};$('#freset').onclick=reset;
+ draw();say()})();
+
+/* 8: simuladores */
+function simu(pre){$$(`[data-sim${pre}]`).forEach(b=>b.onclick=()=>{const u=LINKS[b.getAttribute('data-sim'+pre)];$('#sim'+pre).src=u;$('#simopen'+pre).href=u;$$(`[data-sim${pre}]`).forEach(x=>x.classList.toggle('on',x===b))})}
+simu('K');simu('B');
+
+/* confete do bônus */
+(()=>{const p=$('#party'),cs=['#ff4d6d','#ffbf00','#1f6bff','#2fd08a','#b36bff','#ff8a1f'];
+ for(let i=0;i<64;i++){const c=document.createElement('i'),w=7+Math.random()*8;
+  c.style.cssText=`left:${Math.random()*100}%;width:${w}px;height:${w*(.5+Math.random())}px;background:${cs[i%6]};animation-duration:${3+Math.random()*3.5}s;animation-delay:${-Math.random()*6}s;border-radius:${i%3?'2px':'50%'}`;
+  p.appendChild(c)}})();
+
+</script>
+</body>
+</html>

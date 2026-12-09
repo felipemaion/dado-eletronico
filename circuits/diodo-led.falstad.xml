@@ -1,5 +1,5 @@
-<cir f="1" ts="0.0001" ic="10.2" cb="50" pb="50" vr="6" mts="5e-11">
-<R x="96 96 96 64" f="0" wf="0" maxv="6"/>
+<cir f="1" ts="0.0001" ic="10.2" cb="50" pb="50" vr="4.5" mts="5e-11">
+<R x="96 96 96 64" f="0" wf="0" maxv="4.5"/>
 <r x="96 96 96 160" f="0" r="330"/>
 <Ammeter x="96 160 96 224" f="1" me="0" sc="0"/>
 <LED x="96 224 96 288" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
@@ -7,7 +7,7 @@
 <w x="96 224 160 224" f="0"/>
 <p x="160 224 160 288" f="1" me="0" sc="0" re="0"/>
 <w x="160 288 96 288" f="0"/>
-<R x="320 96 320 64" f="0" wf="0" maxv="6"/>
+<R x="320 96 320 64" f="0" wf="0" maxv="4.5"/>
 <r x="320 96 320 160" f="0" r="330"/>
 <LED x="320 224 320 160" f="1" mo="old-default-led" cr="1" cg="0" cb="0" mbc="0.01"/>
 <g x="320 224 320 240" f="0"/>
@@ -16,7 +16,7 @@
 <x x="-420 -200 -220 -200" f="4" si="18" te="LED COM RESISTOR"/>
 <x x="-420 -176 -220 -176" f="4" si="18" te="① O LED é um diodo que solta luz."/>
 <x x="-420 -152 -220 -152" f="4" si="18" te="   Ele 'come' ~2 V (voltímetro)."/>
-<x x="-420 -128 -220 -128" f="4" si="18" te="② O resto (6 - 2 = 4 V) fica no"/>
+<x x="-420 -128 -220 -128" f="4" si="18" te="② O resto (4,5 - 2 = 2,5 V) fica no"/>
 <x x="-420 -104 -220 -104" f="4" si="18" te="   resistor, que limita a corrente."/>
 <x x="-420 -80 -220 -80" f="4" si="18" te="③ Resistor menor = mais corrente ="/>
 <x x="-420 -56 -220 -56" f="4" si="18" te="   mais brilho (e mais calor)."/>
