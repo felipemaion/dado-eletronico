@@ -12,14 +12,16 @@
    IDEA   o mesmo dado, vários jeitos de ligar: cada versão mostra o que muda, por que funciona e o que piora
    COLOUR vermelho de dado na faixa, 4 times de bolinhas (laranja, azul, roxo, verde)
    TYPE   Baloo 2 (títulos) + Nunito (texto) */
-:root{color-scheme:light;--bg:#ffffff;--ink:#1d1d27;--soft:#f4f2ee;--line:#c9c6c0;--red:#e3312a;--card:#ffffff;--mut:#5d5f6b;--hi:#f59f00;
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161c);--ink:light-dark(#1d1d27,#f3f1ec);--soft:light-dark(#f4f2ee,#22232c);--line:light-dark(#c9c6c0,#4a4b57);--red:light-dark(#e3312a,#b3221d);--card:light-dark(#ffffff,#1d1e26);--mut:light-dark(#5d5f6b,#b6b8c4);--hi:#f59f00;--b4:#1f6bff;
+ --off:light-dark(#f1efe9,#2f303b);--hl:light-dark(#fff3bf,#4d4520);--hb:light-dark(#d0ebff,#1d3a52);--hbc:light-dark(#b2f2bb,#1f4a2b);--ha:light-dark(#ffe8cc,#523519);--hc:light-dark(#eebefa,#47254f);--notebg:light-dark(#fff6dc,#38311d);
  --C:#e8590c;--D1:#1c7ed6;--D2:#9c36b5;--M:#2b8a3e}
-*{box-sizing:border-box}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
 h1{font-size:clamp(34px,5vw,52px);color:#fff;text-wrap:balance}
-h2{font-size:clamp(25px,3.3vw,34px);margin-bottom:10px}
-h3{font-size:21px;margin:16px 0 4px}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.05;margin-bottom:10px}
+h3{font-size:22px;margin:16px 0 6px}
 p{margin:0 0 12px;max-width:68ch}
 a{color:inherit}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
@@ -27,19 +29,19 @@ a{color:inherit}
 .top p{color:#fff;font-size:19px;margin-top:10px}
 .top a{color:#fff;font-weight:800}
 .wrap{max-width:1240px;margin:0 auto}
-main.wrap{padding:22px max(4vw,16px) 70px}
-section{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:22px 24px;margin:20px 0;box-shadow:0 7px 0 var(--ink)}
-.num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font:800 20px "Baloo 2",sans-serif;margin-right:10px;vertical-align:middle}
+main.wrap{padding:8px max(5vw,16px) 70px}
+section{margin:clamp(36px,5vw,56px) 0 0}
+.num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 20px "Baloo 2",sans-serif;margin-right:10px;vertical-align:middle}
 .row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
 .grow{flex:1 1 380px;min-width:min(300px,100%)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
 button{font:800 15px Nunito,sans-serif;border:3px solid var(--ink);background:var(--soft);color:var(--ink);border-radius:14px;padding:7px 14px;min-height:44px;cursor:pointer}
-button.on{background:var(--ink);color:#fff}
+button.on{background:var(--ink);color:var(--bg)}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible{outline:4px solid #1f6bff;outline-offset:2px}
+button:focus-visible{outline:4px solid var(--b4);outline-offset:2px}
 .tag{display:inline-block;padding:1px 10px;border-radius:999px;color:#fff;font-weight:800;font-size:.88rem}
 .tC{background:var(--C)}.tD1{background:var(--D1)}.tD2{background:var(--D2)}.tM{background:var(--M)}
-.note{background:#fff6dc;border-left:6px solid var(--hi);padding:10px 14px;border-radius:10px;margin:12px 0;max-width:none}
+.note{background:var(--notebg);border-left:6px solid var(--hi);padding:10px 14px;border-radius:10px;margin:12px 0;max-width:none}
 .note.dark{background:var(--soft);border-left-color:var(--ink)}
 .big{font:800 1.5rem "Baloo 2",sans-serif}
 table{border-collapse:collapse}
@@ -50,29 +52,28 @@ svg text{font-family:Nunito,system-ui,sans-serif;font-weight:700}
 .pip{transition:fill .15s}
 .flow{stroke-dasharray:6 8;animation:fl .6s linear infinite}
 @keyframes fl{to{stroke-dashoffset:-14}}
-#tb tr.cur td{background:#fff3bf}
-#tb tr.never td{color:#b0aca3}
-#tb td.hb{background:#d0ebff!important}#tb td.hc{background:#eebefa!important}#tb td.hbc{background:#b2f2bb!important}
-#tb td.ha{background:#ffe8cc!important}
+#tb tr.cur td{background:var(--hl)}
+#tb tr.never td{color:var(--mut);opacity:.6}
+#tb td.hb{background:var(--hb)!important}#tb td.hc{background:var(--hc)!important}#tb td.hbc{background:var(--hbc)!important}
+#tb td.ha{background:var(--ha)!important}
 .mono{font-family:ui-monospace,monospace}
-.bit{width:64px;height:64px;border-radius:14px;border:3px solid var(--ink);font:800 1.7rem ui-monospace,monospace;display:grid;place-items:center;cursor:pointer;user-select:none;background:#fff}
-.bit.one{background:var(--ink);color:#fff}
+.bit{width:64px;height:64px;border-radius:14px;border:3px solid var(--ink);font:800 1.7rem ui-monospace,monospace;display:grid;place-items:center;cursor:pointer;user-select:none;background:var(--card)}
+.bit.one{background:var(--ink);color:var(--bg)}
 .kcell{transition:fill .3s}
-iframe{width:100%;height:min(80vh,760px);border:3px solid var(--ink);border-radius:14px;background:#fff}
 .small{font-size:.92rem;color:var(--mut)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
-.card{border:3px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.card{background:var(--soft);border:3px solid transparent;border-radius:18px;padding:14px 16px;cursor:pointer}
 .card.on{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
 .card .f{font:800 1.3rem ui-monospace,monospace;margin:4px 0}
 .ideas{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
 .ideas li{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:10px 14px}
-.ideas b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 17px "Baloo 2",sans-serif}
+.ideas b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 17px "Baloo 2",sans-serif}
 .ver td:first-child{font:800 1.3rem "Baloo 2",sans-serif;white-space:nowrap}
 .ver td{text-align:left;vertical-align:top}
 .svgs{max-width:100%;height:auto}
-.bonus{margin-top:44px;border:4px dashed #b36bff;border-radius:28px;padding:0 clamp(8px,2vw,22px) 8px;background:linear-gradient(#fbf7ff,#fff 320px)}
+.bonus{margin-top:44px;border:4px dashed #b36bff;border-radius:28px;padding:0 clamp(8px,2vw,22px) 8px;background:linear-gradient(light-dark(#fbf7ff,#241c33),var(--card) 320px)}
 .party{position:relative;overflow:hidden;text-align:center;padding:30px 12px 22px;border-radius:22px 22px 0 0}
-.party h2{font-size:clamp(30px,4.6vw,48px);color:#7a2fd0;position:relative}
+.party h2{font-size:clamp(30px,4.6vw,48px);color:light-dark(#7a2fd0,#cfa6ff);position:relative}
 .party p{margin:6px auto 0;position:relative;font-size:19px}
 .party i{position:absolute;top:-24px;display:block;animation:fall linear infinite;opacity:.9}
 @keyframes fall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(300px) rotate(540deg)}}
@@ -82,7 +83,7 @@ iframe{width:100%;height:min(80vh,760px);border:3px solid var(--ink);border-radi
 .stars svg:nth-child(3){animation-delay:-2.4s}
 @keyframes spin{0%,100%{transform:rotate(-14deg) scale(1)}50%{transform:rotate(14deg) scale(1.18)}}
 @media (prefers-reduced-motion:reduce){.flow,.party i,.stars svg{animation:none}.party i{display:none}}
-@media(max-width:600px){section{padding:16px 14px}.bit{width:54px;height:54px}}
+@media(max-width:600px){.bit{width:54px;height:54px}}
 </style>
 <!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
 .k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
@@ -271,18 +272,16 @@ svg.k-dado{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select
 <div class="note"><b>A regra do truque:</b> o contador sempre deixa 5 saídas desligadas (0 V) e só 1 ligada. Se o LED tiver caminho para duas saídas, pelo menos uma delas está desligada e deixa a energia passar: <b>ele nunca apaga</b>. Por isso o truque só serve quando a luz apaga em <b>um único</b> número, e a diagonal 1 é o único time assim.</div>
 <h3>Veja o do kit funcionando</h3>
 <div class="btns">
- <button data-simK="kit">Ligar o simulador: diodos do kit</button>
- <a id="simopenK" href="#" target="_blank" rel="noopener">abrir em aba nova ↗</a>
+ <a class="sbtn" id="simK" target="_blank" rel="noopener" style="--c:#6fd3ff">Simular os diodos do kit</a>
 </div>
-<iframe id="simK" title="Simulador Falstad: diodos do kit"></iframe>
 </section>
 
 <div class="bonus">
 <div class="party" id="party">
  <div class="stars" aria-hidden="true">
-  <svg viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5l-6.5 4 1.7-7.4-5.7-5 7.5-.7z" fill="#ffbf00" stroke="#1d1d27" stroke-width="1.4" stroke-linejoin="round"/></svg>
-  <svg viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5l-6.5 4 1.7-7.4-5.7-5 7.5-.7z" fill="#ff4d6d" stroke="#1d1d27" stroke-width="1.4" stroke-linejoin="round"/></svg>
-  <svg viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5l-6.5 4 1.7-7.4-5.7-5 7.5-.7z" fill="#2fd08a" stroke="#1d1d27" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5l-6.5 4 1.7-7.4-5.7-5 7.5-.7z" fill="#ffbf00" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5l-6.5 4 1.7-7.4-5.7-5 7.5-.7z" fill="#ff4d6d" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5l-6.5 4 1.7-7.4-5.7-5 7.5-.7z" fill="#2fd08a" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
  </div>
  <h2>🎉 Parabéns! Você chegou até aqui! 🎉</h2>
  <p>Você já sabe 6 jeitos de acender o dado. Agora vai o <b>BÔNUS</b>: um jeito totalmente diferente, que conta em <b>binário</b>. É coisa de gente grande, mas dá para entender!</p>
@@ -365,10 +364,8 @@ svg.k-dado{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select
 <h2><span class="num">8</span>Simular o dado binário</h2>
 <p>Aqui o dado de 3 bits funciona de verdade. Clique nos <b>H</b> e <b>L</b> para mudar os bits e veja as bolinhas acenderem.</p>
 <div class="btns">
- <button data-simB="binario">Ligar o simulador: dado binário</button>
- <a id="simopenB" href="#" target="_blank" rel="noopener">abrir em aba nova ↗</a>
+ <a class="sbtn" id="simB" target="_blank" rel="noopener" style="--c:#b36bff">Simular o dado binário</a>
 </div>
-<iframe id="simB" title="Simulador Falstad: dado binário"></iframe>
 </section>
 </div>
 
@@ -438,8 +435,8 @@ const PG={C:[3],D1:[0,6],D2:[1,5],M:[2,4]};          // 0 TL,1 TR,2 ML,3 C,4 MR,
 const LIT={C:[1,3,5],D1:[2,3,4,5,6],D2:[4,5,6],M:[6]};
 const XY=[[25,25],[75,25],[25,50],[50,50],[75,50],[25,75],[75,75]];
 const NS='http://www.w3.org/2000/svg';
-const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-const tx=(p,x,y,t,o={})=>{const e=el('text',Object.assign({x,y,'font-size':14},o),p);e.textContent=t;return e};
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a){const v=a[k];if(typeof v==='string'&&v.includes('var('))e.style.setProperty(k,v);else e.setAttribute(k,v)}if(p)p.appendChild(e);return e};
+const tx=(p,x,y,t,o={})=>{const e=el('text',Object.assign({x,y,'font-size':14,fill:'var(--ink)'},o),p);e.textContent=t;return e};
 const on=(g,n)=>LIT[g].includes(n);
 const grp=i=>G.find(g=>PG[g].includes(i));
 function mkDie(svg){svg.innerHTML='';const pips=XY.map((p,i)=>el('circle',{cx:p[0],cy:p[1],r:10,class:'pip',fill:'#e9e6df',stroke:COL[grp(i)],'stroke-width':3},svg));
@@ -448,11 +445,11 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
 /* 1 */
 (()=>{const set=mkDie($('#bigdie')),t=$('#t1');
- let h='<tr><th>número</th>'+[1,2,3,4,5,6].map(n=>`<th data-n="${n}" style="cursor:pointer;font-size:1.1rem;color:#1f2328">${n}</th>`).join('')+'</tr>';
+ let h='<tr><th>número</th>'+[1,2,3,4,5,6].map(n=>`<th data-n="${n}" style="cursor:pointer;font-size:1.1rem;color:var(--ink)">${n}</th>`).join('')+'</tr>';
  G.forEach(g=>h+=`<tr><td style="text-align:left"><span class="tag t${g}">${GN[g]}</span></td>`+[1,2,3,4,5,6].map(n=>`<td data-n="${n}" style="color:${COL[g]};font-size:1.2rem">${on(g,n)?'●':''}</td>`).join('')+'</tr>');
  t.innerHTML=h;
  ['mouseover','click'].forEach(ev=>t.addEventListener(ev,e=>{const c=e.target.closest('[data-n]');if(!c)return;const n=+c.dataset.n;set(n);
-  $$('#t1 [data-n]').forEach(x=>x.style.background=+x.dataset.n===n?'#fff3bf':'')}));
+  $$('#t1 [data-n]').forEach(x=>x.style.background=+x.dataset.n===n?'var(--hl)':'')}));
  set(6)})();
 
 /* 2: matriz de diodos */
@@ -472,30 +469,30 @@ function matrix(P,mode0){const svg=$('#mx'+P);let mode=mode0,n=1,play=true;
    LIT[g].forEach(k=>L.push([k,g,'d']))});return L}
  function led(x,y,lit,g,gnd){el('circle',{cx:x,cy:y,r:11,fill:lit?COL[g]:'#e9e6df',stroke:COL[g],'stroke-width':2},svg);
   if(lit)el('circle',{cx:x,cy:y,r:19,fill:'none',stroke:COL[g],'stroke-width':1.5,opacity:.45},svg);
-  if(gnd){el('line',{x1:x,y1:y+11,x2:x,y2:y+22,stroke:'#555','stroke-width':2},svg);
-   el('line',{x1:x-10,y1:y+22,x2:x+10,y2:y+22,stroke:'#555','stroke-width':2},svg);el('line',{x1:x-6,y1:y+27,x2:x+6,y2:y+27,stroke:'#555','stroke-width':2},svg)}}
+  if(gnd){el('line',{x1:x,y1:y+11,x2:x,y2:y+22,stroke:'var(--mut)','stroke-width':2},svg);
+   el('line',{x1:x-10,y1:y+22,x2:x+10,y2:y+22,stroke:'var(--mut)','stroke-width':2},svg);el('line',{x1:x-6,y1:y+27,x2:x+6,y2:y+27,stroke:'var(--mut)','stroke-width':2},svg)}}
  function draw(){svg.innerHTML='';const D=diodes(),comp=isComp();
   for(let k=1;k<=6;k++){const y=RY(k),act=k===n;
-   el('rect',{x:10,y:y-17,width:150,height:34,rx:8,fill:act?'#fff3bf':'#f1efe9',stroke:act?'#f59f00':'#ccc'},svg);
-   tx(svg,20,y+5,`saída do ${k}`);tx(svg,106,y+5,act?'4,5 V':'0 V',{'font-size':13,'font-weight':700,fill:act?'#e8590c':'#888'});
-   el('line',{x1:160,y1:y,x2:690,y2:y,stroke:act?'#f59f00':'#bbb','stroke-width':act?4:2},svg)}
+   el('rect',{x:10,y:y-17,width:150,height:34,rx:8,fill:act?'var(--hl)':'var(--off)',stroke:act?'#f59f00':'var(--line)'},svg);
+   tx(svg,20,y+5,`saída do ${k}`);tx(svg,106,y+5,act?'4,5 V':'0 V',{'font-size':13,'font-weight':700,fill:act?'#e8590c':'var(--mut)'});
+   el('line',{x1:160,y1:y,x2:690,y2:y,stroke:act?'#f59f00':'var(--line)','stroke-width':act?4:2},svg)}
   G.forEach(g=>{const x=CX[g],cp=comp&&g==='D1',lit=cp?n!==1:on(g,n);
    if(cp){tx(svg,x-24,16,'+4,5 V',{'font-size':13,'font-weight':700,fill:'#e03131'});
-    el('line',{x1:x,y1:22,x2:x,y2:RY(1),stroke:lit?COL[g]:'#bbb','stroke-width':lit?4:2,class:lit?'flow':''},svg);led(x,40,lit,g,false);
+    el('line',{x1:x,y1:22,x2:x,y2:RY(1),stroke:lit?COL[g]:'var(--line)','stroke-width':lit?4:2,class:lit?'flow':''},svg);led(x,40,lit,g,false);
     tx(svg,x+16,62,GN[g],{'font-size':12,fill:COL[g],'font-weight':700})}
-   else{el('line',{x1:x,y1:RY(1)-25,x2:x,y2:425,stroke:lit?COL[g]:'#bbb','stroke-width':lit?4:2,class:lit?'flow':''},svg);led(x,425,lit,g,true);
+   else{el('line',{x1:x,y1:RY(1)-25,x2:x,y2:425,stroke:lit?COL[g]:'var(--line)','stroke-width':lit?4:2,class:lit?'flow':''},svg);led(x,425,lit,g,true);
     tx(svg,x-34,476,GN[g],{'font-size':12,fill:COL[g],'font-weight':700})}});
-  if(mode==='nosso'){const a=on('D2',n),c=a?COL.D2:'#555',y=400;   // D18: diagonal 2 -> diagonal 1
-   el('line',{x1:550,y1:y,x2:440,y2:y,stroke:a?COL.D2:'#bbb','stroke-width':a?4:2,class:a?'flow':''},svg);
-   el('path',{d:`M505 ${y-8} L505 ${y+8} L489 ${y} Z`,fill:a?c:'#fff',stroke:c,'stroke-width':2},svg);
+  if(mode==='nosso'){const a=on('D2',n),c=a?COL.D2:'var(--mut)',y=400;   // D18: diagonal 2 -> diagonal 1
+   el('line',{x1:550,y1:y,x2:440,y2:y,stroke:a?COL.D2:'var(--line)','stroke-width':a?4:2,class:a?'flow':''},svg);
+   el('path',{d:`M505 ${y-8} L505 ${y+8} L489 ${y} Z`,fill:a?c:'var(--card)',stroke:c,'stroke-width':2},svg);
    el('line',{x1:487,y1:y-9,x2:487,y2:y+9,stroke:c,'stroke-width':2.5},svg);
    [440,550].forEach(x=>el('circle',{cx:x,cy:y,r:3.5,fill:c},svg));tx(svg,484,y-14,'D18',{'font-size':12,'font-weight':700,fill:c})}
-  D.forEach(([k,g,tp])=>{const x=CX[g],y=RY(k),act=(tp==='r'||tp==='rw')?n!==1:k===n,c=act?COL[g]:'#555';
-   if(tp==='w'||tp==='rw'){el('circle',{cx:x,cy:y,r:6,fill:c},svg);tx(svg,x+8,y-8,tp==='rw'?'fio (sem D1)':'fio',{'font-size':11,fill:'#555'});return}
+  D.forEach(([k,g,tp])=>{const x=CX[g],y=RY(k),act=(tp==='r'||tp==='rw')?n!==1:k===n,c=act?COL[g]:'var(--mut)';
+   if(tp==='w'||tp==='rw'){el('circle',{cx:x,cy:y,r:6,fill:c},svg);tx(svg,x+8,y-8,tp==='rw'?'fio (sem D1)':'fio',{'font-size':11,fill:'var(--mut)'});return}
    // diodo na diagonal entre a linha (esquerda) e a coluna (acima/abaixo); virado = aponta para a linha
    const gr=el('g',{transform:`translate(${x-14},${y-14}) rotate(${tp==='r'?-135:-45})`},svg);
    el('line',{x1:-20,y1:0,x2:0,y2:0,stroke:c,'stroke-width':2},gr);
-   el('path',{d:'M-14 -7 L-14 7 L-2 0 Z',fill:act?c:'#fff',stroke:c,'stroke-width':2},gr);
+   el('path',{d:'M-14 -7 L-14 7 L-2 0 Z',fill:act?c:'var(--card)',stroke:c,'stroke-width':2},gr);
    el('line',{x1:-1,y1:-8,x2:-1,y2:8,stroke:c,'stroke-width':2.5},gr);
    el('circle',{cx:x,cy:y,r:3.5,fill:c},svg)});
   if(comp&&n!==1)el('line',{x1:440,y1:RY(1),x2:160,y2:RY(1),stroke:COL.D1,'stroke-width':4,class:'flow'},svg);
@@ -513,23 +510,23 @@ matrix('A','nosso');matrix('B','ou');
 
 /* 3: o truque */
 (()=>{const W=(s,pts,c,cl)=>el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':3,class:cl||''},s);
- const R=(s,x,y)=>el('rect',{x:x-8,y,width:16,height:40,fill:'#fff',stroke:'#555','stroke-width':2},s);
- const LED=(s,x,y,lit)=>{el('path',{d:`M${x-12} ${y} L${x+12} ${y} L${x} ${y+20} Z`,fill:lit?'#fa5252':'#fff',stroke:'#c92a2a','stroke-width':2},s);
+ const R=(s,x,y)=>el('rect',{x:x-8,y,width:16,height:40,fill:'var(--card)',stroke:'var(--mut)','stroke-width':2},s);
+ const LED=(s,x,y,lit)=>{el('path',{d:`M${x-12} ${y} L${x+12} ${y} L${x} ${y+20} Z`,fill:lit?'#fa5252':'var(--card)',stroke:'#c92a2a','stroke-width':2},s);
   el('line',{x1:x-12,y1:y+20,x2:x+12,y2:y+20,stroke:'#c92a2a','stroke-width':2.5},s);if(lit)el('circle',{cx:x,cy:y+10,r:24,fill:'#fa5252',opacity:.18},s)};
- const DI=(s,x,y,a)=>{el('path',{d:`M${x-10} ${y} L${x+10} ${y} L${x} ${y+16} Z`,fill:a?'#1c7ed6':'#fff',stroke:'#1c7ed6','stroke-width':2},s);
+ const DI=(s,x,y,a)=>{el('path',{d:`M${x-10} ${y} L${x+10} ${y} L${x} ${y+16} Z`,fill:a?'#1c7ed6':'var(--card)',stroke:'#1c7ed6','stroke-width':2},s);
   el('line',{x1:x-10,y1:y+16,x2:x+10,y2:y+16,stroke:'#1c7ed6','stroke-width':2.5},s)};
- const OUT=(s,x,w,nm,hi)=>{el('rect',{x:x-w/2,y:250,width:w,height:44,rx:8,fill:hi?'#fff3bf':'#f1efe9',stroke:hi?'#f59f00':'#bbb'},s);
-  tx(s,x-w/2+8,268,nm,{'font-size':13});tx(s,x-w/2+8,286,hi?'4,5 V':'0 V',{'font-weight':700,'font-size':13,fill:hi?'#e8590c':'#555'})};
+ const OUT=(s,x,w,nm,hi)=>{el('rect',{x:x-w/2,y:250,width:w,height:44,rx:8,fill:hi?'var(--hl)':'var(--off)',stroke:hi?'#f59f00':'var(--line)'},s);
+  tx(s,x-w/2+8,268,nm,{'font-size':13});tx(s,x-w/2+8,286,hi?'4,5 V':'0 V',{'font-weight':700,'font-size':13,fill:hi?'#e8590c':'var(--mut)'})};
  const s1=$('#tr1');let hi=false;
- function d1(){s1.innerHTML='';const lit=!hi,c=lit?'#1c7ed6':'#999',cl=lit?'flow':'';
-  tx(s1,70,22,'+4,5 V',{'font-weight':700,fill:'#e03131'});W(s1,[[100,30],[100,60]],c,cl);R(s1,100,60);tx(s1,116,85,'100 Ω',{fill:'#666','font-size':12});
-  W(s1,[[100,100],[100,130]],c,cl);LED(s1,100,130,lit);tx(s1,126,146,'LEDs (diag. 1)',{fill:'#666','font-size':12});
-  W(s1,[[100,150],[100,190]],c,cl);DI(s1,100,190,lit);tx(s1,118,204,'D1 virado',{fill:'#666','font-size':12});
+ function d1(){s1.innerHTML='';const lit=!hi,c=lit?'#1c7ed6':'var(--mut)',cl=lit?'flow':'';
+  tx(s1,70,22,'+4,5 V',{'font-weight':700,fill:'#e03131'});W(s1,[[100,30],[100,60]],c,cl);R(s1,100,60);tx(s1,116,85,'100 Ω',{fill:'var(--mut)','font-size':12});
+  W(s1,[[100,100],[100,130]],c,cl);LED(s1,100,130,lit);tx(s1,126,146,'LEDs (diag. 1)',{fill:'var(--mut)','font-size':12});
+  W(s1,[[100,150],[100,190]],c,cl);DI(s1,100,190,lit);tx(s1,118,204,'D1 virado',{fill:'var(--mut)','font-size':12});
   W(s1,[[100,206],[100,250]],c,cl);OUT(s1,100,120,'saída do "1"',hi);
-  tx(s1,240,60,'em cima: 4,5 V',{fill:'#e03131'});tx(s1,240,88,`embaixo: ${hi?'4,5 V':'0 V'}`,{fill:hi?'#e8590c':'#555'});
+  tx(s1,240,60,'em cima: 4,5 V',{fill:'#e03131'});tx(s1,240,88,`embaixo: ${hi?'4,5 V':'0 V'}`,{fill:hi?'#e8590c':'var(--mut)'});
   tx(s1,240,124,`diferença: ${hi?'0 V':'4,5 V'}`,{'font-weight':700});
-  tx(s1,240,154,lit?'→ a energia passa':'→ nada passa',{'font-weight':700,fill:lit?'#1c7ed6':'#999'});
-  tx(s1,240,184,lit?'→ diagonal ACESA':'→ diagonal APAGADA',{'font-weight':700,fill:lit?'#c92a2a':'#999'});
+  tx(s1,240,154,lit?'→ a energia passa':'→ nada passa',{'font-weight':700,fill:lit?'#1c7ed6':'var(--mut)'});
+  tx(s1,240,184,lit?'→ diagonal ACESA':'→ diagonal APAGADA',{'font-weight':700,fill:lit?'#c92a2a':'var(--mut)'});
   $('#tr1b').textContent=hi?'clique: sortear outro número':'clique: sortear o número 1';
   $('#tr1c').innerHTML=hi?'<b>Número 1:</b> a saída do 1 liga e fica em 4,5 V. Os dois lados ficam iguais e a diagonal apaga. Só o centro acende: ⚀.':'<b>Qualquer número de 2 a 6:</b> a saída do 1 está desligada (0 V) e "engole" a energia que vem do +. A diagonal 1 acende. Um diodo faz o trabalho de cinco!'}
  $('#tr1b').onclick=()=>{hi=!hi;d1()};d1();
@@ -537,10 +534,10 @@ matrix('A','nosso');matrix('B','ou');
  function d2(){s2.innerHTML='';const lo1=n!==1,lo2=n!==2;
   tx(s2,70,22,'+4,5 V',{'font-weight':700,fill:'#e03131'});W(s2,[[100,30],[100,60]],'#1c7ed6','flow');R(s2,100,60);
   W(s2,[[100,100],[100,130]],'#1c7ed6','flow');LED(s2,100,130,true);W(s2,[[100,150],[100,170]],'#1c7ed6','flow');W(s2,[[55,170],[145,170]],'#1c7ed6');
-  [[55,lo1,'saída "1"',n===1],[145,lo2,'saída "2"',n===2]].forEach(([x,lo,nm,h])=>{const c=lo?'#1c7ed6':'#999';
+  [[55,lo1,'saída "1"',n===1],[145,lo2,'saída "2"',n===2]].forEach(([x,lo,nm,h])=>{const c=lo?'#1c7ed6':'var(--mut)';
    W(s2,[[x,170],[x,190]],c,lo?'flow':'');DI(s2,x,190,lo);W(s2,[[x,206],[x,250]],c,lo?'flow':'');OUT(s2,x,84,nm,h)});
   tx(s2,220,120,'sorteado: '+n,{'font-weight':700});tx(s2,220,150,'→ diagonal ACESA',{'font-weight':700,fill:'#c92a2a'});
-  tx(s2,220,178,n===1?'(a corrente sai pelo "2")':n===2?'(a corrente sai pelo "1")':'(sai pelos dois)',{fill:'#666','font-size':13});
+  tx(s2,220,178,n===1?'(a corrente sai pelo "2")':n===2?'(a corrente sai pelo "1")':'(sai pelos dois)',{fill:'var(--mut)','font-size':13});
   $('#tr2c').innerHTML=`Em <b>todo</b> número a diagonal acende, até no ${n<=2?n:'1 e no 2'}. Quando uma saída liga, a outra continua desligada e a energia escapa por ela. Não tem como apagar!`;
   $$('#tr2b button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
  $('#tr2b').innerHTML=[1,2,3,4,5,6].map(k=>`<button data-n="${k}">nº ${k}</button>`).join('');
@@ -566,17 +563,17 @@ matrix('A','nosso');matrix('B','ou');
   d4(n);d7(n);table();gates();circ()}
  function circ(){if(!hl)return;$('#circ5wrap').style.display='';const s=$('#circ5');s.innerHTML='';const [c,b,a]=bits(n),bv={a,b,c};
   const lit=F[hl](n),col=COL[hl];
-  const W=(pts,v,cl)=>el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:v?col:'#bbb','stroke-width':v?4:2,class:cl?'flow':''},s);
-  const IN=(x,y,k)=>{const v=bv[k];el('rect',{x,y:y-16,width:52,height:32,rx:6,fill:v?'#1f2328':'#fff',stroke:'#1f2328','stroke-width':2},s);
-   tx(s,x+8,y+5,`${k}=${v}`,{fill:v?'#fff':'#1f2328','font-weight':700});tx(s,x+56,y-8,v?'4,5 V':'0 V',{'font-size':11,fill:'#888'})};
-  const RES=(x,y,v,f)=>{W([[x,y],[x+14,y]],v,f);el('rect',{x:x+14,y:y-8,width:40,height:16,fill:'#fff',stroke:'#555','stroke-width':2},s);W([[x+54,y],[x+68,y]],v,f)};
-  const LED=(x,y,v)=>{el('path',{d:`M${x} ${y-12} L${x} ${y+12} L${x+20} ${y} Z`,fill:v?col:'#fff',stroke:col,'stroke-width':2},s);
+  const W=(pts,v,cl)=>el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:v?col:'var(--line)','stroke-width':v?4:2,class:cl?'flow':''},s);
+  const IN=(x,y,k)=>{const v=bv[k];el('rect',{x,y:y-16,width:52,height:32,rx:6,fill:v?'var(--ink)':'var(--card)',stroke:'var(--ink)','stroke-width':2},s);
+   tx(s,x+8,y+5,`${k}=${v}`,{fill:v?'var(--bg)':'var(--ink)','font-weight':700});tx(s,x+56,y-8,v?'4,5 V':'0 V',{'font-size':11,fill:'var(--mut)'})};
+  const RES=(x,y,v,f)=>{W([[x,y],[x+14,y]],v,f);el('rect',{x:x+14,y:y-8,width:40,height:16,fill:'var(--card)',stroke:'var(--mut)','stroke-width':2},s);W([[x+54,y],[x+68,y]],v,f)};
+  const LED=(x,y,v)=>{el('path',{d:`M${x} ${y-12} L${x} ${y+12} L${x+20} ${y} Z`,fill:v?col:'var(--card)',stroke:col,'stroke-width':2},s);
    el('line',{x1:x+20,y1:y-12,x2:x+20,y2:y+12,stroke:col,'stroke-width':2.5},s);if(v)el('circle',{cx:x+10,cy:y,r:22,fill:col,opacity:.15},s);
-   W([[x+20,y],[x+40,y],[x+40,y+16]],v,v);el('line',{x1:x+30,y1:y+16,x2:x+50,y2:y+16,stroke:'#555','stroke-width':2},s);el('line',{x1:x+35,y1:y+21,x2:x+45,y2:y+21,stroke:'#555','stroke-width':2},s)};
+   W([[x+20,y],[x+40,y],[x+40,y+16]],v,v);el('line',{x1:x+30,y1:y+16,x2:x+50,y2:y+16,stroke:'var(--mut)','stroke-width':2},s);el('line',{x1:x+35,y1:y+21,x2:x+45,y2:y+21,stroke:'var(--mut)','stroke-width':2},s)};
   const DI=(x,y,dir,v)=>{const g=el('g',{transform:`translate(${x},${y}) rotate(${dir})`},s);// aponta para +x local
-   el('path',{d:'M-9 -9 L-9 9 L7 0 Z',fill:v?col:'#fff',stroke:col,'stroke-width':2},g);el('line',{x1:8,y1:-10,x2:8,y2:10,stroke:col,'stroke-width':2.5},g)};
-  const head=(x,t,sub)=>{tx(s,x,22,t,{'font-weight':700,'font-size':15});tx(s,x,40,sub,{'font-size':12,fill:'#6b7280'})};
-  el('line',{x1:500,y1:10,x2:500,y2:290,stroke:'#ddd','stroke-width':2,'stroke-dasharray':'4 6'},s);
+   el('path',{d:'M-9 -9 L-9 9 L7 0 Z',fill:v?col:'var(--card)',stroke:col,'stroke-width':2},g);el('line',{x1:8,y1:-10,x2:8,y2:10,stroke:col,'stroke-width':2.5},g)};
+  const head=(x,t,sub)=>{tx(s,x,22,t,{'font-weight':700,'font-size':15});tx(s,x,40,sub,{'font-size':12,fill:'var(--mut)'})};
+  el('line',{x1:500,y1:10,x2:500,y2:290,stroke:'var(--line)','stroke-width':2,'stroke-dasharray':'4 6'},s);
   if(hl==='C'||hl==='D2'){const k=hl==='C'?'a':'c';
    [[0,'com chip?','não precisa: é um fio'],[500,'só com diodos?','também é só um fio']].forEach(([x0,t,st])=>{head(x0+20,t,st);
     IN(x0+30,150,k);W([[x0+82,150],[x0+200,150]],lit,lit);RES(x0+200,150,lit,lit);W([[x0+268,150],[x0+300,150]],lit,lit);LED(x0+300,150,lit)});
@@ -585,32 +582,32 @@ matrix('A','nosso');matrix('B','ou');
   // esquerda: porta
   head(20,`com chip: porta ${g2}`,hl==='D1'?'1 das 4 portas do 74HC32':'1 das 4 portas do 74HC08');
   IN(30,110,'b');IN(30,190,'c');W([[82,110],[150,110],[150,135],[190,135]],b);W([[82,190],[150,190],[150,165],[190,165]],c);
-  if(hl==='D1')el('path',{d:'M186 120 Q212 150 186 180 Q262 180 290 150 Q262 120 186 120 Z',fill:lit?col+'33':'#fff',stroke:'#1f2328','stroke-width':2},s);
-  else el('path',{d:'M190 120 L238 120 A30 30 0 0 1 238 180 L190 180 Z',fill:lit?col+'33':'#fff',stroke:'#1f2328','stroke-width':2},s);
+  if(hl==='D1')el('path',{d:'M186 120 Q212 150 186 180 Q262 180 290 150 Q262 120 186 120 Z',fill:lit?col+'33':'var(--card)',stroke:'var(--ink)','stroke-width':2},s);
+  else el('path',{d:'M190 120 L238 120 A30 30 0 0 1 238 180 L190 180 Z',fill:lit?col+'33':'var(--card)',stroke:'var(--ink)','stroke-width':2},s);
   tx(s,hl==='D1'?218:200,156,g2,{'font-weight':700});
   W([[290,150],[310,150]],lit,lit);RES(310,150,lit,lit);LED(390,150,lit);
-  tx(s,30,260,hl==='D1'?'sai 1 se b OU c for 1':'sai 1 só se b E c forem 1',{'font-size':13,fill:'#555'});
+  tx(s,30,260,hl==='D1'?'sai 1 se b OU c for 1':'sai 1 só se b E c forem 1',{'font-size':13,fill:'var(--mut)'});
   // direita: diodos
   if(hl==='D1'){head(520,'sem chip: OU de diodos','2 diodos + resistor (igual ao do 4017)');
    IN(530,110,'b');IN(530,190,'c');
    W([[582,110],[640,110]],b,b);DI(650,110,0,b);W([[660,110],[700,110],[700,150]],b,b);
    W([[582,190],[640,190]],c,c);DI(650,190,0,c);W([[660,190],[700,190],[700,150]],c,c);
    W([[700,150],[720,150]],lit,lit);RES(720,150,lit,lit);LED(800,150,lit);
-   el('circle',{cx:700,cy:150,r:4.5,fill:'#1f2328'},s);
+   el('circle',{cx:700,cy:150,r:4.5,fill:'var(--ink)'},s);
    $('#circ5t').innerHTML='<b>OU:</b> se qualquer um dos fios estiver ligado, a energia passa pelo diodo dele até o LED. Os diodos não deixam a energia de um fio voltar para o outro.'}
   else{head(520,'sem chip: E de diodos','2 diodos virados + resistor puxando para o +');
    const bothHi=b&&c;
    tx(s,672,66,'+4,5 V',{'font-weight':700,fill:'#e03131','font-size':13});
    // + -> R (vertical) -> nó
-   W([[690,72],[690,86]],1,1);el('rect',{x:682,y:86,width:16,height:36,fill:'#fff',stroke:'#555','stroke-width':2},s);W([[690,122],[690,150]],1,1);
-   el('circle',{cx:690,cy:150,r:4.5,fill:'#1f2328'},s);
+   W([[690,72],[690,86]],1,1);el('rect',{x:682,y:86,width:16,height:36,fill:'var(--card)',stroke:'var(--mut)','stroke-width':2},s);W([[690,122],[690,150]],1,1);
+   el('circle',{cx:690,cy:150,r:4.5,fill:'var(--ink)'},s);
    // nó -> diodos virados -> b, c (corrente vai PARA a entrada em 0 V)
    W([[690,150],[660,150],[660,110],[650,110]],!b,!b);DI(640,110,180,!b);W([[630,110],[582,110]],!b,!b);
    W([[660,150],[660,190],[650,190]],!c,!c);DI(640,190,180,!c);W([[630,190],[582,190]],!c,!c);
    IN(530,110,'b');IN(530,190,'c');
    W([[690,150],[800,150]],bothHi,bothHi);LED(800,150,bothHi);
-   tx(s,700,250,bothHi?'b e c ligados: os diodos fecham,':'uma entrada em 0 V "engole" a energia',{'font-size':12,fill:'#555'});
-   tx(s,700,266,bothHi?'a energia só tem o LED para ir':'pelo diodo; o LED apaga',{'font-size':12,fill:'#555'});
+   tx(s,700,250,bothHi?'b e c ligados: os diodos fecham,':'uma entrada em 0 V "engole" a energia',{'font-size':12,fill:'var(--mut)'});
+   tx(s,700,266,bothHi?'a energia só tem o LED para ir':'pelo diodo; o LED apaga',{'font-size':12,fill:'var(--mut)'});
    $('#circ5t').innerHTML='<b>E:</b> o resistor empurra a energia para o LED, mas se b <i>ou</i> c estiver desligado, a energia foge pelo diodo desse fio e o LED fica apagado. Só quando os dois estão ligados os diodos fecham a porta e a energia vai para o LED. É o mesmo truque do kit (a energia <i>entra</i> na saída desligada), usado ao contrário.'}}
  $$('.bit').forEach(d=>d.onclick=()=>set(n^(1<<+d.dataset.b)));
  const inc=()=>set(n>=6||n===0?1:n+1);$('#inc4').onclick=inc;$('#inc7').onclick=inc;$('#inc5').onclick=inc;
@@ -623,21 +620,21 @@ matrix('A','nosso');matrix('B','ou');
  $('#cards').innerHTML=G.map(g=>`<div class="card" data-g="${g}"><span class="tag t${g}">${GN[g]}</span><div class="f">= ${CARD[g][0]}</div></div>`).join('');
  $$('#cards .card').forEach(c=>c.onclick=()=>{hl=c.dataset.g;$$('#cards .card').forEach(x=>x.classList.toggle('on',x===c));$('#cap5').innerHTML=CARD[hl][1];table();circ()});
  function gates(){const s=$('#gates');s.innerHTML='';const [c,b,a]=bits(n);
-  const W=(pts,v,col)=>el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:v?(col||'#f59f00'):'#bbb','stroke-width':v?4:2},s);
+  const W=(pts,v,col)=>el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:v?(col||'#f59f00'):'var(--line)','stroke-width':v?4:2},s);
   const Y={c:60,b:130,a:200};
-  [['c',c],['b',b],['a',a]].forEach(([k,v])=>{el('rect',{x:10,y:Y[k]-18,width:50,height:36,rx:6,fill:v?'#1f2328':'#fff',stroke:'#1f2328','stroke-width':2},s);
-   tx(s,20,Y[k]+5,`${k}=${v}`,{fill:v?'#fff':'#1f2328','font-weight':700})});
+  [['c',c],['b',b],['a',a]].forEach(([k,v])=>{el('rect',{x:10,y:Y[k]-18,width:50,height:36,rx:6,fill:v?'var(--ink)':'var(--card)',stroke:'var(--ink)','stroke-width':2},s);
+   tx(s,20,Y[k]+5,`${k}=${v}`,{fill:v?'var(--bg)':'var(--ink)','font-weight':700})});
   W([[60,60],[200,60]],c);W([[200,60],[560,60]],c,COL.D2);                 // c -> diagonal 2
   W([[60,130],[150,130]],b);W([[150,130],[150,100],[300,100]],b);W([[150,130],[150,215],[300,215]],b);
   W([[200,60],[200,130],[200,245],[300,245]],c);W([[200,130],[300,130]],c);
   W([[60,200],[120,200],[120,300],[560,300]],a,COL.C);                     // a -> centro
-  el('path',{d:'M296 80 Q326 115 296 150 Q376 150 410 115 Q376 80 296 80 Z',fill:F.D1(n)?'#d0ebff':'#fff',stroke:'#1f2328','stroke-width':2},s);tx(s,332,120,'OU',{'font-weight':700});
+  el('path',{d:'M296 80 Q326 115 296 150 Q376 150 410 115 Q376 80 296 80 Z',fill:F.D1(n)?'var(--hb)':'var(--card)',stroke:'var(--ink)','stroke-width':2},s);tx(s,332,120,'OU',{'font-weight':700});
   W([[410,115],[560,115]],F.D1(n),COL.D1);
-  el('path',{d:'M300 195 L345 195 A35 35 0 0 1 345 265 L300 265 Z',fill:F.M(n)?'#b2f2bb':'#fff',stroke:'#1f2328','stroke-width':2},s);tx(s,322,236,'E',{'font-weight':700});
+  el('path',{d:'M300 195 L345 195 A35 35 0 0 1 345 265 L300 265 Z',fill:F.M(n)?'var(--hbc)':'var(--card)',stroke:'var(--ink)','stroke-width':2},s);tx(s,322,236,'E',{'font-weight':700});
   W([[380,230],[560,230]],F.M(n),COL.M);
   [[60,'D2'],[115,'D1'],[230,'M'],[300,'C']].forEach(([y,g])=>{const v=F[g](n);el('circle',{cx:575,cy:y,r:12,fill:v?COL[g]:'#e9e6df',stroke:COL[g],'stroke-width':2},s);tx(s,595,y+5,GN[g],{fill:COL[g],'font-weight':700})});
-  [[150,130],[200,60],[200,130]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:4.5,fill:'#1f2328'},s));
-  tx(s,10,328,'Pontinho preto = fios ligados. Fio que cruza sem pontinho só passa por cima.',{'font-size':12,fill:'#6b7280'})}
+  [[150,130],[200,60],[200,130]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:4.5,fill:'var(--ink)'},s));
+  tx(s,10,328,'Pontinho = fios ligados. Fio que cruza sem pontinho só passa por cima.',{'font-size':12,fill:'var(--mut)'})}
  set(1)})();
 
 /* 6: Karnaugh */
@@ -660,7 +657,7 @@ matrix('A','nosso');matrix('B','ou');
   // cabeçalho: uma linha para o b, outra para o a, e o c à esquerda; no retângulo atual, verde = bit fixo, vermelho = bit que muda
   const RC=cur&&cur[0]==='r'?RECTS[g][+cur[1]]:null,inR=(lo,hi,v)=>RC&&v>=lo&&v<=hi;
   const fixed=RC?ana(RC):null;
-  const HB=(x,y,w,h,ok)=>el('rect',{x,y,width:w,height:h,rx:6,fill:ok?'#b2f2bb':'#ffc9c9'},s);
+  const HB=(x,y,w,h,ok)=>el('rect',{x,y,width:w,height:h,rx:6,fill:ok?'var(--hbc)':'#ffc9c9'},s);
   [['b',0,Y0-62],['a',1,Y0-32]].forEach(([nm,j,y])=>{T(X0-34,y+20,nm,{'font-weight':700,'font-size':18});
    COLS.forEach((bits,i)=>{if(inR(RC&&RC.c[0],RC&&RC.c[1],i))HB(X0+i*S+4,y,S-8,28,fixed[nm].size===1);
     T(X0+i*S+S/2,y+21,bits[j],{'font-family':'ui-monospace,monospace','font-size':20})})});
@@ -668,15 +665,15 @@ matrix('A','nosso');matrix('B','ou');
   [0,1].forEach(r=>{if(inR(RC&&RC.r[0],RC&&RC.r[1],r))HB(X0-44,Y0+r*S+S/2-16,30,30,fixed.c.size===1);
    T(X0-29,Y0+r*S+S/2+7,`${r}`,{'font-family':'ui-monospace,monospace','font-size':20})});
   for(let r=0;r<2;r++)for(let ci=0;ci<4;ci++){const k=cellK(r,ci),x=X0+ci*S,y=Y0+r*S,nv=k===0||k===7,one=!nv&&on(g,k);
-   el('rect',{x,y,width:S,height:S,class:'kcell',fill:upto('ones')&&one?COL[g]+'33':(upto('x')&&nv?'#f1efe9':'#fff'),stroke:'#1f2328','stroke-width':1.5},s);
-   T(x+12,y+18,k,{'font-size':12,fill:'#999'});
+   el('rect',{x,y,width:S,height:S,class:'kcell',fill:upto('ones')&&one?COL[g]+'33':(upto('x')&&nv?'var(--off)':'var(--card)'),stroke:'var(--ink)','stroke-width':1.5},s);
+   T(x+12,y+18,k,{'font-size':12,fill:'var(--mut)'});
    if(upto('ones')&&one)T(x+S/2,y+S/2+10,'1',{'font-size':28,'font-weight':700,fill:COL[g]});
-   else if(upto('x')&&nv)T(x+S/2,y+S/2+10,'×',{'font-size':28,fill:'#999'});
-   else if(upto('ones')&&!nv)T(x+S/2,y+S/2+8,'0',{'font-size':22,fill:'#ccc'})
-   if(RC&&r>=RC.r[0]&&r<=RC.r[1]&&ci>=RC.c[0]&&ci<=RC.c[1])T(x+S/2,y+S/2+25,`c${r} b${COLS[ci][0]} a${COLS[ci][1]}`,{'font-size':10,fill:'#555','font-family':'ui-monospace,monospace'})}
+   else if(upto('x')&&nv)T(x+S/2,y+S/2+10,'×',{'font-size':28,fill:'var(--mut)'});
+   else if(upto('ones')&&!nv)T(x+S/2,y+S/2+8,'0',{'font-size':22,fill:'var(--line)'})
+   if(RC&&r>=RC.r[0]&&r<=RC.r[1]&&ci>=RC.c[0]&&ci<=RC.c[1])T(x+S/2,y+S/2+25,`c${r} b${COLS[ci][0]} a${COLS[ci][1]}`,{'font-size':10,fill:'var(--mut)','font-family':'ui-monospace,monospace'})}
   RECTS[g].forEach((R,i)=>{if(!upto('r'+i))return;const p=6+i*8;
-   el('rect',{x:X0+R.c[0]*S+p,y:Y0+R.r[0]*S+p,width:(R.c[1]-R.c[0]+1)*S-2*p,height:(R.r[1]-R.r[0]+1)*S-2*p,rx:22,fill:'none',stroke:i?'#f59f00':'#1f2328','stroke-width':4,'stroke-dasharray':cur==='r'+i?'10 6':'none'},s);
-   T(X0+2*S,Y0+2*S+34+i*26,'retângulo '+(i+1)+' → '+R.keep,{'font-weight':700,fill:i?'#e67700':'#1f2328'})});
+   el('rect',{x:X0+R.c[0]*S+p,y:Y0+R.r[0]*S+p,width:(R.c[1]-R.c[0]+1)*S-2*p,height:(R.r[1]-R.r[0]+1)*S-2*p,rx:22,fill:'none',stroke:i?'#f59f00':'var(--ink)','stroke-width':4,'stroke-dasharray':cur==='r'+i?'10 6':'none'},s);
+   T(X0+2*S,Y0+2*S+34+i*26,'retângulo '+(i+1)+' → '+R.keep,{'font-weight':700,fill:i?'#e67700':'var(--ink)'})});
   let e='';
   if(cur==='grid')e='<b>Passo 1: o mapa.</b> São 8 casinhas, uma para cada combinação de c, b e a. A <b>linha</b> diz quanto vale o <b>c</b>. Cada <b>coluna</b> tem dois números em cima: o de cima é o <b>b</b> e o de baixo é o <b>a</b>. As colunas ficam na ordem <b>00, 01, 11, 10</b> (e não 00, 01, 10, 11!). Assim, andar uma casinha para o lado muda <b>só um</b> bit. A última coluna também é vizinha da primeira (10 → 00), como se o mapa fosse enrolado. O número cinza no cantinho é o número da casinha.';
   if(cur==='ones')e=`<b>Passo 2: os 1.</b> Escreva 1 nas casinhas dos números em que a <span class="tag t${g}">${GN[g]}</span> acende (${LIT[g].join(', ')}).`;
@@ -710,9 +707,9 @@ matrix('A','nosso');matrix('B','ou');
   // tabela
   T(50,34,'nº',{'font-weight':700,'font-size':15});[['c',110],['b',150],['a',190]].forEach(([n,x])=>T(x,34,n,{'font-weight':700,'font-size':15}));
   for(let k=0;k<8;k++){const p=P(k),y=LY(k),on=k===cur;
-   el('rect',{x:20,y:y-22,width:200,height:30,rx:6,fill:on?'#fff3bf':placed.has(k)?'#f1efe9':'#fff',stroke:on?'#f59f00':'#e5e2da'},s);
-   T(50,y,k,Object.assign({'font-weight':700,fill:placed.has(k)&&!on?'#aaa':'#1f2328'},M));
-   [[p.c,110,'c'],[p.b,150,'b'],[p.a,190,'a']].forEach(([v,x])=>T(x,y,v,Object.assign({fill:placed.has(k)&&!on?'#aaa':'#1f2328'},M)))}
+   el('rect',{x:20,y:y-22,width:200,height:30,rx:6,fill:on?'var(--hl)':placed.has(k)?'var(--off)':'var(--card)',stroke:on?'#f59f00':'var(--line)'},s);
+   T(50,y,k,Object.assign({'font-weight':700,fill:placed.has(k)&&!on?'var(--mut)':'var(--ink)'},M));
+   [[p.c,110,'c'],[p.b,150,'b'],[p.a,190,'a']].forEach(([v,x])=>T(x,y,v,Object.assign({fill:placed.has(k)&&!on?'var(--mut)':'var(--ink)'},M)))}
   // cabeçalho do mapa
   const HB=(x,y,w,h)=>el('rect',{x,y,width:w,height:h,rx:6,fill:'#ffe066'},s);
   [['b',0,Y0-66],['a',1,Y0-34]].forEach(([nm,j,y])=>{T(X0-36,y+21,nm,{'font-weight':700});
@@ -721,7 +718,7 @@ matrix('A','nosso');matrix('B','ou');
   T(X0-86,Y0+S+6,'c',{'font-weight':700});
   [0,1].forEach(r=>{if(q&&q.c===r)HB(X0-46,Y0+r*S+S/2-16,32,30);T(X0-30,Y0+r*S+S/2+7,r,Object.assign({'font-size':20},M))});
   for(let r=0;r<2;r++)for(let i=0;i<4;i++){const k=r*4+COLS[i][0]*2+COLS[i][1],tgt=q&&q.c===r&&q.ci===i;
-   el('rect',{x:X0+i*S,y:Y0+r*S,width:S,height:S,fill:tgt?'#fff3bf':'#fff',stroke:'#1f2328','stroke-width':1.5},s);
+   el('rect',{x:X0+i*S,y:Y0+r*S,width:S,height:S,fill:tgt?'var(--hl)':'var(--card)',stroke:'var(--ink)','stroke-width':1.5},s);
    if(placed.has(k))T(X0+i*S+S/2,Y0+r*S+S/2+10,k,Object.assign({'font-size':30,'font-weight':700},M))}
   // setas de vizinhança no fim
   if(placed.size===8&&cur<0){const yb=Y0+2*S;T(X0-40,yb+44,'muda:',{'font-size':13,fill:'#2b8a3e','font-weight':700});
@@ -734,7 +731,7 @@ matrix('A','nosso');matrix('B','ou');
   const p=P(cur);t.innerHTML=`<b>Número ${cur}</b> = ${p.c?4:0} + ${p.b?2:0} + ${p.a?1:0} → <b>c = ${p.c}</b>, <b>b = ${p.b}</b>, <b>a = ${p.a}</b>. Vai para a linha c = ${p.c} e para a coluna que tem b = ${p.b} em cima e a = ${p.a} embaixo (a ${p.ci+1}ª coluna).`+
    (cur===2?' <b>Atenção:</b> o 2 vai para a <b>última</b> coluna, não para a terceira.':'')+(cur===3?' O 3 fica na <b>terceira</b> coluna, antes do 2.':'')}
  function fly(k,done){const p=P(k),x0=50,y0=LY(k)-6,x1=X0+p.ci*S+S/2,y1=Y0+p.c*S+S/2+4;
-  const g=el('g',{},s);el('rect',{x:-24,y:-17,width:48,height:34,rx:8,fill:'#f59f00'},g);const t=el('text',Object.assign({x:0,y:8,'font-size':22,'font-weight':700,'text-anchor':'middle',fill:'#fff'},M),g);t.textContent=k;
+  const g=el('g',{},s);el('rect',{x:-24,y:-17,width:48,height:34,rx:8,fill:'#f59f00'},g);const t=el('text',Object.assign({x:0,y:8,'font-size':22,'font-weight':700,'text-anchor':'middle',fill:'var(--card)'},M),g);t.textContent=k;
   const t0=performance.now(),D=900;(function step(now){let u=Math.min(1,(now-t0)/D);u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
    const x=x0+(x1-x0)*u,y=y0+(y1-y0)*u-Math.sin(u*Math.PI)*60;g.setAttribute('transform',`translate(${x},${y})`);
    if(u<1)requestAnimationFrame(step);else{g.remove();done()}})(t0)}
@@ -746,8 +743,7 @@ matrix('A','nosso');matrix('B','ou');
  draw();say()})();
 
 /* 8: simuladores */
-function simu(pre){$$(`[data-sim${pre}]`).forEach(b=>b.onclick=()=>{const u=LINKS[b.getAttribute('data-sim'+pre)];$('#sim'+pre).src=u;$('#simopen'+pre).href=u;$$(`[data-sim${pre}]`).forEach(x=>x.classList.toggle('on',x===b))})}
-simu('K');simu('B');
+$('#simK').href=LINKS.kit;$('#simB').href=LINKS.binario;
 
 /* confete do bônus */
 (()=>{const p=$('#party'),cs=['#ff4d6d','#ffbf00','#1f6bff','#2fd08a','#b36bff','#ff8a1f'];
