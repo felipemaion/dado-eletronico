@@ -286,6 +286,7 @@ svg.k-dado{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select
 <div>
   <h2>Perguntas para pensar</h2>
   <details><summary>Esse é o único jeito de fazer?</summary><p>Nem de longe! As mesmas bolinhas dá para acender com mais diodos, com menos, ou até contando em binário. Veja a página <a href="jeitos.html" target="_blank" rel="noopener"><b>Outros jeitos de acender o dado</b></a>.</p></details>
+  <details><summary>Por que a saída Q1 (o 2) não está ligada a nada?</summary><p>O 2 acende só a Diagonal A, e ela já fica acesa sozinha, ligada no +. Quando é a vez do 2, nenhum outro time acende e ela aparece sozinha. Um diodo ali não mudaria nada: seria uma peça a mais à toa.</p></details>
   <details><summary>Por que a Diagonal A é ligada no + e não nas saídas do contador?</summary><p>Porque ela acende em cinco dos seis números. Ligada nas saídas, pediria cinco portinhas. Ligada no +, basta uma, virada, no fio do 1: "acende sempre, menos no 1".</p></details>
   <details><summary>E se tirássemos todos os diodos?</summary><p>Os fios dos times ficariam todos emendados. A energia da saída ligada escaparia pelas outras saídas e acenderia times errados, fraquinhos. Os diodos mantêm cada caminho no seu lugar.</p></details>
   <details><summary>Por que o time Meio tem um diodo, se só o 6 liga nele?</summary><p>Cada time gasta um pouquinho de energia no seu diodo (uns 0,6 V). Sem ele, o Meio receberia mais que os outros e brilharia mais forte, puxando mais corrente do chip. Com o diodo, todos brilham parecido e o chip sofre menos.</p></details>
@@ -339,6 +340,7 @@ function drawMap(){
     for(const t of ['C','A','B','M']){const x=COLX[t];if(x>end)break;const conn=(DIODE[t]||[]).includes(i)||(t==='A'&&i===5);
       d+=conn?` L${x},${y}`:` L${x-9},${y} A9,9 0 0 1 ${x+9},${y}`}
     if(i===1)d+=` L${end},${y}`;
+    if(i===1)s+=`<circle cx="${end}" cy="${y}" r="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="134" y="${y+19}" fill="currentColor" font-size="11" opacity=".85">solta de propósito:</text><text x="134" y="${y+32}" fill="currentColor" font-size="11" opacity=".85">o 2 acende sozinho</text>`;
     s+=`<path d="${d}" stroke="${hot?'#ffbf00':dim}" stroke-width="${hot?7:4}" fill="none" stroke-linejoin="round"/>`;
     if(hot)s+=`<path class="flow" d="${d}" stroke="#1d1d27" stroke-opacity=".55" stroke-width="2" fill="none"/>`;
     s+=`<circle cx="104" cy="${y}" r="15" fill="${hot?'#ffbf00':'#4a4a58'}"/><text x="104" y="${y+6}" text-anchor="middle" font-size="17" fill="${hot?'#1d1d27':'#fff'}">${ORDER[i]}</text><text x="22" y="${y+4}" fill="#c9c6d6" font-size="12">saída Q${i}</text>`}
