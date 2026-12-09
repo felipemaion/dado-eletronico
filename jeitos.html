@@ -546,7 +546,7 @@ matrix('A','nosso');matrix('B','ou');
    W(s2,[[x,170],[x,190]],c,lo?'flow':'');DI(s2,x,190,lo);W(s2,[[x,206],[x,250]],c,lo?'flow':'');OUT(s2,x,84,nm,h)});
   tx(s2,220,120,'sorteado: '+n,{'font-weight':700});tx(s2,220,150,'→ diagonal ACESA',{'font-weight':700,fill:'#c92a2a'});
   tx(s2,220,178,n===1?'(a corrente sai pelo "2")':n===2?'(a corrente sai pelo "1")':'(sai pelos dois)',{fill:'var(--mut)','font-size':13});
-  $('#tr2c').innerHTML=`Em <b>todo</b> número a diagonal acende, até no ${n<=2?n:'1 e no 2'}. Quando uma saída liga, a outra continua desligada e a energia escapa por ela. Não tem como apagar!`;
+  $('#tr2c').innerHTML=`Em <b>todo</b> número a diagonal acende, até no ${n<=2?n:'1 e no 2'}. Quando uma saída liga, a outra continua desligada e a energia escapa por ela. <strong>Não tem como apagar!</strong>`;
   $$('#tr2b button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
  $('#tr2b').innerHTML=[1,2,3,4,5,6].map(k=>`<button data-n="${k}">nº ${k}</button>`).join('');
  $$('#tr2b button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;d2()});d2()})();
