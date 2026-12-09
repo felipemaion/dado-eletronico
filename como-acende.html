@@ -80,7 +80,7 @@ summary{font-weight:800;cursor:pointer;font-size:18px}
 .note{font-size:15px;opacity:.85}
 @media(max-width:860px){.board{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.die{width:190px}.led{width:38px;height:38px}
-.die.die-mini{width:96px;padding:9px;gap:3px;border-radius:18px;border-width:3px;margin:4px auto 18px;box-shadow:inset -6px -7px 0 #e7e2d6,0 5px 0 #1d1d27}.die-mini .led{width:19px;height:19px;border-width:2px}.teams{grid-template-columns:minmax(0,1fr)}th,td{padding:6px 3px}}
+.die-mini-wrap{display:flex;justify-content:center;margin:4px 0 18px}.die.die-mini{width:72px;padding:7px;gap:2px;border-radius:14px;border-width:3px;margin:0;box-shadow:inset -4px -5px 0 #e7e2d6,0 4px 0 #1d1d27}.die-mini .led{width:14px;height:14px;border-width:2px}.teams{grid-template-columns:minmax(0,1fr)}th,td{padding:6px 3px}}
 </style>
 <!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
 .k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
@@ -354,7 +354,7 @@ function drawMap(){
   $('map').innerHTML=s;
 }
 window.ccShow=n=>show(n);
-setTimeout(()=>{const d=$('die').cloneNode(true);d.id='die3';d.removeAttribute('aria-label');d.setAttribute('aria-hidden','true');d.classList.add('die-mini');$('tt').closest('.pic').prepend(d);show(num)},0);
+setTimeout(()=>{const d=$('die').cloneNode(true);d.id='die3';d.removeAttribute('aria-label');d.setAttribute('aria-hidden','true');d.classList.add('die-mini');const w=document.createElement('div');w.className='die-mini-wrap';w.appendChild(d);$('tt').closest('.pic').prepend(w);show(num)},0);
 function show(n){num=n;window.lmPick&&window.lmPick(n);const on=new Set(FACE[n]);
   document.querySelectorAll('.led').forEach(l=>{const o=on.has(l.dataset.t),c=colors?T[l.dataset.t].c:'#ff2a1f';l.classList.toggle('on',o);l.style.background=o?c:'';l.style.boxShadow=o?`0 0 18px ${c}`:''});
   document.querySelectorAll('#nums button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
