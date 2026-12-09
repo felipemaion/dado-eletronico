@@ -236,7 +236,7 @@ svg.k-dado{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select
 <div class="step">
   <div>
     <h2>4. A portinha de mão única</h2>
-    <p>O fio do time Centro recebe energia de três crianças: a do 1, a do 3 e a do 5. Se a gente ligasse as três com fio direto, a energia do 1 ia <b>escapar</b> pelos fios das crianças quietas, em vez de acender o LED. Seria um cabo de guerra!</p>
+    <p>O fio do time Centro recebe energia de três crianças: a do 1, a do 3 e a do 5. Se a gente ligasse as três com fio direto, a energia do 1 ia <b>escapar</b> pelos fios das saídas apagadas do contador, em vez de acender o LED. Seria um cabo de guerra!</p>
     <p>Por isso cada ligação tem um <b>diodo</b>: uma portinha que só abre para um lado, como a catraca do ônibus. A energia passa da criança para o time, mas não consegue voltar.</p>
     <p>O time Diagonal B também junta três crianças (4, 5 e 6) e o Meio recebe a do 6. No kit são <b>8 diodos</b> ao todo.</p>
     <p class="note">No mapa lá em cima, o X vermelho mostra onde a energia tentou voltar e a portinha segurou.</p>
@@ -250,8 +250,8 @@ svg.k-dado{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select
 <div class="step">
   <div>
     <h2>5. A diagonal que vem direto do +</h2>
-    <p>Olhe a tabela: a Diagonal A acende em <b>cinco</b> dos seis números, só <b>não acende no 1</b>. Ligar cinco crianças com cinco portinhas seria um desperdício.</p>
-    <p>O kit faz ao contrário: liga a Diagonal A direto no <b>+ da pilha</b>, por uma <b>portinha virada para trás</b>, até o fio do 1. A energia só acende a diagonal se tiver por onde escoar. Os fios das crianças quietas estão vazios e deixam a energia escorrer, então a diagonal acende.</p>
+    <p>Olhe a tabela: a Diagonal A acende em <b>cinco</b> dos seis números, só <b>não acende no 1</b>. Ligar cinco saídas com cinco portinhas seria um desperdício.</p>
+    <p>O kit faz ao contrário: liga a Diagonal A direto no <b>+ da pilha</b>, por uma <b>portinha virada para trás</b>, até o fio do 1. A energia só acende a diagonal se tiver por onde escoar. Os fios das saídas apagadas estão vazios e deixam a energia escorrer, então a diagonal acende.</p>
     <p>Quando é a vez do <b>1</b>, o fio dele está <b>cheio</b> de energia: não cabe mais nada, a portinha virada segura, e só a Diagonal A apaga.</p>
     <p class="note">Uma portinha só, no lugar de cinco. No mapa, ela fica no fim do fio do 1 (o X vermelho aparece quando o 1 é sorteado).</p>
   </div>
@@ -261,8 +261,8 @@ svg.k-dado{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select
 <div>
   <h2>Perguntas para pensar</h2>
   <details><summary>Esse é o único jeito de fazer?</summary><p>Nem de longe! As mesmas bolinhas dá para acender com mais diodos, com menos, ou até contando em binário. Veja a página <a href="jeitos.html" target="_blank" rel="noopener"><b>Outros jeitos de acender o dado</b></a>.</p></details>
-  <details><summary>Por que a Diagonal A é ligada no + e não nas crianças?</summary><p>Porque ela acende em cinco dos seis números. Ligada nas crianças, pediria cinco portinhas. Ligada no +, basta uma, virada, no fio do 1: "acende sempre, menos no 1".</p></details>
-  <details><summary>E se tirássemos todos os diodos?</summary><p>Os fios dos times ficariam todos emendados. A energia da criança que levantou a mão escaparia pelas outras e acenderia times errados, fraquinhos. Os diodos mantêm cada caminho no seu lugar.</p></details>
+  <details><summary>Por que a Diagonal A é ligada no + e não nas saídas do contador?</summary><p>Porque ela acende em cinco dos seis números. Ligada nas saídas, pediria cinco portinhas. Ligada no +, basta uma, virada, no fio do 1: "acende sempre, menos no 1".</p></details>
+  <details><summary>E se tirássemos todos os diodos?</summary><p>Os fios dos times ficariam todos emendados. A energia da saída ligada escaparia pelas outras saídas e acenderia times errados, fraquinhos. Os diodos mantêm cada caminho no seu lugar.</p></details>
   <details><summary>Por que o time Meio tem um diodo, se só o 6 liga nele?</summary><p>Cada time gasta um pouquinho de energia no seu diodo (uns 0,6 V). Sem ele, o Meio receberia mais que os outros e brilharia mais forte, puxando mais corrente do chip. Com o diodo, todos brilham parecido e o chip sofre menos.</p></details>
   <details><summary>Por que 3 pilhas e não 4?</summary><p>O manual do kit diz que a tensão vai de 4,5 até 5 V. Três pilhas AA dão 3 × 1,5 = 4,5 V. Com 4 pilhas seriam 6 V, mais do que o manual aceita, e o chip e os LEDs trabalhariam forçados.</p></details>
   <details><summary>A ordem 5, 2, 3, 4, 6, 1 muda o sorteio?</summary><p>Não. O dado para num ponto qualquer da fila, então cada número tem a mesma chance. A ordem só diz quem vem depois de quem.</p></details>
