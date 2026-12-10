@@ -84,6 +84,19 @@ svg text{font-family:Nunito,system-ui,sans-serif;font-weight:700}
 @keyframes spin{0%,100%{transform:rotate(-14deg) scale(1)}50%{transform:rotate(14deg) scale(1.18)}}
 @media (prefers-reduced-motion:reduce){.flow,.party i,.stars svg{animation:none}.party i{display:none}}
 @media(max-width:600px){.bit{width:54px;height:54px}}
+/* popup de parabéns */
+.pop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(10,10,20,.62)}
+.pop[hidden]{display:none}
+.popc{position:relative;max-width:460px;width:100%;background:var(--card);color:var(--ink);border:4px solid var(--ink);border-radius:28px;box-shadow:0 10px 0 var(--ink);padding:26px 22px 22px;text-align:center;animation:popin .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes popin{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.popc h2{font-size:clamp(26px,6vw,34px);margin:6px 0 10px;color:light-dark(#7a2fd0,#cfa6ff)}
+.popc p{margin:0 auto 16px;font-size:18px}
+.popc .big{font-size:3.2rem;line-height:1}
+.popok{font:800 21px "Baloo 2",Nunito,sans-serif;min-height:52px;padding:6px 30px;border-radius:999px;border:3px solid var(--ink);background:var(--hi);color:#1d1d27;cursor:pointer;box-shadow:0 5px 0 var(--ink)}
+.popok:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.popmute{position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:20px;line-height:1;display:grid;place-items:center;background:var(--soft)}
+.popcv{position:fixed;inset:0;width:100%;height:100%;z-index:101;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.popc{animation:none}}
 </style>
 <!--KIT:css--><style>/* KIT comum das páginas do dado: navegação, botões, rodapé, simulador embutido (aplicado por kit/apply_kit.py) */
 .k-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line,#c9c6c0)}
@@ -788,6 +801,62 @@ $('#simK').href=LINKS.kit;$('#simB').href=LINKS.binario;
   c.style.cssText=`left:${Math.random()*100}%;width:${w}px;height:${w*(.5+Math.random())}px;background:${cs[i%6]};animation-duration:${3+Math.random()*3.5}s;animation-delay:${-Math.random()*6}s;border-radius:${i%3?'2px':'50%'}`;
   p.appendChild(c)}})();
 
+</script>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" hidden>
+ <div class="popc">
+  <button type="button" class="popmute" id="popMute" aria-label="Silenciar aplausos" title="Silenciar">🔊</button>
+  <div class="big" aria-hidden="true">🎉</div>
+  <h2 id="popT">Parabéns, cientista curioso!</h2>
+  <p>Você quis saber se havia <b>outro jeito</b>. É assim que as invenções começam: com uma pergunta!</p>
+  <button type="button" class="popok" id="popOk">Bora ver!</button>
+ </div>
+</div>
+<canvas class="popcv" id="popCv" aria-hidden="true" hidden></canvas>
+<script>
+(()=>{const pop=document.getElementById('pop'),cv=document.getElementById('popCv'),ok=document.getElementById('popOk'),mb=document.getElementById('popMute');
+ const KEY='jeitosPop';let seen=false;try{seen=sessionStorage.getItem(KEY)==='1'}catch(e){}
+ if(seen)return;
+ try{sessionStorage.setItem(KEY,'1')}catch(e){}
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* ---- aplausos: rajadas curtas de ruído filtrado ---- */
+ let ctx=null,master=null,muted=false,noise=null;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){ctx=new AC();master=ctx.createGain();master.gain.value=.9;master.connect(ctx.destination);
+  const len=ctx.sampleRate,b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;noise=b}}catch(e){ctx=null}
+ function clap(t,vol){const src=ctx.createBufferSource();src.buffer=noise;src.playbackRate.value=.7+Math.random()*.8;
+  const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1200+Math.random()*2600;f.Q.value=.8+Math.random()*1.2;
+  const g=ctx.createGain(),dur=.03+Math.random()*.05;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  src.connect(f);f.connect(g);g.connect(master);src.start(t,Math.random()*.5,dur+.02)}
+ let lastPlay=0;
+ function applause(){if(!ctx||muted||ctx.state!=='running')return;const now=performance.now();if(now-lastPlay<1500)return;lastPlay=now;
+  const t0=ctx.currentTime+.03,N=90;for(let i=0;i<N;i++){const x=i/N,env=Math.sin(Math.PI*Math.min(1,x*1.15))**.6;
+   clap(t0+x*3+Math.random()*.03,(.25+Math.random()*.55)*env)}}
+ function unlock(){if(!ctx)return Promise.resolve();return ctx.state==='running'?Promise.resolve():ctx.resume().catch(()=>{})}
+ mb.addEventListener('click',()=>{muted=!muted;mb.textContent=muted?'🔇':'🔊';mb.setAttribute('aria-label',muted?'Ligar aplausos':'Silenciar aplausos');mb.title=muted?'Ligar o som':'Silenciar';
+  if(master)master.gain.value=muted?0:.9;if(!muted)unlock().then(applause)});
+ /* ---- confetes ---- */
+ let raf=0;
+ function confetti(){if(reduce)return;const g=cv.getContext('2d'),cs=getComputedStyle(document.documentElement);
+  const cols=['--C','--D1','--D2','--M','--hi'].map(v=>cs.getPropertyValue(v).trim()).concat(['#e3312a','#ff4d6d','#b36bff']).filter(Boolean);
+  const dpr=Math.min(2,devicePixelRatio||1);let W=0,H=0;const fit=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener('resize',fit);
+  cv.hidden=false;const P=[],mk=(x,y,vx,vy)=>P.push({x,y,vx,vy,w:6+Math.random()*8,h:4+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.random()*cols.length|0],round:Math.random()<.3,ph:Math.random()*6});
+  const t0=performance.now();let last=t0;
+  const burst=()=>{for(let i=0;i<70;i++){const a=-Math.PI/2+(Math.random()-.5)*1.6,v=9+Math.random()*10;mk(W*.15,H*.9,Math.cos(a)*v*.8+3,Math.sin(a)*v);mk(W*.85,H*.9,Math.cos(a)*v*.8-3,Math.sin(a)*v)}};
+  burst();setTimeout(burst,600);
+  (function fr(now){const dt=Math.min(40,now-last)/16.7;last=now;const el=now-t0;g.clearRect(0,0,W,H);
+   if(el<1800&&Math.random()<.8)for(let i=0;i<3;i++)mk(Math.random()*W,-12,(Math.random()-.5)*2,2+Math.random()*3);
+   for(let i=P.length-1;i>=0;i--){const p=P[i];p.vy+=.28*dt;p.vx*=.995;p.vy*=.992;p.x+=(p.vx+Math.sin(p.ph+el/300)*.6)*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
+    const fade=el>3200?Math.max(0,1-(el-3200)/700):1;if(p.y>H+20||fade<=0){P.splice(i,1);continue}
+    g.save();g.globalAlpha=fade;g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;if(p.round){g.beginPath();g.arc(0,0,p.w/2,0,7);g.fill()}else g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()}
+   if(el<3900&&(P.length||el<1800))raf=requestAnimationFrame(fr);else{cv.hidden=true;removeEventListener('resize',fit)}})(t0)}
+ /* ---- abrir / fechar ---- */
+ let prev=null;
+ function open(){prev=document.activeElement;pop.hidden=false;ok.focus();confetti();unlock();if(ctx&&ctx.state==='running')applause()}
+ function close(){pop.hidden=true;document.removeEventListener('keydown',key);if(prev&&prev.focus)try{prev.focus()}catch(e){}}
+ function key(e){if(e.key==='Escape')close();else if(e.key==='Tab'){const f=[mb,ok];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+2)%2].focus()}}
+ ok.addEventListener('click',()=>{unlock().then(applause);close()});
+ pop.addEventListener('click',e=>{if(e.target===pop)close()});
+ document.addEventListener('keydown',key);
+ setTimeout(open,500)})();
 </script>
 <script data-goatcounter="https://dado-eletronico.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>fetch("https://dado-eletronico.goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const p=document.getElementById("k-visitas");if(p){p.querySelector("b").textContent=j.count;p.hidden=false}}).catch(()=>{})</script></body>
 </html>
