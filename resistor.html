@@ -286,7 +286,7 @@ document.querySelectorAll('[data-sim]').forEach(a=>{if(SIM[a.dataset.sim])a.href
   const box=spot(a);
   const panel=document.createElement('div');panel.className='k-emb';
   panel.innerHTML='<div class="k-embh"><p>Clique no desenho antes de usar as teclas do teclado.</p><span><a class="k-embb" target="_blank" rel="noopener">Abrir em outra janela ↗</a><button type="button" class="k-embb" aria-label="Fechar simulador">Fechar ✕</button></span></div>';
-  panel.querySelector('a.k-embb').href=a.href;panel.querySelector('button.k-embb').addEventListener('click',()=>{close();btn.focus()});
+  {const oa=panel.querySelector('a.k-embb');oa.dataset.k=1;oa.href=a.href}panel.querySelector('button.k-embb').addEventListener('click',()=>{close();btn.focus()});
   const f=document.createElement('iframe');f.src=a.href;f.title='Simulador: '+label;f.allow='autoplay';panel.appendChild(f);
   box.after(panel);btn.setAttribute('aria-expanded','true');btn.lastChild.textContent='Fechar simulador';open={btn,panel,label,html:a.dataset.kh};
   panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
